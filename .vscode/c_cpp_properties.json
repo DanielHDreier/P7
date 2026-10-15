@@ -1,0 +1,16 @@
+{
+    "configurations": [
+        {
+            "name": "P7 Feature Extraction",
+            "compilerPath": "C:\\msys64\\ucrt64\\bin\\g++.exe",
+            "compileCommands": "${workspaceFolder}/Feature_extraction/build/compile_commands.json",
+            "includePath": [
+                "${workspaceFolder}/Feature_extraction/include",
+                "C:\\msys64\\ucrt64\\include\\opencv5"
+            ],
+            "cppStandard": "c++17",
+            "intelliSenseMode": "windows-gcc-x64"
+        }
+    ],
+    "version": 4
+}

@@ -1,0 +1,26 @@
+[
+{
+  "directory": "C:/Users/marcu/OneDrive/Dokumenter/GitHub/P7/Feature_extraction/build",
+  "command": "C:\\msys64\\ucrt64\\bin\\c++.exe -IC:/Users/marcu/OneDrive/Dokumenter/GitHub/P7/Feature_extraction/include -isystem C:/msys64/ucrt64/include/opencv5 -g -std=c++17 -Wall -Wextra -o CMakeFiles\\feature_extraction.dir\\feature_extraction.cpp.obj -c C:\\Users\\marcu\\OneDrive\\Dokumenter\\GitHub\\P7\\Feature_extraction\\feature_extraction.cpp",
+  "file": "C:/Users/marcu/OneDrive/Dokumenter/GitHub/P7/Feature_extraction/feature_extraction.cpp",
+  "output": "C:/Users/marcu/OneDrive/Dokumenter/GitHub/P7/Feature_extraction/build/CMakeFiles/feature_extraction.dir/feature_extraction.cpp.obj"
+},
+{
+  "directory": "C:/Users/marcu/OneDrive/Dokumenter/GitHub/P7/Feature_extraction/build",
+  "command": "C:\\msys64\\ucrt64\\bin\\c++.exe -IC:/Users/marcu/OneDrive/Dokumenter/GitHub/P7/Feature_extraction/include -isystem C:/msys64/ucrt64/include/opencv5 -g -std=c++17 -Wall -Wextra -o CMakeFiles\\feature_extraction.dir\\src\\image_input.cpp.obj -c C:\\Users\\marcu\\OneDrive\\Dokumenter\\GitHub\\P7\\Feature_extraction\\src\\image_input.cpp",
+  "file": "C:/Users/marcu/OneDrive/Dokumenter/GitHub/P7/Feature_extraction/src/image_input.cpp",
+  "output": "C:/Users/marcu/OneDrive/Dokumenter/GitHub/P7/Feature_extraction/build/CMakeFiles/feature_extraction.dir/src/image_input.cpp.obj"
+},
+{
+  "directory": "C:/Users/marcu/OneDrive/Dokumenter/GitHub/P7/Feature_extraction/build",
+  "command": "C:\\msys64\\ucrt64\\bin\\c++.exe -IC:/Users/marcu/OneDrive/Dokumenter/GitHub/P7/Feature_extraction/include -isystem C:/msys64/ucrt64/include/opencv5 -g -std=c++17 -Wall -Wextra -o CMakeFiles\\feature_extraction.dir\\src\\feature_extractor.cpp.obj -c C:\\Users\\marcu\\OneDrive\\Dokumenter\\GitHub\\P7\\Feature_extraction\\src\\feature_extractor.cpp",
+  "file": "C:/Users/marcu/OneDrive/Dokumenter/GitHub/P7/Feature_extraction/src/feature_extractor.cpp",
+  "output": "C:/Users/marcu/OneDrive/Dokumenter/GitHub/P7/Feature_extraction/build/CMakeFiles/feature_extraction.dir/src/feature_extractor.cpp.obj"
+},
+{
+  "directory": "C:/Users/marcu/OneDrive/Dokumenter/GitHub/P7/Feature_extraction/build",
+  "command": "C:\\msys64\\ucrt64\\bin\\c++.exe -IC:/Users/marcu/OneDrive/Dokumenter/GitHub/P7/Feature_extraction/include -isystem C:/msys64/ucrt64/include/opencv5 -g -std=c++17 -Wall -Wextra -o CMakeFiles\\feature_extraction.dir\\src\\stereo_depth.cpp.obj -c C:\\Users\\marcu\\OneDrive\\Dokumenter\\GitHub\\P7\\Feature_extraction\\src\\stereo_depth.cpp",
+  "file": "C:/Users/marcu/OneDrive/Dokumenter/GitHub/P7/Feature_extraction/src/stereo_depth.cpp",
+  "output": "C:/Users/marcu/OneDrive/Dokumenter/GitHub/P7/Feature_extraction/build/CMakeFiles/feature_extraction.dir/src/stereo_depth.cpp.obj"
+}
+]

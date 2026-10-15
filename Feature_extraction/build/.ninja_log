@@ -1,0 +1,6 @@
+# ninja log v7
+29	2322	8137698937250295	CMakeFiles/feature_extraction.dir/src/image_input.cpp.obj	badbdc7bca03ad1b
+20	2466	8137698937157843	CMakeFiles/feature_extraction.dir/feature_extraction.cpp.obj	1d52ec95e632e22e
+50	2559	8137698937463701	CMakeFiles/feature_extraction.dir/src/stereo_depth.cpp.obj	efb9078038667b5e
+39	2862	8137698937340128	CMakeFiles/feature_extraction.dir/src/feature_extractor.cpp.obj	4cf6d982c8e34a33
+2864	3166	8137698965596901	bin/feature_extraction.exe	c7444b8571c58866
