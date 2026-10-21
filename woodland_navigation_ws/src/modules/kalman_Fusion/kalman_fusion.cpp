@@ -83,13 +83,8 @@ int txtToVector()
 }
 
 // EKF - Basic Entended Kalman Filter
-int EKF()
+int main()
 {
-
-    // prediction
-    x_hat_t = f(x_hat_tm1)
-
-    // update
 }
 
 // ESKF with stochastic cloning - Error-State Kalman filter

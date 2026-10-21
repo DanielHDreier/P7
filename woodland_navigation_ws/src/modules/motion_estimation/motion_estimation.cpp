@@ -3,8 +3,6 @@
 
 using namespace std;
 
-bool fs = true;
-
 struct FeaturePoint
 {
     double x;
