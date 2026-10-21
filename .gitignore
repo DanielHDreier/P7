@@ -1,0 +1,26 @@
+# ROS 2 and colcon build artifacts
+woodland_navigation_ws/build/
+woodland_navigation_ws/install/
+woodland_navigation_ws/log/
+
+# Nested standalone CMake build artifacts
+woodland_navigation_ws/src/modules/**/build/
+
+# Compiled executables and object files
+*.exe
+*.out
+*.obj
+*.o
+
+# CMake-generated files
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+compile_commands.json
+build.ninja
+.ninja_deps
+.ninja_log
+
+# Python cache files
+__pycache__/
+*.py[cod]
