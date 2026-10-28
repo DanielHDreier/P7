@@ -1,64 +1,52 @@
-#include "feature_extraction/feature_extractor.hpp"
-#include "feature_extraction/image_input.hpp"
-#include "feature_extraction/stereo_depth.hpp"
-
-#include <opencv2/imgcodecs.hpp>
-#include <opencv2/imgproc.hpp>
+#include "feature_extractor.hpp"
+#include "image_input.hpp"
+#include <opencv2/opencv.hpp>
 
 #include <iostream>
 #include <stdexcept>
 
-int main(int argc, char** argv)
+int main(int argc, char **argv)
 {
-	if (argc != 2 && argc != 4) {
+	if (argc != 3 && argc != 7 && argc != 8)
+	{
 		std::cerr
 			<< "Usage: " << argv[0]
-			<< " <side_by_side_image> [focal_length_px baseline_m]\n";
+			<< " <image> <depth_map> [fx fy cx cy [depth_scale]]\n";
 		return 1;
 	}
 
-	try {
-		const auto stereo =
-			feature_extraction::loadStereoImage(argv[1]);
-
-		cv::Mat depth;
-		if (argc == 4) {
-			const double focalLengthPixels = std::stod(argv[2]);
-			const double baselineMeters = std::stod(argv[3]);
-			const feature_extraction::StereoDepth stereoDepth(
-				focalLengthPixels,
-				baselineMeters);
-			depth = stereoDepth.computeDepth(stereo.left, stereo.right);
-
-			cv::Mat depthVisualization;
-			cv::normalize(
-				depth,
-				depthVisualization,
-				0.0,
-				255.0,
-				cv::NORM_MINMAX,
-				CV_8U);
-			cv::applyColorMap(
-				depthVisualization,
-				depthVisualization,
-				cv::COLORMAP_TURBO);
-			if (!cv::imwrite("depth_map.png", depthVisualization)) {
-				throw std::runtime_error("Could not write depth_map.png");
-			}
+	try
+	{
+		const cv::Mat image = feature_extraction::loadImage(argv[1]);
+		const double depthScale = argc == 8 ? std::stod(argv[7]) : 1.0;
+		const cv::Mat depth =
+			feature_extraction::loadDepthMap(argv[2], depthScale);
+		if (depth.size() != image.size())
+		{
+			throw std::invalid_argument("Image and depth map must have equal dimensions");
 		}
 
 		const feature_extraction::FeatureExtractor extractor(1000);
-		const auto result = extractor.process(stereo.left, depth);
-		if (!cv::imwrite("annotated_features.png", result.annotated_image)) {
+		const auto result = argc >= 7
+			? extractor.process(
+				image,
+				depth,
+				std::stod(argv[3]),
+				std::stod(argv[4]),
+				std::stod(argv[5]),
+				std::stod(argv[6]))
+			: extractor.process(image, depth);
+		if (!cv::imwrite("annotated_features.png", result.annotatedImage))
+		{
 			throw std::runtime_error("Could not write annotated_features.png");
 		}
 
 		std::cout << "Features detected: "
 				  << result.features.size() << '\n';
-		if (argc == 4) {
-			std::cout << "Depth map written to depth_map.png\n";
-		}
-	} catch (const std::exception& error) {
+		std::cout << "Valid 3D points: " << result.points3d.size() << '\n';
+	}
+	catch (const std::exception &error)
+	{
 		std::cerr << error.what() << '\n';
 		return 1;
 	}

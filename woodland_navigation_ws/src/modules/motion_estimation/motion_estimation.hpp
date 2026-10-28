@@ -2,24 +2,23 @@ namespace MotionEstimation
 {
     struct FeaturePoint
     {
-        double x, y, z;
-        double roll, pitch, yaw;
-        double Rot[3][3];
-        double Trans[3];
+        double x;
+        double y;
+        double z;
         double timestamp;
     };
 
     struct Features
     {
-        FeaturePoint prior;   // Feature data from frame t-1
-        FeaturePoint current; // Feature data from frame t
+        FeaturePoint current;
+        FeaturePoint prior;
     };
 
     struct MotionOutput
     {
         // Delta: Translation and Rotation
         double dx, dy, dz;
-        double roll, pitch, yaw;
+        double vx, vy, vz;
         double t_start, t_end;
     };
     MotionOutput calcMotion(const Features &features) // Function to calc d_motion
@@ -30,9 +29,9 @@ namespace MotionEstimation
         output.dy = features.current.y - features.prior.y;
         output.dz = features.current.z - features.prior.z;
 
-        output.roll = features.current.roll - features.prior.roll;
-        output.pitch = features.current.pitch - features.prior.pitch;
-        output.yaw = features.current.yaw - features.prior.yaw;
+        output.vx = (features.current.x - features.prior.x) / (features.current.timestamp - features.prior.timestamp);
+        output.vy = (features.current.y - features.prior.y) / (features.current.timestamp - features.prior.timestamp);
+        output.vz = (features.current.z - features.prior.z) / (features.current.timestamp - features.prior.timestamp);
 
         output.t_start = features.prior.timestamp;
         output.t_end = features.current.timestamp;

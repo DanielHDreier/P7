@@ -1,3 +1,0 @@
-C:/Users/marcu/OneDrive/Dokumenter/GitHub/P7/Feature_extraction/build/CMakeFiles/feature_extraction.dir
-C:/Users/marcu/OneDrive/Dokumenter/GitHub/P7/Feature_extraction/build/CMakeFiles/edit_cache.dir
-C:/Users/marcu/OneDrive/Dokumenter/GitHub/P7/Feature_extraction/build/CMakeFiles/rebuild_cache.dir
