@@ -8,6 +8,36 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
 find_package(ament_cmake REQUIRED)
 find_package(OpenCV REQUIRED)
+find_path(ZED_INCLUDE_DIR sl/Camera.hpp
+		PATHS /usr/local/zed/include)
+find_library(ZED_LIBRARY NAMES sl_zed
+		PATHS /usr/local/zed/lib)
+find_path(CUDA_INCLUDE_DIR cuda.h
+		PATHS /usr/local/cuda/include)
+
+if(NOT ZED_INCLUDE_DIR OR NOT ZED_LIBRARY OR NOT CUDA_INCLUDE_DIR)
+	message(WARNING
+		"ZED SDK or CUDA headers not found; zed_sdk will not be built. "
+		"Install the dependencies or set ZED_INCLUDE_DIR, ZED_LIBRARY, "
+		"and CUDA_INCLUDE_DIR.")
+else()
+	add_executable(zed_sdk
+		modules/feature_extraction/zed_sdk.cpp
+	)
+	target_include_directories(zed_sdk PRIVATE
+		${ZED_INCLUDE_DIR}
+		${CUDA_INCLUDE_DIR}
+	)
+	target_link_libraries(zed_sdk PRIVATE
+		${ZED_LIBRARY}
+		${OpenCV_LIBS}
+	)
+	set_target_properties(zed_sdk PROPERTIES
+		INSTALL_RPATH "/usr/local/zed/lib"
+		BUILD_RPATH "/usr/local/zed/lib"
+	)
+	install(TARGETS zed_sdk DESTINATION lib/${PROJECT_NAME})
+endif()
 
 add_executable(feature_extraction_node
     modules/feature_extraction/feature_extraction.cpp
