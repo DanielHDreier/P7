@@ -1,41 +1,43 @@
+#pragma once
+
+#include <array>
+#include <cstddef>
+#include <vector>
+
 namespace MotionEstimation
 {
-    struct FeaturePoint
-    {
-        double x;
-        double y;
-        double z;
-        double timestamp;
-    };
+struct MotionOutput
+{
+    double dx = 0.0;
+    double dy = 0.0;
+    double dz = 0.0;
+    double vx = 0.0;
+    double vy = 0.0;
+    double vz = 0.0;
+    double t_start = 0.0;
+    double t_end = 0.0;
+    std::size_t inlier_count = 0;
+    bool valid = false;
+    std::array<double, 36> covariance{};
+};
 
-    struct Features
-    {
-        FeaturePoint current;
-        FeaturePoint prior;
-    };
-
-    struct MotionOutput
-    {
-        // Delta: Translation and Rotation
-        double dx, dy, dz;
-        double vx, vy, vz;
-        double t_start, t_end;
-    };
-    MotionOutput calcMotion(const Features &features) // Function to calc d_motion
-    {
-        MotionOutput output{};
-
-        output.dx = features.current.x - features.prior.x;
-        output.dy = features.current.y - features.prior.y;
-        output.dz = features.current.z - features.prior.z;
-
-        output.vx = (features.current.x - features.prior.x) / (features.current.timestamp - features.prior.timestamp);
-        output.vy = (features.current.y - features.prior.y) / (features.current.timestamp - features.prior.timestamp);
-        output.vz = (features.current.z - features.prior.z) / (features.current.timestamp - features.prior.timestamp);
-
-        output.t_start = features.prior.timestamp;
-        output.t_end = features.current.timestamp;
-
-        return output;
-    }
+MotionOutput estimateMotion(
+    const std::vector<float> &previous_x,
+    const std::vector<float> &previous_y,
+    const std::vector<float> &previous_z,
+    const std::vector<float> &previous_descriptors,
+    int previous_descriptor_rows,
+    int previous_descriptor_cols,
+    const std::vector<float> &current_x,
+    const std::vector<float> &current_y,
+    const std::vector<float> &current_z,
+    const std::vector<float> &current_descriptors,
+    int descriptor_rows,
+    int descriptor_cols,
+    double previous_time,
+    double current_time,
+    double fx,
+    double fy,
+    double cx,
+    double cy);
 }

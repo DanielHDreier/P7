@@ -8,6 +8,16 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
 find_package(ament_cmake REQUIRED)
 find_package(OpenCV REQUIRED)
+find_package(rclcpp REQUIRED)
+find_package(rosidl_default_generators REQUIRED)
+find_package(std_msgs REQUIRED)
+find_package(sensor_msgs REQUIRED)
+
+rosidl_generate_interfaces(${PROJECT_NAME}
+	msg/FeatureKeypoints.msg
+	msg/MotionEstimate.msg
+	DEPENDENCIES std_msgs
+)
 find_path(ZED_INCLUDE_DIR sl/Camera.hpp
 		PATHS /usr/local/zed/include)
 find_library(ZED_LIBRARY NAMES sl_zed
@@ -22,15 +32,24 @@ if(NOT ZED_INCLUDE_DIR OR NOT ZED_LIBRARY OR NOT CUDA_INCLUDE_DIR)
 		"and CUDA_INCLUDE_DIR.")
 else()
 	add_executable(zed_sdk
-		modules/feature_extraction/zed_sdk.cpp
+		modules/feature_extraction/feature_extracion_sdk.cpp
 	)
 	target_include_directories(zed_sdk PRIVATE
+		${CMAKE_CURRENT_SOURCE_DIR}/modules/feature_extraction/include
 		${ZED_INCLUDE_DIR}
 		${CUDA_INCLUDE_DIR}
 	)
-	target_link_libraries(zed_sdk PRIVATE
+	target_link_libraries(zed_sdk
 		${ZED_LIBRARY}
 		${OpenCV_LIBS}
+	)
+	ament_target_dependencies(zed_sdk
+		rclcpp
+		std_msgs
+		sensor_msgs
+	)
+	rosidl_target_interfaces(zed_sdk
+		${PROJECT_NAME} "rosidl_typesupport_cpp"
 	)
 	set_target_properties(zed_sdk PROPERTIES
 		INSTALL_RPATH "/usr/local/zed/lib"
@@ -61,6 +80,13 @@ add_executable(kalman_fusion_node
 
 add_executable(motion_estimation_node
 	modules/motion_estimation/motion_estimation.cpp
+)
+target_link_libraries(motion_estimation_node ${OpenCV_LIBS})
+ament_target_dependencies(motion_estimation_node
+	rclcpp
+)
+rosidl_target_interfaces(motion_estimation_node
+	${PROJECT_NAME} "rosidl_typesupport_cpp"
 )
 
 add_executable(navigation_node
