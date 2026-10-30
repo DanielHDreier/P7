@@ -12,6 +12,7 @@ find_package(rclcpp REQUIRED)
 find_package(rosidl_default_generators REQUIRED)
 find_package(std_msgs REQUIRED)
 find_package(sensor_msgs REQUIRED)
+find_path(I2C_INCLUDE_DIR i2c/smbus.h)
 
 rosidl_generate_interfaces(${PROJECT_NAME}
 	msg/FeatureKeypoints.msg
@@ -24,12 +25,17 @@ find_library(ZED_LIBRARY NAMES sl_zed
 		PATHS /usr/local/zed/lib)
 find_path(CUDA_INCLUDE_DIR cuda.h
 		PATHS /usr/local/cuda/include)
+find_path(POPSIFT_INCLUDE_DIR popsift/popsift.h
+		PATHS /usr/local/include /usr/include)
+find_library(POPSIFT_LIBRARY NAMES popsift
+		PATHS /usr/local/lib /usr/lib /usr/lib/aarch64-linux-gnu)
 
-if(NOT ZED_INCLUDE_DIR OR NOT ZED_LIBRARY OR NOT CUDA_INCLUDE_DIR)
+if(NOT ZED_INCLUDE_DIR OR NOT ZED_LIBRARY OR NOT CUDA_INCLUDE_DIR OR
+   NOT POPSIFT_INCLUDE_DIR OR NOT POPSIFT_LIBRARY)
 	message(WARNING
-		"ZED SDK or CUDA headers not found; zed_sdk will not be built. "
+		"ZED SDK, CUDA, or PopSift dependencies not found; zed_sdk will not be built. "
 		"Install the dependencies or set ZED_INCLUDE_DIR, ZED_LIBRARY, "
-		"and CUDA_INCLUDE_DIR.")
+		"CUDA_INCLUDE_DIR, POPSIFT_INCLUDE_DIR, and POPSIFT_LIBRARY.")
 else()
 	add_executable(zed_sdk
 		modules/feature_extraction/feature_extracion_sdk.cpp
@@ -38,10 +44,12 @@ else()
 		${CMAKE_CURRENT_SOURCE_DIR}/modules/feature_extraction/include
 		${ZED_INCLUDE_DIR}
 		${CUDA_INCLUDE_DIR}
+		${POPSIFT_INCLUDE_DIR}
 	)
 	target_link_libraries(zed_sdk
 		${ZED_LIBRARY}
 		${OpenCV_LIBS}
+		${POPSIFT_LIBRARY}
 	)
 	ament_target_dependencies(zed_sdk
 		rclcpp
@@ -101,6 +109,26 @@ target_include_directories(obstacle_detection_node PRIVATE
 	${CMAKE_CURRENT_SOURCE_DIR}/modules/feature_extraction/include
 )
 
+if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/modules/imu/imu.cpp" AND I2C_INCLUDE_DIR)
+	add_executable(imu_node
+		modules/imu/imu.cpp
+	)
+	target_include_directories(imu_node PRIVATE
+		${I2C_INCLUDE_DIR}
+	)
+	target_link_libraries(imu_node
+	    	i2c
+	)
+	ament_target_dependencies(imu_node
+		rclcpp
+		sensor_msgs
+	)
+else()
+	message(WARNING
+		"imu_node will not be built because i2c/smbus.h was not found. "
+		"Install libi2c-dev on the target system.")
+endif()
+
 install(TARGETS
 	feature_extraction_node
 	kalman_fusion_node
@@ -109,6 +137,10 @@ install(TARGETS
 	obstacle_detection_node
 	DESTINATION lib/${PROJECT_NAME}
 )
+
+if(TARGET imu_node)
+	install(TARGETS imu_node DESTINATION lib/${PROJECT_NAME})
+endif()
 
 if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/launch")
 	install(DIRECTORY launch/
