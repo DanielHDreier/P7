@@ -1,10 +1,13 @@
 from launch import LaunchDescription
 from launch.actions import DeclareLaunchArgument
-from launch.substitutions import LaunchConfiguration
+from launch.substitutions import LaunchConfiguration, PathJoinSubstitution
 from launch_ros.actions import Node
+from launch_ros.substitutions import FindPackageShare
 
 
 def generate_launch_description():
+    package_share = FindPackageShare("woodland_navigation")
+    imu_calibration_file = LaunchConfiguration("imu_calibration_file")
     filter_type = LaunchConfiguration("filter_type")
     visual_velocity_variance = LaunchConfiguration("visual_velocity_variance")
     innovation_gate = LaunchConfiguration("innovation_gate")
@@ -24,6 +27,13 @@ def generate_launch_description():
 
     return LaunchDescription([
         DeclareLaunchArgument(
+            "imu_calibration_file",
+            default_value=PathJoinSubstitution(
+                [package_share, "config", "imu_calibration.yaml"]
+            ),
+            description="ROS parameter file with accelerometer and gyro calibration",
+        ),
+        DeclareLaunchArgument(
             "forward_sign",
             default_value="-1.0",
             description="Sign converting ZED optical-frame Z motion to base forward motion",
@@ -36,7 +46,7 @@ def generate_launch_description():
         DeclareLaunchArgument(
             "filter_type",
             default_value="ekf",
-            description="Odometry filter: ekf, eskf, inekf, or ikf",
+            description="Planar odometry filter: ekf, eskf, inekf, or ikf",
         ),
         DeclareLaunchArgument("visual_velocity_variance", default_value="0.03"),
         DeclareLaunchArgument("innovation_gate", default_value="9.21"),
@@ -56,6 +66,7 @@ def generate_launch_description():
             executable="imu_node",
             name="imu_node",
             output="screen",
+            parameters=[imu_calibration_file],
         ),
         Node(
             package="woodland_navigation",

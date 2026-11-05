@@ -71,33 +71,11 @@ else()
     install(TARGETS zed_sdk DESTINATION lib/${PROJECT_NAME})
 endif()
 
-add_executable(feature_extraction_node
-    modules/feature_extraction/feature_extraction.cpp
-    modules/feature_extraction/sub_module/image_input.cpp
-    modules/feature_extraction/sub_module/feature_extractor.cpp
-)
-target_include_directories(feature_extraction_node PRIVATE
-    ${CMAKE_CURRENT_SOURCE_DIR}/modules/feature_extraction/include
-)
-target_link_libraries(feature_extraction_node PRIVATE ${OpenCV_LIBS})
-
 if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/modules/feature_extraction/images")
     install(DIRECTORY modules/feature_extraction/images/
         DESTINATION share/${PROJECT_NAME}/images
     )
 endif()
-
-add_executable(kalman_fusion_node
-    modules/kalman_Fusion/kalman_fusion.cpp
-)
-target_link_libraries(kalman_fusion_node Eigen3::Eigen)
-ament_target_dependencies(kalman_fusion_node
-    rclcpp
-    nav_msgs
-    sensor_msgs
-    geometry_msgs
-    tf2_ros
-)
 
 add_executable(motion_estimation_node
     modules/motion_estimation/motion_estimation.cpp
@@ -121,20 +99,24 @@ rosidl_target_interfaces(visual_odom_adapter
     ${PROJECT_NAME} "rosidl_typesupport_cpp"
 )
 
+add_executable(kalman_fusion_node
+    modules/kalman_Fusion/kalman_fusion.cpp
+)
+target_link_libraries(kalman_fusion_node Eigen3::Eigen)
+ament_target_dependencies(kalman_fusion_node
+    rclcpp
+    nav_msgs
+    sensor_msgs
+    geometry_msgs
+    tf2_ros
+)
+
 add_executable(arduino_base_controller
     modules/navigation/arduino_base_controller.cpp
 )
 ament_target_dependencies(arduino_base_controller
     rclcpp
     geometry_msgs
-)
-
-add_executable(obstacle_detection_node
-    modules/obstacle_detection/obstacle_detection.cpp
-    modules/feature_extraction/sub_module/camera_position.cpp
-)
-target_include_directories(obstacle_detection_node PRIVATE
-    ${CMAKE_CURRENT_SOURCE_DIR}/modules/feature_extraction/include
 )
 
 # --- IMU and Calibration Nodes ---
@@ -155,7 +137,7 @@ if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/modules/imu/imu.cpp" AND I2C_INCLUDE_DIR)
 
     # Interactive calibration client node
     add_executable(imu_calibration_node
-        modules/imu/imu_calibration_node.cpp
+        modules/imu/imu_calibraiton/imu_calibration_node.cpp
     )
     ament_target_dependencies(imu_calibration_node
         rclcpp
@@ -168,12 +150,10 @@ endif()
 
 # --- Installation Targets ---
 install(TARGETS
-    feature_extraction_node
-    kalman_fusion_node
     motion_estimation_node
     visual_odom_adapter
+    kalman_fusion_node
     arduino_base_controller
-    obstacle_detection_node
     DESTINATION lib/${PROJECT_NAME}
 )
 
@@ -184,6 +164,12 @@ endif()
 if(TARGET imu_calibration_node)
     install(TARGETS imu_calibration_node DESTINATION lib/${PROJECT_NAME})
 endif()
+
+install(PROGRAMS
+    modules/imu/imu_calibraiton/imu_calibration.py
+    DESTINATION lib/${PROJECT_NAME}
+    RENAME imu_calibration.py
+)
 
 if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/launch")
     install(DIRECTORY launch/
