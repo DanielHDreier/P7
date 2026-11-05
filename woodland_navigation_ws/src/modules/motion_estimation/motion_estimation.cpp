@@ -1,6 +1,7 @@
 #include "motion_estimation.hpp"
 
 #include <algorithm>
+#include <cmath>
 #include <opencv2/calib3d.hpp>
 #include <opencv2/core.hpp>
 #include <opencv2/features2d.hpp>
@@ -20,10 +21,6 @@ public:
     MotionEstimationNode()
         : Node("motion_estimation")
     {
-        fx_ = declare_parameter<double>("fx", 1.0);
-        fy_ = declare_parameter<double>("fy", 1.0);
-        cx_ = declare_parameter<double>("cx", 0.0);
-        cy_ = declare_parameter<double>("cy", 0.0);
         publisher_ = create_publisher<MotionMsg>("motion_estimate", 10);
         subscription_ = create_subscription<FeatureMsg>(
             "feature",
@@ -56,10 +53,10 @@ private:
                     static_cast<int>(message->descriptor_cols),
                     previous_time,
                     current_time,
-                    fx_,
-                    fy_,
-                    cx_,
-                    cy_);
+                    message->fx,
+                    message->fy,
+                    message->cx,
+                    message->cy);
             publishEstimate(*message, estimate);
         }
         previous_ = message;
@@ -88,10 +85,6 @@ private:
         publisher_->publish(message);
     }
 
-    double fx_;
-    double fy_;
-    double cx_;
-    double cy_;
     FeatureMsg::SharedPtr previous_;
     rclcpp::Publisher<MotionMsg>::SharedPtr publisher_;
     rclcpp::Subscription<FeatureMsg>::SharedPtr subscription_;
@@ -139,7 +132,10 @@ MotionOutput estimateMotion(
         std::min({previous_x.size(), previous_y.size(), previous_z.size()});
     const std::size_t current_count =
         std::min({current_x.size(), current_y.size(), current_z.size()});
-    if (previous_count < 6 || current_count < 6 || fx <= 0.0 || fy <= 0.0)
+    if (previous_count < 6 || current_count < 6 ||
+        !std::isfinite(fx) || !std::isfinite(fy) ||
+        !std::isfinite(cx) || !std::isfinite(cy) ||
+        fx <= 0.0 || fy <= 0.0)
     {
         return output;
     }

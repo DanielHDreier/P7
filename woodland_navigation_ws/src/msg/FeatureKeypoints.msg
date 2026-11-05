@@ -1,4 +1,8 @@
 std_msgs/Header header
+float32 fx
+float32 fy
+float32 cx
+float32 cy
 float32[] x
 float32[] y
 float32[] size

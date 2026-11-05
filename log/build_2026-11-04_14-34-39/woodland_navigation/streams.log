@@ -1,0 +1,176 @@
+[0.047s] Invoking command in '/home/xavier/P7/build/woodland_navigation': CMAKE_PREFIX_PATH=/opt/ros/foxy /home/xavier/.local/bin/cmake --build /home/xavier/P7/build/woodland_navigation -- -j8 -l8
+[0.351s] [  1%] Built target woodland_navigation__cpp
+[0.355s] [  8%] Built target woodland_navigation__rosidl_generator_c
+[0.357s] [ 13%] Built target obstacle_detection_node
+[0.372s] [ 20%] Built target feature_extraction_node
+[0.374s] [ 23%] Built target imu_node
+[0.377s] [ 26%] Built target arduino_base_controller
+[0.380s] [ 30%] Built target imu_calibration_node
+[0.404s] [ 36%] Built target woodland_navigation__rosidl_typesupport_cpp
+[0.411s] [ 43%] Built target woodland_navigation__rosidl_typesupport_introspection_c
+[0.425s] [ 53%] Built target woodland_navigation__rosidl_typesupport_fastrtps_cpp
+[0.425s] [ 56%] Built target woodland_navigation__rosidl_typesupport_c
+[0.430s] [ 63%] Built target woodland_navigation__rosidl_typesupport_introspection_cpp
+[0.448s] [ 66%] Built target kalman_fusion_node
+[0.479s] [ 73%] Built target woodland_navigation__rosidl_typesupport_fastrtps_c
+[0.516s] [ 73%] Built target woodland_navigation
+[0.556s] [ 75%] Built target woodland_navigation__py
+[0.576s] [ 78%] Built target visual_odom_adapter
+[0.578s] [ 81%] Built target motion_estimation_node
+[0.578s] [ 85%] Built target zed_sdk
+[0.606s] [ 90%] Built target woodland_navigation__python
+[0.653s] [ 93%] Built target woodland_navigation__rosidl_typesupport_introspection_c__pyext
+[0.654s] [100%] Built target woodland_navigation__rosidl_typesupport_fastrtps_c__pyext
+[0.654s] [100%] Built target woodland_navigation__rosidl_typesupport_c__pyext
+[0.682s] Invoked command in '/home/xavier/P7/build/woodland_navigation' returned '0': CMAKE_PREFIX_PATH=/opt/ros/foxy /home/xavier/.local/bin/cmake --build /home/xavier/P7/build/woodland_navigation -- -j8 -l8
+[0.914s] Invoking command in '/home/xavier/P7/build/woodland_navigation': CMAKE_PREFIX_PATH=/opt/ros/foxy /home/xavier/.local/bin/cmake --install /home/xavier/P7/build/woodland_navigation
+[1.123s] -- Install configuration: ""
+[1.124s] -- Up-to-date: /home/xavier/P7/install/woodland_navigation/share/ament_index/resource_index/rosidl_interfaces/woodland_navigation
+[1.124s] -- Up-to-date: /home/xavier/P7/install/woodland_navigation/include/woodland_navigation
+[1.125s] -- Up-to-date: /home/xavier/P7/install/woodland_navigation/include/woodland_navigation/msg
+[1.125s] -- Up-to-date: /home/xavier/P7/install/woodland_navigation/include/woodland_navigation/msg/rosidl_generator_c__visibility_control.h
+[1.126s] -- Up-to-date: /home/xavier/P7/install/woodland_navigation/include/woodland_navigation/msg/motion_estimate.h
+[1.126s] -- Up-to-date: /home/xavier/P7/install/woodland_navigation/include/woodland_navigation/msg/feature_keypoints.h
+[1.127s] -- Up-to-date: /home/xavier/P7/install/woodland_navigation/include/woodland_navigation/msg/detail
+[1.129s] -- Up-to-date: /home/xavier/P7/install/woodland_navigation/include/woodland_navigation/msg/detail/feature_keypoints__struct.h
+[1.130s] -- Up-to-date: /home/xavier/P7/install/woodland_navigation/include/woodland_navigation/msg/detail/motion_estimate__type_support.h
+[1.130s] -- Up-to-date: /home/xavier/P7/install/woodland_navigation/include/woodland_navigation/msg/detail/feature_keypoints__functions.h
+[1.130s] -- Up-to-date: /home/xavier/P7/install/woodland_navigation/include/woodland_navigation/msg/detail/motion_estimate__functions.c
+[1.132s] -- Up-to-date: /home/xavier/P7/install/woodland_navigation/include/woodland_navigation/msg/detail/feature_keypoints__functions.c
+[1.132s] -- Up-to-date: /home/xavier/P7/install/woodland_navigation/include/woodland_navigation/msg/detail/motion_estimate__functions.h
+[1.133s] -- Up-to-date: /home/xavier/P7/install/woodland_navigation/include/woodland_navigation/msg/detail/motion_estimate__struct.h
+[1.133s] -- Up-to-date: /home/xavier/P7/install/woodland_navigation/include/woodland_navigation/msg/detail/feature_keypoints__type_support.h
+[1.133s] -- Up-to-date: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/environment/library_path.sh
+[1.134s] -- Up-to-date: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/environment/library_path.dsv
+[1.134s] -- Up-to-date: /home/xavier/P7/install/woodland_navigation/lib/libwoodland_navigation__rosidl_generator_c.so
+[1.134s] -- Up-to-date: /home/xavier/P7/install/woodland_navigation/include/woodland_navigation
+[1.135s] -- Up-to-date: /home/xavier/P7/install/woodland_navigation/include/woodland_navigation/msg
+[1.135s] -- Up-to-date: /home/xavier/P7/install/woodland_navigation/include/woodland_navigation/msg/rosidl_typesupport_fastrtps_c__visibility_control.h
+[1.137s] -- Up-to-date: /home/xavier/P7/install/woodland_navigation/include/woodland_navigation/msg/detail
+[1.138s] -- Up-to-date: /home/xavier/P7/install/woodland_navigation/include/woodland_navigation/msg/detail/feature_keypoints__rosidl_typesupport_fastrtps_c.h
+[1.139s] -- Up-to-date: /home/xavier/P7/install/woodland_navigation/include/woodland_navigation/msg/detail/motion_estimate__rosidl_typesupport_fastrtps_c.h
+[1.139s] -- Up-to-date: /home/xavier/P7/install/woodland_navigation/lib/libwoodland_navigation__rosidl_typesupport_fastrtps_c.so
+[1.140s] -- Up-to-date: /home/xavier/P7/install/woodland_navigation/include/woodland_navigation
+[1.140s] -- Up-to-date: /home/xavier/P7/install/woodland_navigation/include/woodland_navigation/msg
+[1.140s] -- Up-to-date: /home/xavier/P7/install/woodland_navigation/include/woodland_navigation/msg/rosidl_typesupport_fastrtps_cpp__visibility_control.h
+[1.140s] -- Up-to-date: /home/xavier/P7/install/woodland_navigation/include/woodland_navigation/msg/detail
+[1.141s] -- Up-to-date: /home/xavier/P7/install/woodland_navigation/include/woodland_navigation/msg/detail/dds_fastrtps
+[1.141s] -- Up-to-date: /home/xavier/P7/install/woodland_navigation/include/woodland_navigation/msg/detail/feature_keypoints__rosidl_typesupport_fastrtps_cpp.hpp
+[1.142s] -- Up-to-date: /home/xavier/P7/install/woodland_navigation/include/woodland_navigation/msg/detail/motion_estimate__rosidl_typesupport_fastrtps_cpp.hpp
+[1.142s] -- Up-to-date: /home/xavier/P7/install/woodland_navigation/lib/libwoodland_navigation__rosidl_typesupport_fastrtps_cpp.so
+[1.143s] -- Up-to-date: /home/xavier/P7/install/woodland_navigation/include/woodland_navigation
+[1.143s] -- Up-to-date: /home/xavier/P7/install/woodland_navigation/include/woodland_navigation/msg
+[1.143s] -- Up-to-date: /home/xavier/P7/install/woodland_navigation/include/woodland_navigation/msg/rosidl_typesupport_introspection_c__visibility_control.h
+[1.144s] -- Up-to-date: /home/xavier/P7/install/woodland_navigation/include/woodland_navigation/msg/detail
+[1.144s] -- Up-to-date: /home/xavier/P7/install/woodland_navigation/include/woodland_navigation/msg/detail/motion_estimate__rosidl_typesupport_introspection_c.h
+[1.144s] -- Up-to-date: /home/xavier/P7/install/woodland_navigation/include/woodland_navigation/msg/detail/motion_estimate__type_support.c
+[1.144s] -- Up-to-date: /home/xavier/P7/install/woodland_navigation/include/woodland_navigation/msg/detail/feature_keypoints__type_support.c
+[1.145s] -- Up-to-date: /home/xavier/P7/install/woodland_navigation/include/woodland_navigation/msg/detail/feature_keypoints__rosidl_typesupport_introspection_c.h
+[1.145s] -- Up-to-date: /home/xavier/P7/install/woodland_navigation/lib/libwoodland_navigation__rosidl_typesupport_introspection_c.so
+[1.145s] -- Up-to-date: /home/xavier/P7/install/woodland_navigation/lib/libwoodland_navigation__rosidl_typesupport_c.so
+[1.145s] -- Up-to-date: /home/xavier/P7/install/woodland_navigation/include/woodland_navigation
+[1.146s] -- Up-to-date: /home/xavier/P7/install/woodland_navigation/include/woodland_navigation/msg
+[1.146s] -- Up-to-date: /home/xavier/P7/install/woodland_navigation/include/woodland_navigation/msg/rosidl_generator_cpp__visibility_control.hpp
+[1.146s] -- Up-to-date: /home/xavier/P7/install/woodland_navigation/include/woodland_navigation/msg/feature_keypoints.hpp
+[1.146s] -- Up-to-date: /home/xavier/P7/install/woodland_navigation/include/woodland_navigation/msg/motion_estimate.hpp
+[1.147s] -- Up-to-date: /home/xavier/P7/install/woodland_navigation/include/woodland_navigation/msg/detail
+[1.147s] -- Up-to-date: /home/xavier/P7/install/woodland_navigation/include/woodland_navigation/msg/detail/feature_keypoints__type_support.hpp
+[1.147s] -- Up-to-date: /home/xavier/P7/install/woodland_navigation/include/woodland_navigation/msg/detail/feature_keypoints__builder.hpp
+[1.148s] -- Up-to-date: /home/xavier/P7/install/woodland_navigation/include/woodland_navigation/msg/detail/feature_keypoints__struct.hpp
+[1.148s] -- Up-to-date: /home/xavier/P7/install/woodland_navigation/include/woodland_navigation/msg/detail/motion_estimate__type_support.hpp
+[1.148s] -- Up-to-date: /home/xavier/P7/install/woodland_navigation/include/woodland_navigation/msg/detail/motion_estimate__builder.hpp
+[1.148s] -- Up-to-date: /home/xavier/P7/install/woodland_navigation/include/woodland_navigation/msg/detail/feature_keypoints__traits.hpp
+[1.149s] -- Up-to-date: /home/xavier/P7/install/woodland_navigation/include/woodland_navigation/msg/detail/motion_estimate__traits.hpp
+[1.149s] -- Up-to-date: /home/xavier/P7/install/woodland_navigation/include/woodland_navigation/msg/detail/motion_estimate__struct.hpp
+[1.149s] -- Up-to-date: /home/xavier/P7/install/woodland_navigation/include/woodland_navigation
+[1.150s] -- Up-to-date: /home/xavier/P7/install/woodland_navigation/include/woodland_navigation/msg
+[1.150s] -- Up-to-date: /home/xavier/P7/install/woodland_navigation/include/woodland_navigation/msg/detail
+[1.150s] -- Up-to-date: /home/xavier/P7/install/woodland_navigation/include/woodland_navigation/msg/detail/motion_estimate__rosidl_typesupport_introspection_cpp.hpp
+[1.150s] -- Up-to-date: /home/xavier/P7/install/woodland_navigation/include/woodland_navigation/msg/detail/feature_keypoints__type_support.cpp
+[1.151s] -- Up-to-date: /home/xavier/P7/install/woodland_navigation/include/woodland_navigation/msg/detail/feature_keypoints__rosidl_typesupport_introspection_cpp.hpp
+[1.151s] -- Up-to-date: /home/xavier/P7/install/woodland_navigation/include/woodland_navigation/msg/detail/motion_estimate__type_support.cpp
+[1.151s] -- Up-to-date: /home/xavier/P7/install/woodland_navigation/lib/libwoodland_navigation__rosidl_typesupport_introspection_cpp.so
+[1.152s] -- Up-to-date: /home/xavier/P7/install/woodland_navigation/lib/libwoodland_navigation__rosidl_typesupport_cpp.so
+[1.152s] -- Up-to-date: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/environment/pythonpath.sh
+[1.152s] -- Up-to-date: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/environment/pythonpath.dsv
+[1.152s] -- Up-to-date: /home/xavier/P7/install/woodland_navigation/lib/python3.8/site-packages/woodland_navigation/__init__.py
+[1.243s] -- Up-to-date: /home/xavier/P7/install/woodland_navigation/lib/python3.8/site-packages/woodland_navigation/msg
+[1.244s] -- Up-to-date: /home/xavier/P7/install/woodland_navigation/lib/python3.8/site-packages/woodland_navigation/msg/_feature_keypoints_s.c
+[1.244s] -- Up-to-date: /home/xavier/P7/install/woodland_navigation/lib/python3.8/site-packages/woodland_navigation/msg/_feature_keypoints.py
+[1.244s] -- Up-to-date: /home/xavier/P7/install/woodland_navigation/lib/python3.8/site-packages/woodland_navigation/msg/_motion_estimate.py
+[1.245s] -- Up-to-date: /home/xavier/P7/install/woodland_navigation/lib/python3.8/site-packages/woodland_navigation/msg/__init__.py
+[1.245s] -- Up-to-date: /home/xavier/P7/install/woodland_navigation/lib/python3.8/site-packages/woodland_navigation/msg/_motion_estimate_s.c
+[1.245s] -- Up-to-date: /home/xavier/P7/install/woodland_navigation/lib/python3.8/site-packages/woodland_navigation/woodland_navigation_s__rosidl_typesupport_fastrtps_c.cpython-38-aarch64-linux-gnu.so
+[1.246s] -- Up-to-date: /home/xavier/P7/install/woodland_navigation/lib/python3.8/site-packages/woodland_navigation/woodland_navigation_s__rosidl_typesupport_introspection_c.cpython-38-aarch64-linux-gnu.so
+[1.248s] -- Up-to-date: /home/xavier/P7/install/woodland_navigation/lib/python3.8/site-packages/woodland_navigation/woodland_navigation_s__rosidl_typesupport_c.cpython-38-aarch64-linux-gnu.so
+[1.249s] -- Up-to-date: /home/xavier/P7/install/woodland_navigation/lib/libwoodland_navigation__python.so
+[1.250s] -- Up-to-date: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/msg/FeatureKeypoints.idl
+[1.251s] -- Up-to-date: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/msg/MotionEstimate.idl
+[1.251s] -- Up-to-date: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/msg/FeatureKeypoints.msg
+[1.252s] -- Up-to-date: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/msg/MotionEstimate.msg
+[1.252s] -- Up-to-date: /home/xavier/P7/install/woodland_navigation/lib/woodland_navigation/zed_sdk
+[1.253s] -- Up-to-date: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/images
+[1.254s] -- Up-to-date: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/images/Stair_Levels.jpg
+[1.254s] -- Up-to-date: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/images/Ramp_Depression.jpg
+[1.255s] -- Up-to-date: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/images/annotated_features.png
+[1.255s] -- Up-to-date: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/images/Trees.jpg
+[1.256s] -- Up-to-date: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/images/Tunnel.jpg
+[1.256s] -- Up-to-date: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/images/Bushes.jpg
+[1.256s] -- Up-to-date: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/images/Bush_And_Tree.jpg
+[1.256s] -- Up-to-date: /home/xavier/P7/install/woodland_navigation/lib/woodland_navigation/feature_extraction_node
+[1.257s] -- Up-to-date: /home/xavier/P7/install/woodland_navigation/lib/woodland_navigation/kalman_fusion_node
+[1.257s] -- Up-to-date: /home/xavier/P7/install/woodland_navigation/lib/woodland_navigation/motion_estimation_node
+[1.259s] -- Up-to-date: /home/xavier/P7/install/woodland_navigation/lib/woodland_navigation/visual_odom_adapter
+[1.261s] -- Up-to-date: /home/xavier/P7/install/woodland_navigation/lib/woodland_navigation/arduino_base_controller
+[1.263s] -- Up-to-date: /home/xavier/P7/install/woodland_navigation/lib/woodland_navigation/obstacle_detection_node
+[1.264s] -- Up-to-date: /home/xavier/P7/install/woodland_navigation/lib/woodland_navigation/imu_node
+[1.265s] -- Up-to-date: /home/xavier/P7/install/woodland_navigation/lib/woodland_navigation/imu_calibration_node
+[1.268s] -- Up-to-date: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/launch
+[1.268s] -- Up-to-date: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/launch/sensors.launch.py
+[1.268s] -- Up-to-date: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/launch/navigation.launch.py
+[1.270s] -- Up-to-date: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/launch/__pycache__
+[1.271s] -- Up-to-date: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/launch/__pycache__/navigation.launch.cpython-38.pyc
+[1.271s] -- Up-to-date: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/launch/__pycache__/sensors.launch.cpython-38.pyc
+[1.272s] -- Up-to-date: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/launch/__pycache__/mapping.launch.cpython-38.pyc
+[1.273s] -- Up-to-date: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/launch/__pycache__/base_controller.launch.cpython-38.pyc
+[1.275s] -- Up-to-date: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/launch/mapping.launch.py
+[1.276s] -- Up-to-date: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/launch/navigation_rviz.launch.py
+[1.276s] -- Up-to-date: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/launch/base_controller.launch.py
+[1.277s] -- Up-to-date: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/config
+[1.277s] -- Up-to-date: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/config/base_controller.yaml
+[1.277s] -- Installing: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/config/nav2_params.yaml
+[1.278s] -- Up-to-date: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/config/ekf.yaml
+[1.278s] -- Up-to-date: /home/xavier/P7/install/woodland_navigation/share/ament_index/resource_index/package_run_dependencies/woodland_navigation
+[1.278s] -- Up-to-date: /home/xavier/P7/install/woodland_navigation/share/ament_index/resource_index/parent_prefix_path/woodland_navigation
+[1.278s] -- Up-to-date: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/environment/ament_prefix_path.sh
+[1.279s] -- Up-to-date: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/environment/ament_prefix_path.dsv
+[1.279s] -- Up-to-date: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/environment/path.sh
+[1.279s] -- Up-to-date: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/environment/path.dsv
+[1.280s] -- Up-to-date: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/local_setup.bash
+[1.281s] -- Up-to-date: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/local_setup.sh
+[1.284s] -- Up-to-date: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/local_setup.zsh
+[1.285s] -- Up-to-date: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/local_setup.dsv
+[1.286s] -- Installing: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/package.dsv
+[1.288s] -- Up-to-date: /home/xavier/P7/install/woodland_navigation/share/ament_index/resource_index/packages/woodland_navigation
+[1.289s] -- Up-to-date: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/cmake/woodland_navigation__rosidl_generator_cExport.cmake
+[1.291s] -- Up-to-date: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/cmake/woodland_navigation__rosidl_generator_cExport-noconfig.cmake
+[1.291s] -- Up-to-date: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/cmake/woodland_navigation__rosidl_typesupport_introspection_cExport.cmake
+[1.292s] -- Up-to-date: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/cmake/woodland_navigation__rosidl_typesupport_introspection_cExport-noconfig.cmake
+[1.292s] -- Up-to-date: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/cmake/woodland_navigation__rosidl_typesupport_cExport.cmake
+[1.294s] -- Up-to-date: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/cmake/woodland_navigation__rosidl_typesupport_cExport-noconfig.cmake
+[1.295s] -- Up-to-date: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/cmake/woodland_navigation__rosidl_generator_cppExport.cmake
+[1.296s] -- Up-to-date: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/cmake/woodland_navigation__rosidl_typesupport_introspection_cppExport.cmake
+[1.297s] -- Up-to-date: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/cmake/woodland_navigation__rosidl_typesupport_introspection_cppExport-noconfig.cmake
+[1.297s] -- Up-to-date: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/cmake/woodland_navigation__rosidl_typesupport_cppExport.cmake
+[1.298s] -- Up-to-date: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/cmake/woodland_navigation__rosidl_typesupport_cppExport-noconfig.cmake
+[1.301s] -- Up-to-date: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/cmake/rosidl_cmake-extras.cmake
+[1.301s] -- Up-to-date: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/cmake/ament_cmake_export_dependencies-extras.cmake
+[1.302s] -- Up-to-date: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/cmake/ament_cmake_export_libraries-extras.cmake
+[1.303s] -- Up-to-date: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/cmake/ament_cmake_export_targets-extras.cmake
+[1.304s] -- Up-to-date: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/cmake/ament_cmake_export_include_directories-extras.cmake
+[1.305s] -- Up-to-date: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/cmake/rosidl_cmake_export_typesupport_libraries-extras.cmake
+[1.309s] -- Up-to-date: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/cmake/rosidl_cmake_export_typesupport_targets-extras.cmake
+[1.310s] -- Up-to-date: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/cmake/woodland_navigationConfig.cmake
+[1.311s] -- Up-to-date: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/cmake/woodland_navigationConfig-version.cmake
+[1.312s] -- Up-to-date: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/package.xml
+[1.313s] Invoked command in '/home/xavier/P7/build/woodland_navigation' returned '0': CMAKE_PREFIX_PATH=/opt/ros/foxy /home/xavier/.local/bin/cmake --install /home/xavier/P7/build/woodland_navigation

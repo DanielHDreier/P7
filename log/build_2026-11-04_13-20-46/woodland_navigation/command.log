@@ -1,0 +1,6 @@
+Invoking command in '/home/xavier/P7/build/woodland_navigation': CMAKE_PREFIX_PATH=/opt/ros/foxy /home/xavier/.local/bin/cmake /home/xavier/P7/woodland_navigation_ws/src -DCMAKE_INSTALL_PREFIX=/home/xavier/P7/install/woodland_navigation
+Invoked command in '/home/xavier/P7/build/woodland_navigation' returned '0': CMAKE_PREFIX_PATH=/opt/ros/foxy /home/xavier/.local/bin/cmake /home/xavier/P7/woodland_navigation_ws/src -DCMAKE_INSTALL_PREFIX=/home/xavier/P7/install/woodland_navigation
+Invoking command in '/home/xavier/P7/build/woodland_navigation': CMAKE_PREFIX_PATH=/opt/ros/foxy /home/xavier/.local/bin/cmake --build /home/xavier/P7/build/woodland_navigation -- -j8 -l8
+Invoked command in '/home/xavier/P7/build/woodland_navigation' returned '0': CMAKE_PREFIX_PATH=/opt/ros/foxy /home/xavier/.local/bin/cmake --build /home/xavier/P7/build/woodland_navigation -- -j8 -l8
+Invoking command in '/home/xavier/P7/build/woodland_navigation': CMAKE_PREFIX_PATH=/opt/ros/foxy /home/xavier/.local/bin/cmake --install /home/xavier/P7/build/woodland_navigation
+Invoked command in '/home/xavier/P7/build/woodland_navigation' returned '0': CMAKE_PREFIX_PATH=/opt/ros/foxy /home/xavier/.local/bin/cmake --install /home/xavier/P7/build/woodland_navigation

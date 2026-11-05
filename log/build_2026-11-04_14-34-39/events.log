@@ -1,0 +1,198 @@
+[0.000000] (-) TimerEvent: {}
+[0.000227] (-) JobUnselected: {'identifier': 'rc_nav'}
+[0.000346] (woodland_navigation) JobQueued: {'identifier': 'woodland_navigation', 'dependencies': OrderedDict()}
+[0.001600] (woodland_navigation) JobStarted: {'identifier': 'woodland_navigation'}
+[0.032953] (woodland_navigation) JobProgress: {'identifier': 'woodland_navigation', 'progress': 'cmake'}
+[0.036254] (woodland_navigation) JobProgress: {'identifier': 'woodland_navigation', 'progress': 'build'}
+[0.040089] (woodland_navigation) Command: {'cmd': ['/home/xavier/.local/bin/cmake', '--build', '/home/xavier/P7/build/woodland_navigation', '--', '-j8', '-l8'], 'cwd': '/home/xavier/P7/build/woodland_navigation', 'env': OrderedDict([('LESSOPEN', '| /usr/bin/lesspipe %s'), ('AUTO_LOCAL_ROUTING', 'false'), ('RUBBER_DUCK_AGENT', 'true'), ('COPILOT_EXP_COPILOT_CLI_EXECUTION_SUBAGENT', 'false'), ('AI_AGENT', 'github_copilot_vscode_agent'), ('USER', 'xavier'), ('SSH_CLIENT', '10.167.13.99 33844 22'), ('XDG_SESSION_TYPE', 'tty'), ('GIT_ASKPASS', ''), ('SHLVL', '2'), ('LD_LIBRARY_PATH', '/opt/ros/foxy/opt/yaml_cpp_vendor/lib:/opt/ros/foxy/opt/rviz_ogre_vendor/lib:/opt/ros/foxy/lib/aarch64-linux-gnu:/opt/ros/foxy/lib:/usr/local/cuda-11.4/lib64:'), ('MOTD_SHOWN', 'pam'), ('HOME', '/home/xavier'), ('GIT_CONFIG_COUNT', '3'), ('OLDPWD', '/home/xavier/.vscode-server'), ('COPILOT_CLI_RUN_AS_NODE', '1'), ('ROS_PYTHON_VERSION', '3'), ('COPILOT_CLI', '1'), ('SSH_ASKPASS', ''), ('ANTHROPIC_ADVISOR', 'false'), ('VISUAL', 'nano'), ('DBUS_SESSION_BUS_ADDRESS', 'unix:path=/run/user/1000/bus'), ('COPILOT_HOME', '/home/xavier/.copilot'), ('GIT_OPTIONAL_LOCKS', '0'), ('GCM_INTERACTIVE', 'Never'), ('ROS_DISTRO', 'foxy'), ('LOGNAME', 'xavier'), ('_', '/usr/bin/colcon'), ('ROS_VERSION', '2'), ('SKILL_CHAR_BUDGET', '30000'), ('XDG_SESSION_CLASS', 'user'), ('XDG_SESSION_ID', '12'), ('WINML_LOCAL_MODELS', 'false'), ('ROS_LOCALHOST_ONLY', '0'), ('GIT_CONFIG_VALUE_0', 'explicit'), ('PATH', '/home/xavier/.local/bin:/opt/ros/foxy/bin:/usr/local/cuda-11.4/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin:/home/xavier/.vscode-server/cli/servers/Stable-a717861c07586a53d83b80d742cd3f59b20a6273/server/node_modules/@vscode/ripgrep-universal/bin/linux-arm64:/home/xavier/.vscode-server/cli/servers/Stable-a717861c07586a53d83b80d742cd3f59b20a6273/server/node_modules/@github/copilot-sdk-linux-arm64/ripgrep/bin/linux-arm64'), ('GIT_CONFIG_VALUE_1', 'never'), ('CLAUDE_CODE_DISABLE_PRECOMPACT_SKIP', '1'), ('GIT_CONFIG_VALUE_2', ''), ('XDG_RUNTIME_DIR', '/run/user/1000'), ('LANG', 'en_AG'), ('LS_COLORS', ''), ('AMENT_PREFIX_PATH', '/opt/ros/foxy'), ('COPILOT_AGENT_SESSION_ID', '355a006c-4543-4b1f-a8cf-7efa0e3b88b5'), ('SHELL', '/bin/bash'), ('COPILOT_RUNTIME_PROCESS_FILE_LOGGING', '1'), ('GIT_TERMINAL_PROMPT', '0'), ('GIT_CONFIG_KEY_0', 'safe.bareRepository'), ('LESSCLOSE', '/usr/bin/lesspipe %s %s'), ('GIT_CONFIG_KEY_1', 'credential.interactive'), ('GIT_CONFIG_KEY_2', 'core.fsmonitor'), ('COPILOT_MCP_APPS', 'true'), ('PWD', '/home/xavier/P7/build/woodland_navigation'), ('AUTO_APPROVAL', 'true'), ('LC_ALL', 'en_US.UTF-8'), ('SSH_CONNECTION', '10.167.13.99 33844 10.167.13.218 22'), ('XDG_DATA_DIRS', '/usr/local/share:/usr/share:/var/lib/snapd/desktop'), ('COPILOT_ENABLE_BUILTIN_GITHUB_MCP', 'true'), ('PYTHONPATH', '/opt/ros/foxy/lib/python3.8/site-packages'), ('COPILOT_EXP_COPILOT_CLI_EXECUTION_SUBAGENT_MODEL', 'gpt-5.6-luna'), ('COLCON', '1'), ('COPILOT_CLI_ENABLED_FEATURE_FLAGS', 'SHELL_SPAWN_BACKEND,DYNAMIC_AUTO_TIERS'), ('EDITOR', 'nano'), ('CMAKE_PREFIX_PATH', '/opt/ros/foxy')]), 'shell': False}
+[0.099191] (-) TimerEvent: {}
+[0.199623] (-) TimerEvent: {}
+[0.300070] (-) TimerEvent: {}
+[0.352761] (woodland_navigation) StdoutLine: {'line': b'[  1%] Built target woodland_navigation__cpp\n'}
+[0.356197] (woodland_navigation) StdoutLine: {'line': b'[  8%] Built target woodland_navigation__rosidl_generator_c\n'}
+[0.358632] (woodland_navigation) StdoutLine: {'line': b'[ 13%] Built target obstacle_detection_node\n'}
+[0.373735] (woodland_navigation) StdoutLine: {'line': b'[ 20%] Built target feature_extraction_node\n'}
+[0.375894] (woodland_navigation) StdoutLine: {'line': b'[ 23%] Built target imu_node\n'}
+[0.378766] (woodland_navigation) StdoutLine: {'line': b'[ 26%] Built target arduino_base_controller\n'}
+[0.381281] (woodland_navigation) StdoutLine: {'line': b'[ 30%] Built target imu_calibration_node\n'}
+[0.400316] (-) TimerEvent: {}
+[0.405256] (woodland_navigation) StdoutLine: {'line': b'[ 36%] Built target woodland_navigation__rosidl_typesupport_cpp\n'}
+[0.412947] (woodland_navigation) StdoutLine: {'line': b'[ 43%] Built target woodland_navigation__rosidl_typesupport_introspection_c\n'}
+[0.426448] (woodland_navigation) StdoutLine: {'line': b'[ 53%] Built target woodland_navigation__rosidl_typesupport_fastrtps_cpp\n'}
+[0.427065] (woodland_navigation) StdoutLine: {'line': b'[ 56%] Built target woodland_navigation__rosidl_typesupport_c\n'}
+[0.431444] (woodland_navigation) StdoutLine: {'line': b'[ 63%] Built target woodland_navigation__rosidl_typesupport_introspection_cpp\n'}
+[0.449526] (woodland_navigation) StdoutLine: {'line': b'[ 66%] Built target kalman_fusion_node\n'}
+[0.480429] (woodland_navigation) StdoutLine: {'line': b'[ 73%] Built target woodland_navigation__rosidl_typesupport_fastrtps_c\n'}
+[0.500505] (-) TimerEvent: {}
+[0.517568] (woodland_navigation) StdoutLine: {'line': b'[ 73%] Built target woodland_navigation\n'}
+[0.557890] (woodland_navigation) StdoutLine: {'line': b'[ 75%] Built target woodland_navigation__py\n'}
+[0.577927] (woodland_navigation) StdoutLine: {'line': b'[ 78%] Built target visual_odom_adapter\n'}
+[0.579026] (woodland_navigation) StdoutLine: {'line': b'[ 81%] Built target motion_estimation_node\n'}
+[0.579817] (woodland_navigation) StdoutLine: {'line': b'[ 85%] Built target zed_sdk\n'}
+[0.600890] (-) TimerEvent: {}
+[0.607885] (woodland_navigation) StdoutLine: {'line': b'[ 90%] Built target woodland_navigation__python\n'}
+[0.654961] (woodland_navigation) StdoutLine: {'line': b'[ 93%] Built target woodland_navigation__rosidl_typesupport_introspection_c__pyext\n'}
+[0.655631] (woodland_navigation) StdoutLine: {'line': b'[100%] Built target woodland_navigation__rosidl_typesupport_fastrtps_c__pyext\n'}
+[0.655980] (woodland_navigation) StdoutLine: {'line': b'[100%] Built target woodland_navigation__rosidl_typesupport_c__pyext\n'}
+[0.683429] (woodland_navigation) CommandEnded: {'returncode': 0}
+[0.691626] (woodland_navigation) JobProgress: {'identifier': 'woodland_navigation', 'progress': 'install'}
+[0.701668] (-) TimerEvent: {}
+[0.802377] (-) TimerEvent: {}
+[0.902824] (-) TimerEvent: {}
+[0.909832] (woodland_navigation) Command: {'cmd': ['/home/xavier/.local/bin/cmake', '--install', '/home/xavier/P7/build/woodland_navigation'], 'cwd': '/home/xavier/P7/build/woodland_navigation', 'env': OrderedDict([('LESSOPEN', '| /usr/bin/lesspipe %s'), ('AUTO_LOCAL_ROUTING', 'false'), ('RUBBER_DUCK_AGENT', 'true'), ('COPILOT_EXP_COPILOT_CLI_EXECUTION_SUBAGENT', 'false'), ('AI_AGENT', 'github_copilot_vscode_agent'), ('USER', 'xavier'), ('SSH_CLIENT', '10.167.13.99 33844 22'), ('XDG_SESSION_TYPE', 'tty'), ('GIT_ASKPASS', ''), ('SHLVL', '2'), ('LD_LIBRARY_PATH', '/opt/ros/foxy/opt/yaml_cpp_vendor/lib:/opt/ros/foxy/opt/rviz_ogre_vendor/lib:/opt/ros/foxy/lib/aarch64-linux-gnu:/opt/ros/foxy/lib:/usr/local/cuda-11.4/lib64:'), ('MOTD_SHOWN', 'pam'), ('HOME', '/home/xavier'), ('GIT_CONFIG_COUNT', '3'), ('OLDPWD', '/home/xavier/.vscode-server'), ('COPILOT_CLI_RUN_AS_NODE', '1'), ('ROS_PYTHON_VERSION', '3'), ('COPILOT_CLI', '1'), ('SSH_ASKPASS', ''), ('ANTHROPIC_ADVISOR', 'false'), ('VISUAL', 'nano'), ('DBUS_SESSION_BUS_ADDRESS', 'unix:path=/run/user/1000/bus'), ('COPILOT_HOME', '/home/xavier/.copilot'), ('GIT_OPTIONAL_LOCKS', '0'), ('GCM_INTERACTIVE', 'Never'), ('ROS_DISTRO', 'foxy'), ('LOGNAME', 'xavier'), ('_', '/usr/bin/colcon'), ('ROS_VERSION', '2'), ('SKILL_CHAR_BUDGET', '30000'), ('XDG_SESSION_CLASS', 'user'), ('XDG_SESSION_ID', '12'), ('WINML_LOCAL_MODELS', 'false'), ('ROS_LOCALHOST_ONLY', '0'), ('GIT_CONFIG_VALUE_0', 'explicit'), ('PATH', '/home/xavier/.local/bin:/opt/ros/foxy/bin:/usr/local/cuda-11.4/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin:/home/xavier/.vscode-server/cli/servers/Stable-a717861c07586a53d83b80d742cd3f59b20a6273/server/node_modules/@vscode/ripgrep-universal/bin/linux-arm64:/home/xavier/.vscode-server/cli/servers/Stable-a717861c07586a53d83b80d742cd3f59b20a6273/server/node_modules/@github/copilot-sdk-linux-arm64/ripgrep/bin/linux-arm64'), ('GIT_CONFIG_VALUE_1', 'never'), ('CLAUDE_CODE_DISABLE_PRECOMPACT_SKIP', '1'), ('GIT_CONFIG_VALUE_2', ''), ('XDG_RUNTIME_DIR', '/run/user/1000'), ('LANG', 'en_AG'), ('LS_COLORS', ''), ('AMENT_PREFIX_PATH', '/opt/ros/foxy'), ('COPILOT_AGENT_SESSION_ID', '355a006c-4543-4b1f-a8cf-7efa0e3b88b5'), ('SHELL', '/bin/bash'), ('COPILOT_RUNTIME_PROCESS_FILE_LOGGING', '1'), ('GIT_TERMINAL_PROMPT', '0'), ('GIT_CONFIG_KEY_0', 'safe.bareRepository'), ('LESSCLOSE', '/usr/bin/lesspipe %s %s'), ('GIT_CONFIG_KEY_1', 'credential.interactive'), ('GIT_CONFIG_KEY_2', 'core.fsmonitor'), ('COPILOT_MCP_APPS', 'true'), ('PWD', '/home/xavier/P7/build/woodland_navigation'), ('AUTO_APPROVAL', 'true'), ('LC_ALL', 'en_US.UTF-8'), ('SSH_CONNECTION', '10.167.13.99 33844 10.167.13.218 22'), ('XDG_DATA_DIRS', '/usr/local/share:/usr/share:/var/lib/snapd/desktop'), ('COPILOT_ENABLE_BUILTIN_GITHUB_MCP', 'true'), ('PYTHONPATH', '/opt/ros/foxy/lib/python3.8/site-packages'), ('COPILOT_EXP_COPILOT_CLI_EXECUTION_SUBAGENT_MODEL', 'gpt-5.6-luna'), ('COLCON', '1'), ('COPILOT_CLI_ENABLED_FEATURE_FLAGS', 'SHELL_SPAWN_BACKEND,DYNAMIC_AUTO_TIERS'), ('EDITOR', 'nano'), ('CMAKE_PREFIX_PATH', '/opt/ros/foxy')]), 'shell': False}
+[1.003258] (-) TimerEvent: {}
+[1.103714] (-) TimerEvent: {}
+[1.123667] (woodland_navigation) StdoutLine: {'line': b'-- Install configuration: ""\n'}
+[1.125531] (woodland_navigation) StdoutLine: {'line': b'-- Up-to-date: /home/xavier/P7/install/woodland_navigation/share/ament_index/resource_index/rosidl_interfaces/woodland_navigation\n'}
+[1.125903] (woodland_navigation) StdoutLine: {'line': b'-- Up-to-date: /home/xavier/P7/install/woodland_navigation/include/woodland_navigation\n'}
+[1.126470] (woodland_navigation) StdoutLine: {'line': b'-- Up-to-date: /home/xavier/P7/install/woodland_navigation/include/woodland_navigation/msg\n'}
+[1.126752] (woodland_navigation) StdoutLine: {'line': b'-- Up-to-date: /home/xavier/P7/install/woodland_navigation/include/woodland_navigation/msg/rosidl_generator_c__visibility_control.h\n'}
+[1.127516] (woodland_navigation) StdoutLine: {'line': b'-- Up-to-date: /home/xavier/P7/install/woodland_navigation/include/woodland_navigation/msg/motion_estimate.h\n'}
+[1.128256] (woodland_navigation) StdoutLine: {'line': b'-- Up-to-date: /home/xavier/P7/install/woodland_navigation/include/woodland_navigation/msg/feature_keypoints.h\n'}
+[1.128537] (woodland_navigation) StdoutLine: {'line': b'-- Up-to-date: /home/xavier/P7/install/woodland_navigation/include/woodland_navigation/msg/detail\n'}
+[1.129561] (woodland_navigation) StdoutLine: {'line': b'-- Up-to-date: /home/xavier/P7/install/woodland_navigation/include/woodland_navigation/msg/detail/feature_keypoints__struct.h\n'}
+[1.131418] (woodland_navigation) StdoutLine: {'line': b'-- Up-to-date: /home/xavier/P7/install/woodland_navigation/include/woodland_navigation/msg/detail/motion_estimate__type_support.h\n'}
+[1.131986] (woodland_navigation) StdoutLine: {'line': b'-- Up-to-date: /home/xavier/P7/install/woodland_navigation/include/woodland_navigation/msg/detail/feature_keypoints__functions.h\n'}
+[1.132288] (woodland_navigation) StdoutLine: {'line': b'-- Up-to-date: /home/xavier/P7/install/woodland_navigation/include/woodland_navigation/msg/detail/motion_estimate__functions.c\n'}
+[1.132637] (woodland_navigation) StdoutLine: {'line': b'-- Up-to-date: /home/xavier/P7/install/woodland_navigation/include/woodland_navigation/msg/detail/feature_keypoints__functions.c\n'}
+[1.134034] (woodland_navigation) StdoutLine: {'line': b'-- Up-to-date: /home/xavier/P7/install/woodland_navigation/include/woodland_navigation/msg/detail/motion_estimate__functions.h\n'}
+[1.134368] (woodland_navigation) StdoutLine: {'line': b'-- Up-to-date: /home/xavier/P7/install/woodland_navigation/include/woodland_navigation/msg/detail/motion_estimate__struct.h\n'}
+[1.134851] (woodland_navigation) StdoutLine: {'line': b'-- Up-to-date: /home/xavier/P7/install/woodland_navigation/include/woodland_navigation/msg/detail/feature_keypoints__type_support.h\n'}
+[1.135123] (woodland_navigation) StdoutLine: {'line': b'-- Up-to-date: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/environment/library_path.sh\n'}
+[1.135412] (woodland_navigation) StdoutLine: {'line': b'-- Up-to-date: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/environment/library_path.dsv\n'}
+[1.135672] (woodland_navigation) StdoutLine: {'line': b'-- Up-to-date: /home/xavier/P7/install/woodland_navigation/lib/libwoodland_navigation__rosidl_generator_c.so\n'}
+[1.135938] (woodland_navigation) StdoutLine: {'line': b'-- Up-to-date: /home/xavier/P7/install/woodland_navigation/include/woodland_navigation\n'}
+[1.136491] (woodland_navigation) StdoutLine: {'line': b'-- Up-to-date: /home/xavier/P7/install/woodland_navigation/include/woodland_navigation/msg\n'}
+[1.136870] (woodland_navigation) StdoutLine: {'line': b'-- Up-to-date: /home/xavier/P7/install/woodland_navigation/include/woodland_navigation/msg/rosidl_typesupport_fastrtps_c__visibility_control.h\n'}
+[1.137532] (woodland_navigation) StdoutLine: {'line': b'-- Up-to-date: /home/xavier/P7/install/woodland_navigation/include/woodland_navigation/msg/detail\n'}
+[1.139470] (woodland_navigation) StdoutLine: {'line': b'-- Up-to-date: /home/xavier/P7/install/woodland_navigation/include/woodland_navigation/msg/detail/feature_keypoints__rosidl_typesupport_fastrtps_c.h\n'}
+[1.140487] (woodland_navigation) StdoutLine: {'line': b'-- Up-to-date: /home/xavier/P7/install/woodland_navigation/include/woodland_navigation/msg/detail/motion_estimate__rosidl_typesupport_fastrtps_c.h\n'}
+[1.140906] (woodland_navigation) StdoutLine: {'line': b'-- Up-to-date: /home/xavier/P7/install/woodland_navigation/lib/libwoodland_navigation__rosidl_typesupport_fastrtps_c.so\n'}
+[1.141406] (woodland_navigation) StdoutLine: {'line': b'-- Up-to-date: /home/xavier/P7/install/woodland_navigation/include/woodland_navigation\n'}
+[1.141696] (woodland_navigation) StdoutLine: {'line': b'-- Up-to-date: /home/xavier/P7/install/woodland_navigation/include/woodland_navigation/msg\n'}
+[1.141987] (woodland_navigation) StdoutLine: {'line': b'-- Up-to-date: /home/xavier/P7/install/woodland_navigation/include/woodland_navigation/msg/rosidl_typesupport_fastrtps_cpp__visibility_control.h\n'}
+[1.142237] (woodland_navigation) StdoutLine: {'line': b'-- Up-to-date: /home/xavier/P7/install/woodland_navigation/include/woodland_navigation/msg/detail\n'}
+[1.142505] (woodland_navigation) StdoutLine: {'line': b'-- Up-to-date: /home/xavier/P7/install/woodland_navigation/include/woodland_navigation/msg/detail/dds_fastrtps\n'}
+[1.143080] (woodland_navigation) StdoutLine: {'line': b'-- Up-to-date: /home/xavier/P7/install/woodland_navigation/include/woodland_navigation/msg/detail/feature_keypoints__rosidl_typesupport_fastrtps_cpp.hpp\n'}
+[1.143908] (woodland_navigation) StdoutLine: {'line': b'-- Up-to-date: /home/xavier/P7/install/woodland_navigation/include/woodland_navigation/msg/detail/motion_estimate__rosidl_typesupport_fastrtps_cpp.hpp\n'}
+[1.144244] (woodland_navigation) StdoutLine: {'line': b'-- Up-to-date: /home/xavier/P7/install/woodland_navigation/lib/libwoodland_navigation__rosidl_typesupport_fastrtps_cpp.so\n'}
+[1.144513] (woodland_navigation) StdoutLine: {'line': b'-- Up-to-date: /home/xavier/P7/install/woodland_navigation/include/woodland_navigation\n'}
+[1.144846] (woodland_navigation) StdoutLine: {'line': b'-- Up-to-date: /home/xavier/P7/install/woodland_navigation/include/woodland_navigation/msg\n'}
+[1.145156] (woodland_navigation) StdoutLine: {'line': b'-- Up-to-date: /home/xavier/P7/install/woodland_navigation/include/woodland_navigation/msg/rosidl_typesupport_introspection_c__visibility_control.h\n'}
+[1.145443] (woodland_navigation) StdoutLine: {'line': b'-- Up-to-date: /home/xavier/P7/install/woodland_navigation/include/woodland_navigation/msg/detail\n'}
+[1.145708] (woodland_navigation) StdoutLine: {'line': b'-- Up-to-date: /home/xavier/P7/install/woodland_navigation/include/woodland_navigation/msg/detail/motion_estimate__rosidl_typesupport_introspection_c.h\n'}
+[1.145968] (woodland_navigation) StdoutLine: {'line': b'-- Up-to-date: /home/xavier/P7/install/woodland_navigation/include/woodland_navigation/msg/detail/motion_estimate__type_support.c\n'}
+[1.146235] (woodland_navigation) StdoutLine: {'line': b'-- Up-to-date: /home/xavier/P7/install/woodland_navigation/include/woodland_navigation/msg/detail/feature_keypoints__type_support.c\n'}
+[1.146530] (woodland_navigation) StdoutLine: {'line': b'-- Up-to-date: /home/xavier/P7/install/woodland_navigation/include/woodland_navigation/msg/detail/feature_keypoints__rosidl_typesupport_introspection_c.h\n'}
+[1.146775] (woodland_navigation) StdoutLine: {'line': b'-- Up-to-date: /home/xavier/P7/install/woodland_navigation/lib/libwoodland_navigation__rosidl_typesupport_introspection_c.so\n'}
+[1.147013] (woodland_navigation) StdoutLine: {'line': b'-- Up-to-date: /home/xavier/P7/install/woodland_navigation/lib/libwoodland_navigation__rosidl_typesupport_c.so\n'}
+[1.147249] (woodland_navigation) StdoutLine: {'line': b'-- Up-to-date: /home/xavier/P7/install/woodland_navigation/include/woodland_navigation\n'}
+[1.147504] (woodland_navigation) StdoutLine: {'line': b'-- Up-to-date: /home/xavier/P7/install/woodland_navigation/include/woodland_navigation/msg\n'}
+[1.147773] (woodland_navigation) StdoutLine: {'line': b'-- Up-to-date: /home/xavier/P7/install/woodland_navigation/include/woodland_navigation/msg/rosidl_generator_cpp__visibility_control.hpp\n'}
+[1.148033] (woodland_navigation) StdoutLine: {'line': b'-- Up-to-date: /home/xavier/P7/install/woodland_navigation/include/woodland_navigation/msg/feature_keypoints.hpp\n'}
+[1.148296] (woodland_navigation) StdoutLine: {'line': b'-- Up-to-date: /home/xavier/P7/install/woodland_navigation/include/woodland_navigation/msg/motion_estimate.hpp\n'}
+[1.148542] (woodland_navigation) StdoutLine: {'line': b'-- Up-to-date: /home/xavier/P7/install/woodland_navigation/include/woodland_navigation/msg/detail\n'}
+[1.148924] (woodland_navigation) StdoutLine: {'line': b'-- Up-to-date: /home/xavier/P7/install/woodland_navigation/include/woodland_navigation/msg/detail/feature_keypoints__type_support.hpp\n'}
+[1.149197] (woodland_navigation) StdoutLine: {'line': b'-- Up-to-date: /home/xavier/P7/install/woodland_navigation/include/woodland_navigation/msg/detail/feature_keypoints__builder.hpp\n'}
+[1.149453] (woodland_navigation) StdoutLine: {'line': b'-- Up-to-date: /home/xavier/P7/install/woodland_navigation/include/woodland_navigation/msg/detail/feature_keypoints__struct.hpp\n'}
+[1.149726] (woodland_navigation) StdoutLine: {'line': b'-- Up-to-date: /home/xavier/P7/install/woodland_navigation/include/woodland_navigation/msg/detail/motion_estimate__type_support.hpp\n'}
+[1.149976] (woodland_navigation) StdoutLine: {'line': b'-- Up-to-date: /home/xavier/P7/install/woodland_navigation/include/woodland_navigation/msg/detail/motion_estimate__builder.hpp\n'}
+[1.150222] (woodland_navigation) StdoutLine: {'line': b'-- Up-to-date: /home/xavier/P7/install/woodland_navigation/include/woodland_navigation/msg/detail/feature_keypoints__traits.hpp\n'}
+[1.150511] (woodland_navigation) StdoutLine: {'line': b'-- Up-to-date: /home/xavier/P7/install/woodland_navigation/include/woodland_navigation/msg/detail/motion_estimate__traits.hpp\n'}
+[1.150778] (woodland_navigation) StdoutLine: {'line': b'-- Up-to-date: /home/xavier/P7/install/woodland_navigation/include/woodland_navigation/msg/detail/motion_estimate__struct.hpp\n'}
+[1.151039] (woodland_navigation) StdoutLine: {'line': b'-- Up-to-date: /home/xavier/P7/install/woodland_navigation/include/woodland_navigation\n'}
+[1.151286] (woodland_navigation) StdoutLine: {'line': b'-- Up-to-date: /home/xavier/P7/install/woodland_navigation/include/woodland_navigation/msg\n'}
+[1.151631] (woodland_navigation) StdoutLine: {'line': b'-- Up-to-date: /home/xavier/P7/install/woodland_navigation/include/woodland_navigation/msg/detail\n'}
+[1.151884] (woodland_navigation) StdoutLine: {'line': b'-- Up-to-date: /home/xavier/P7/install/woodland_navigation/include/woodland_navigation/msg/detail/motion_estimate__rosidl_typesupport_introspection_cpp.hpp\n'}
+[1.152127] (woodland_navigation) StdoutLine: {'line': b'-- Up-to-date: /home/xavier/P7/install/woodland_navigation/include/woodland_navigation/msg/detail/feature_keypoints__type_support.cpp\n'}
+[1.152380] (woodland_navigation) StdoutLine: {'line': b'-- Up-to-date: /home/xavier/P7/install/woodland_navigation/include/woodland_navigation/msg/detail/feature_keypoints__rosidl_typesupport_introspection_cpp.hpp\n'}
+[1.152786] (woodland_navigation) StdoutLine: {'line': b'-- Up-to-date: /home/xavier/P7/install/woodland_navigation/include/woodland_navigation/msg/detail/motion_estimate__type_support.cpp\n'}
+[1.153094] (woodland_navigation) StdoutLine: {'line': b'-- Up-to-date: /home/xavier/P7/install/woodland_navigation/lib/libwoodland_navigation__rosidl_typesupport_introspection_cpp.so\n'}
+[1.153372] (woodland_navigation) StdoutLine: {'line': b'-- Up-to-date: /home/xavier/P7/install/woodland_navigation/lib/libwoodland_navigation__rosidl_typesupport_cpp.so\n'}
+[1.153669] (woodland_navigation) StdoutLine: {'line': b'-- Up-to-date: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/environment/pythonpath.sh\n'}
+[1.153913] (woodland_navigation) StdoutLine: {'line': b'-- Up-to-date: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/environment/pythonpath.dsv\n'}
+[1.154150] (woodland_navigation) StdoutLine: {'line': b'-- Up-to-date: /home/xavier/P7/install/woodland_navigation/lib/python3.8/site-packages/woodland_navigation/__init__.py\n'}
+[1.203899] (-) TimerEvent: {}
+[1.244107] (woodland_navigation) StdoutLine: {'line': b'-- Up-to-date: /home/xavier/P7/install/woodland_navigation/lib/python3.8/site-packages/woodland_navigation/msg\n'}
+[1.245274] (woodland_navigation) StdoutLine: {'line': b'-- Up-to-date: /home/xavier/P7/install/woodland_navigation/lib/python3.8/site-packages/woodland_navigation/msg/_feature_keypoints_s.c\n'}
+[1.245617] (woodland_navigation) StdoutLine: {'line': b'-- Up-to-date: /home/xavier/P7/install/woodland_navigation/lib/python3.8/site-packages/woodland_navigation/msg/_feature_keypoints.py\n'}
+[1.246169] (woodland_navigation) StdoutLine: {'line': b'-- Up-to-date: /home/xavier/P7/install/woodland_navigation/lib/python3.8/site-packages/woodland_navigation/msg/_motion_estimate.py\n'}
+[1.246432] (woodland_navigation) StdoutLine: {'line': b'-- Up-to-date: /home/xavier/P7/install/woodland_navigation/lib/python3.8/site-packages/woodland_navigation/msg/__init__.py\n'}
+[1.246720] (woodland_navigation) StdoutLine: {'line': b'-- Up-to-date: /home/xavier/P7/install/woodland_navigation/lib/python3.8/site-packages/woodland_navigation/msg/_motion_estimate_s.c\n'}
+[1.246964] (woodland_navigation) StdoutLine: {'line': b'-- Up-to-date: /home/xavier/P7/install/woodland_navigation/lib/python3.8/site-packages/woodland_navigation/woodland_navigation_s__rosidl_typesupport_fastrtps_c.cpython-38-aarch64-linux-gnu.so\n'}
+[1.247608] (woodland_navigation) StdoutLine: {'line': b'-- Up-to-date: /home/xavier/P7/install/woodland_navigation/lib/python3.8/site-packages/woodland_navigation/woodland_navigation_s__rosidl_typesupport_introspection_c.cpython-38-aarch64-linux-gnu.so\n'}
+[1.249255] (woodland_navigation) StdoutLine: {'line': b'-- Up-to-date: /home/xavier/P7/install/woodland_navigation/lib/python3.8/site-packages/woodland_navigation/woodland_navigation_s__rosidl_typesupport_c.cpython-38-aarch64-linux-gnu.so\n'}
+[1.250880] (woodland_navigation) StdoutLine: {'line': b'-- Up-to-date: /home/xavier/P7/install/woodland_navigation/lib/libwoodland_navigation__python.so\n'}
+[1.252114] (woodland_navigation) StdoutLine: {'line': b'-- Up-to-date: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/msg/FeatureKeypoints.idl\n'}
+[1.252655] (woodland_navigation) StdoutLine: {'line': b'-- Up-to-date: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/msg/MotionEstimate.idl\n'}
+[1.252992] (woodland_navigation) StdoutLine: {'line': b'-- Up-to-date: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/msg/FeatureKeypoints.msg\n'}
+[1.253261] (woodland_navigation) StdoutLine: {'line': b'-- Up-to-date: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/msg/MotionEstimate.msg\n'}
+[1.253762] (woodland_navigation) StdoutLine: {'line': b'-- Up-to-date: /home/xavier/P7/install/woodland_navigation/lib/woodland_navigation/zed_sdk\n'}
+[1.255099] (woodland_navigation) StdoutLine: {'line': b'-- Up-to-date: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/images\n'}
+[1.255593] (woodland_navigation) StdoutLine: {'line': b'-- Up-to-date: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/images/Stair_Levels.jpg\n'}
+[1.255849] (woodland_navigation) StdoutLine: {'line': b'-- Up-to-date: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/images/Ramp_Depression.jpg\n'}
+[1.256466] (woodland_navigation) StdoutLine: {'line': b'-- Up-to-date: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/images/annotated_features.png\n'}
+[1.256808] (woodland_navigation) StdoutLine: {'line': b'-- Up-to-date: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/images/Trees.jpg\n'}
+[1.257084] (woodland_navigation) StdoutLine: {'line': b'-- Up-to-date: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/images/Tunnel.jpg\n'}
+[1.257606] (woodland_navigation) StdoutLine: {'line': b'-- Up-to-date: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/images/Bushes.jpg\n'}
+[1.257868] (woodland_navigation) StdoutLine: {'line': b'-- Up-to-date: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/images/Bush_And_Tree.jpg\n'}
+[1.258167] (woodland_navigation) StdoutLine: {'line': b'-- Up-to-date: /home/xavier/P7/install/woodland_navigation/lib/woodland_navigation/feature_extraction_node\n'}
+[1.258412] (woodland_navigation) StdoutLine: {'line': b'-- Up-to-date: /home/xavier/P7/install/woodland_navigation/lib/woodland_navigation/kalman_fusion_node\n'}
+[1.259115] (woodland_navigation) StdoutLine: {'line': b'-- Up-to-date: /home/xavier/P7/install/woodland_navigation/lib/woodland_navigation/motion_estimation_node\n'}
+[1.260956] (woodland_navigation) StdoutLine: {'line': b'-- Up-to-date: /home/xavier/P7/install/woodland_navigation/lib/woodland_navigation/visual_odom_adapter\n'}
+[1.262713] (woodland_navigation) StdoutLine: {'line': b'-- Up-to-date: /home/xavier/P7/install/woodland_navigation/lib/woodland_navigation/arduino_base_controller\n'}
+[1.264364] (woodland_navigation) StdoutLine: {'line': b'-- Up-to-date: /home/xavier/P7/install/woodland_navigation/lib/woodland_navigation/obstacle_detection_node\n'}
+[1.265510] (woodland_navigation) StdoutLine: {'line': b'-- Up-to-date: /home/xavier/P7/install/woodland_navigation/lib/woodland_navigation/imu_node\n'}
+[1.267152] (woodland_navigation) StdoutLine: {'line': b'-- Up-to-date: /home/xavier/P7/install/woodland_navigation/lib/woodland_navigation/imu_calibration_node\n'}
+[1.268699] (woodland_navigation) StdoutLine: {'line': b'-- Up-to-date: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/launch\n'}
+[1.269824] (woodland_navigation) StdoutLine: {'line': b'-- Up-to-date: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/launch/sensors.launch.py\n'}
+[1.270136] (woodland_navigation) StdoutLine: {'line': b'-- Up-to-date: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/launch/navigation.launch.py\n'}
+[1.270981] (woodland_navigation) StdoutLine: {'line': b'-- Up-to-date: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/launch/__pycache__\n'}
+[1.272411] (woodland_navigation) StdoutLine: {'line': b'-- Up-to-date: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/launch/__pycache__/navigation.launch.cpython-38.pyc\n'}
+[1.272870] (woodland_navigation) StdoutLine: {'line': b'-- Up-to-date: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/launch/__pycache__/sensors.launch.cpython-38.pyc\n'}
+[1.273474] (woodland_navigation) StdoutLine: {'line': b'-- Up-to-date: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/launch/__pycache__/mapping.launch.cpython-38.pyc\n'}
+[1.274373] (woodland_navigation) StdoutLine: {'line': b'-- Up-to-date: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/launch/__pycache__/base_controller.launch.cpython-38.pyc\n'}
+[1.275238] (woodland_navigation) StdoutLine: {'line': b'-- Up-to-date: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/launch/mapping.launch.py\n'}
+[1.277074] (woodland_navigation) StdoutLine: {'line': b'-- Up-to-date: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/launch/navigation_rviz.launch.py\n'}
+[1.278030] (woodland_navigation) StdoutLine: {'line': b'-- Up-to-date: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/launch/base_controller.launch.py\n'}
+[1.278320] (woodland_navigation) StdoutLine: {'line': b'-- Up-to-date: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/config\n'}
+[1.278653] (woodland_navigation) StdoutLine: {'line': b'-- Up-to-date: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/config/base_controller.yaml\n'}
+[1.278988] (woodland_navigation) StdoutLine: {'line': b'-- Installing: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/config/nav2_params.yaml\n'}
+[1.279302] (woodland_navigation) StdoutLine: {'line': b'-- Up-to-date: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/config/ekf.yaml\n'}
+[1.279649] (woodland_navigation) StdoutLine: {'line': b'-- Up-to-date: /home/xavier/P7/install/woodland_navigation/share/ament_index/resource_index/package_run_dependencies/woodland_navigation\n'}
+[1.279934] (woodland_navigation) StdoutLine: {'line': b'-- Up-to-date: /home/xavier/P7/install/woodland_navigation/share/ament_index/resource_index/parent_prefix_path/woodland_navigation\n'}
+[1.280186] (woodland_navigation) StdoutLine: {'line': b'-- Up-to-date: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/environment/ament_prefix_path.sh\n'}
+[1.280438] (woodland_navigation) StdoutLine: {'line': b'-- Up-to-date: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/environment/ament_prefix_path.dsv\n'}
+[1.280781] (woodland_navigation) StdoutLine: {'line': b'-- Up-to-date: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/environment/path.sh\n'}
+[1.281048] (woodland_navigation) StdoutLine: {'line': b'-- Up-to-date: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/environment/path.dsv\n'}
+[1.281298] (woodland_navigation) StdoutLine: {'line': b'-- Up-to-date: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/local_setup.bash\n'}
+[1.282284] (woodland_navigation) StdoutLine: {'line': b'-- Up-to-date: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/local_setup.sh\n'}
+[1.284067] (woodland_navigation) StdoutLine: {'line': b'-- Up-to-date: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/local_setup.zsh\n'}
+[1.286469] (woodland_navigation) StdoutLine: {'line': b'-- Up-to-date: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/local_setup.dsv\n'}
+[1.287385] (woodland_navigation) StdoutLine: {'line': b'-- Installing: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/package.dsv\n'}
+[1.288917] (woodland_navigation) StdoutLine: {'line': b'-- Up-to-date: /home/xavier/P7/install/woodland_navigation/share/ament_index/resource_index/packages/woodland_navigation\n'}
+[1.289840] (woodland_navigation) StdoutLine: {'line': b'-- Up-to-date: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/cmake/woodland_navigation__rosidl_generator_cExport.cmake\n'}
+[1.291733] (woodland_navigation) StdoutLine: {'line': b'-- Up-to-date: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/cmake/woodland_navigation__rosidl_generator_cExport-noconfig.cmake\n'}
+[1.292853] (woodland_navigation) StdoutLine: {'line': b'-- Up-to-date: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/cmake/woodland_navigation__rosidl_typesupport_introspection_cExport.cmake\n'}
+[1.293532] (woodland_navigation) StdoutLine: {'line': b'-- Up-to-date: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/cmake/woodland_navigation__rosidl_typesupport_introspection_cExport-noconfig.cmake\n'}
+[1.293945] (woodland_navigation) StdoutLine: {'line': b'-- Up-to-date: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/cmake/woodland_navigation__rosidl_typesupport_cExport.cmake\n'}
+[1.295200] (woodland_navigation) StdoutLine: {'line': b'-- Up-to-date: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/cmake/woodland_navigation__rosidl_typesupport_cExport-noconfig.cmake\n'}
+[1.295837] (woodland_navigation) StdoutLine: {'line': b'-- Up-to-date: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/cmake/woodland_navigation__rosidl_generator_cppExport.cmake\n'}
+[1.297736] (woodland_navigation) StdoutLine: {'line': b'-- Up-to-date: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/cmake/woodland_navigation__rosidl_typesupport_introspection_cppExport.cmake\n'}
+[1.298482] (woodland_navigation) StdoutLine: {'line': b'-- Up-to-date: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/cmake/woodland_navigation__rosidl_typesupport_introspection_cppExport-noconfig.cmake\n'}
+[1.298928] (woodland_navigation) StdoutLine: {'line': b'-- Up-to-date: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/cmake/woodland_navigation__rosidl_typesupport_cppExport.cmake\n'}
+[1.299650] (woodland_navigation) StdoutLine: {'line': b'-- Up-to-date: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/cmake/woodland_navigation__rosidl_typesupport_cppExport-noconfig.cmake\n'}
+[1.300714] (woodland_navigation) StdoutLine: {'line': b'-- Up-to-date: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/cmake/rosidl_cmake-extras.cmake\n'}
+[1.302799] (woodland_navigation) StdoutLine: {'line': b'-- Up-to-date: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/cmake/ament_cmake_export_dependencies-extras.cmake\n'}
+[1.303625] (woodland_navigation) StdoutLine: {'line': b'-- Up-to-date: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/cmake/ament_cmake_export_libraries-extras.cmake\n'}
+[1.304708] (-) TimerEvent: {}
+[1.304861] (woodland_navigation) StdoutLine: {'line': b'-- Up-to-date: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/cmake/ament_cmake_export_targets-extras.cmake\n'}
+[1.305675] (woodland_navigation) StdoutLine: {'line': b'-- Up-to-date: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/cmake/ament_cmake_export_include_directories-extras.cmake\n'}
+[1.306430] (woodland_navigation) StdoutLine: {'line': b'-- Up-to-date: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/cmake/rosidl_cmake_export_typesupport_libraries-extras.cmake\n'}
+[1.309317] (woodland_navigation) StdoutLine: {'line': b'-- Up-to-date: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/cmake/rosidl_cmake_export_typesupport_targets-extras.cmake\n'}
+[1.310994] (woodland_navigation) StdoutLine: {'line': b'-- Up-to-date: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/cmake/woodland_navigationConfig.cmake\n'}
+[1.312093] (woodland_navigation) StdoutLine: {'line': b'-- Up-to-date: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/cmake/woodland_navigationConfig-version.cmake\n'}
+[1.313055] (woodland_navigation) StdoutLine: {'line': b'-- Up-to-date: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/package.xml\n'}
+[1.314322] (woodland_navigation) CommandEnded: {'returncode': 0}
+[1.391039] (woodland_navigation) JobEnded: {'identifier': 'woodland_navigation', 'rc': 0}
+[1.393697] (-) EventReactorShutdown: {}

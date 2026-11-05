@@ -1,0 +1,4 @@
+msg/FeatureKeypoints.idl
+msg/FeatureKeypoints.msg
+msg/MotionEstimate.idl
+msg/MotionEstimate.msg

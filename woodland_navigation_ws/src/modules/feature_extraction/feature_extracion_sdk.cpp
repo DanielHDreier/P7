@@ -6,13 +6,14 @@
 #include <popsift/features.h>
 #include <popsift/sift_conf.h>
 
-#include <sensor_msgs/msg/point_cloud2.hpp>
-#include <sensor_msgs/point_cloud2_iterator.hpp>
+#include <sensor_msgs/image_encodings.hpp>
 
 #include <atomic>
 #include <chrono>
 #include <cmath>
 #include <condition_variable>
+#include <cstdint>
+#include <cstring>
 #include <mutex>
 #include <thread>
 
@@ -20,14 +21,11 @@ using Clock = std::chrono::steady_clock;
 using namespace std::chrono_literals;
 
 constexpr float kMaxRange = 20.0f;      // max valid depth (m)
-constexpr float kPeakThreshold = 0.04f; // SIFT contrast threshold; raise for fewer/faster features
-constexpr int kMaxFeatures = 300;       // keypoints published per frame
-constexpr int kExtremaBudget = 300;     // extrema PopSift keeps before the depth filter
+constexpr float kPeakThreshold = 0.01f; // SIFT contrast threshold; raise for fewer/faster features
+constexpr int kMaxFeatures = 3000;       // keypoints published per frame
+constexpr int kExtremaBudget = 3000;     // extrema PopSift keeps before the depth filter
 constexpr int kDescLen = 128;
 constexpr bool kUpsample = false; // false = native 1280x720, true = 2x first octave (slower)
-constexpr int kCloudWidth = 320;
-constexpr int kCloudHeight = 180;
-constexpr int kCloudPeriodFrames = 3;
 const int CameraFps = 30;
 
 std::vector<double> cameraFrameToIMU(double theta, bool is_camera_left = true) // Not implemented yet
@@ -44,63 +42,62 @@ Frame shared;
 bool fresh = false;
 std::atomic<bool> running{true};
 
-sensor_msgs::msg::PointCloud2 makePointCloud(
-    const Frame &frame,
+sensor_msgs::msg::Image makeDepthImage(
+    const cv::Mat &depth,
     const rclcpp::Time &stamp)
 {
-    sensor_msgs::msg::PointCloud2 cloud;
-    cloud.header.stamp = stamp;
-    cloud.header.frame_id = "zed_left_camera_optical_frame";
-    cloud.height = 1;
-    cloud.is_dense = true;
-    std::size_t point_count = 0;
-    for (int y = 0; y < frame.xyz.rows; ++y)
+    sensor_msgs::msg::Image image;
+    image.header.stamp = stamp;
+    image.header.frame_id = "zed_left_camera_optical_frame";
+    image.height = static_cast<uint32_t>(depth.rows);
+    image.width = static_cast<uint32_t>(depth.cols);
+    image.encoding = sensor_msgs::image_encodings::TYPE_32FC1;
+    image.is_bigendian = false;
+    image.step = static_cast<uint32_t>(depth.cols * sizeof(float));
+    image.data.resize(static_cast<std::size_t>(image.step) * image.height);
+    for (int row = 0; row < depth.rows; ++row)
     {
-        for (int x = 0; x < frame.xyz.cols; ++x)
-        {
-            const cv::Vec4f point = frame.xyz.at<cv::Vec4f>(y, x);
-            if (std::isfinite(point[0]) && std::isfinite(point[1]) &&
-                std::isfinite(point[2]) && point[2] > 0.0f &&
-                point[2] < kMaxRange)
-            {
-                ++point_count;
-            }
-        }
+        std::memcpy(
+            image.data.data() + static_cast<std::size_t>(row) * image.step,
+            depth.ptr<float>(row),
+            image.step);
     }
-    sensor_msgs::PointCloud2Modifier modifier(cloud);
-    modifier.setPointCloud2FieldsByString(1, "xyz");
-    modifier.resize(point_count);
-    sensor_msgs::PointCloud2Iterator<float> x(cloud, "x");
-    sensor_msgs::PointCloud2Iterator<float> y(cloud, "y");
-    sensor_msgs::PointCloud2Iterator<float> z(cloud, "z");
-    for (int row = 0; row < frame.xyz.rows; ++row)
+    return image;
+}
+
+sensor_msgs::msg::Image makeGrayImage(
+    const cv::Mat &gray,
+    const rclcpp::Time &stamp)
+{
+    sensor_msgs::msg::Image image;
+    image.header.stamp = stamp;
+    image.header.frame_id = "zed_left_camera_optical_frame";
+    image.height = static_cast<uint32_t>(gray.rows);
+    image.width = static_cast<uint32_t>(gray.cols);
+    image.encoding = sensor_msgs::image_encodings::MONO8;
+    image.is_bigendian = false;
+    image.step = static_cast<uint32_t>(gray.cols);
+    image.data.resize(static_cast<std::size_t>(image.step) * image.height);
+    for (int row = 0; row < gray.rows; ++row)
     {
-        for (int column = 0; column < frame.xyz.cols; ++column)
-        {
-            const cv::Vec4f point = frame.xyz.at<cv::Vec4f>(row, column);
-            if (std::isfinite(point[0]) && std::isfinite(point[1]) &&
-                std::isfinite(point[2]) && point[2] > 0.0f &&
-                point[2] < kMaxRange)
-            {
-                *x = point[0];
-                *y = point[1];
-                *z = point[2];
-                ++x;
-                ++y;
-                ++z;
-            }
-        }
+        std::memcpy(
+            image.data.data() + static_cast<std::size_t>(row) * image.step,
+            gray.ptr<uint8_t>(row),
+            image.step);
     }
-    return cloud;
+    return image;
 }
 
 void captureLoop(
     sl::Camera &zed,
     rclcpp::Node::SharedPtr node,
-    rclcpp::Publisher<sensor_msgs::msg::PointCloud2>::SharedPtr cloud_pub,
+    rclcpp::Publisher<sensor_msgs::msg::Image>::SharedPtr image_pub,
+    rclcpp::Publisher<sensor_msgs::msg::Image>::SharedPtr depth_pub,
+    rclcpp::Publisher<sensor_msgs::msg::CameraInfo>::SharedPtr camera_info_pub,
+    sensor_msgs::msg::CameraInfo camera_info,
     bool playback)
 {
-    sl::Mat g, d, xyz;
+    sl::Mat g, d;
     Frame f;
     auto next = Clock::now();
     while (running && rclcpp::ok())
@@ -120,29 +117,17 @@ void captureLoop(
         f.stamp_ns = node->now().nanoseconds();
         zed.retrieveImage(g, sl::VIEW::LEFT_GRAY, sl::MEM::CPU); // grayscale straight from the SDK
         zed.retrieveMeasure(d, sl::MEASURE::DEPTH, sl::MEM::CPU);
-        zed.retrieveMeasure(
-            xyz,
-            sl::MEASURE::XYZ,
-            sl::MEM::CPU,
-            sl::Resolution(kCloudWidth, kCloudHeight));
         cv::Mat((int)g.getHeight(), (int)g.getWidth(), CV_8UC1,
                 g.getPtr<sl::uchar1>(sl::MEM::CPU), g.getStepBytes(sl::MEM::CPU))
             .copyTo(f.gray);
         cv::Mat((int)d.getHeight(), (int)d.getWidth(), CV_32FC1,
                 d.getPtr<sl::float1>(sl::MEM::CPU), d.getStepBytes(sl::MEM::CPU))
             .copyTo(f.depth);
-        cv::Mat(
-            (int)xyz.getHeight(),
-            (int)xyz.getWidth(),
-            CV_32FC4,
-            xyz.getPtr<sl::float4>(sl::MEM::CPU),
-            xyz.getStepBytes(sl::MEM::CPU))
-            .copyTo(f.xyz);
-        static int cloud_frame = 0;
-        if (++cloud_frame % kCloudPeriodFrames == 0)
-        {
-            cloud_pub->publish(makePointCloud(f, rclcpp::Time(f.stamp_ns, RCL_ROS_TIME)));
-        }
+        const rclcpp::Time stamp(f.stamp_ns, RCL_ROS_TIME);
+        image_pub->publish(makeGrayImage(f.gray, stamp));
+        depth_pub->publish(makeDepthImage(f.depth, stamp));
+        camera_info.header.stamp = stamp;
+        camera_info_pub->publish(camera_info);
         {
             std::lock_guard<std::mutex> lk(mtx);
             std::swap(shared, f);
@@ -169,6 +154,10 @@ void extract(
     popsift::FeaturesHost *host = job->getHost(); // blocks until the GPU is done
     delete job;
 
+    m.fx = fx;
+    m.fy = fy;
+    m.cx = cx;
+    m.cy = cy;
     m.descriptors.reserve(kMaxFeatures * kDescLen);
     m.x_3d.reserve(kMaxFeatures);
     m.y_3d.reserve(kMaxFeatures);
@@ -210,8 +199,12 @@ int main(int argc, char *argv[])
     rclcpp::init(argc, argv);
     auto node = rclcpp::Node::make_shared("feature_publisher");
     auto pub = node->create_publisher<FeatureMsg>("feature", 10);
-    auto cloud_pub =
-        node->create_publisher<sensor_msgs::msg::PointCloud2>("points", rclcpp::QoS(1).best_effort());
+    auto image_pub = node->create_publisher<sensor_msgs::msg::Image>(
+        "camera/image_raw", rclcpp::QoS(1).reliable());
+    auto depth_pub = node->create_publisher<sensor_msgs::msg::Image>(
+        "depth/image_rect_raw", rclcpp::QoS(1).reliable());
+    auto camera_info_pub = node->create_publisher<sensor_msgs::msg::CameraInfo>(
+        "depth/camera_info", rclcpp::QoS(1).reliable());
 
     const char *svo = std::getenv("ZED_SVO_PATH");
     const bool playback = svo && *svo;
@@ -238,6 +231,22 @@ int main(int argc, char *argv[])
     }
     const auto res = zed.getCameraInformation().camera_configuration.resolution;
     const auto &camera = zed.getCameraInformation().camera_configuration.calibration_parameters.left_cam;
+    sensor_msgs::msg::CameraInfo camera_info;
+    camera_info.header.frame_id = "zed_left_camera_optical_frame";
+    camera_info.width = res.width;
+    camera_info.height = res.height;
+    camera_info.distortion_model = "plumb_bob";
+    camera_info.d.assign(5, 0.0);
+    camera_info.k = {
+        camera.fx, 0.0, camera.cx,
+        0.0, camera.fy, camera.cy,
+        0.0, 0.0, 1.0,
+    };
+    camera_info.p = {
+        camera.fx, 0.0, camera.cx, 0.0,
+        0.0, camera.fy, camera.cy, 0.0,
+        0.0, 0.0, 1.0, 0.0,
+    };
     RCLCPP_INFO(node->get_logger(), "ZED opened (%dx%d). Publishing features...", (int)res.width, (int)res.height);
 
     popsift::Config cfg;
@@ -256,7 +265,17 @@ int main(int argc, char *argv[])
     if (preview)
         cv::namedWindow("ZED features", cv::WINDOW_NORMAL);
 
-    std::thread capture(captureLoop, std::ref(zed), node, cloud_pub, playback);
+    std::thread capture([&]
+                        {
+                            captureLoop(
+                                zed,
+                                node,
+                                image_pub,
+                                depth_pub,
+                                camera_info_pub,
+                                camera_info,
+                                playback);
+                        });
 
     Frame f;
     int n = 0;

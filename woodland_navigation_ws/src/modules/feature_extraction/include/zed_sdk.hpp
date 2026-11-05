@@ -5,7 +5,8 @@
 #include <opencv2/core.hpp>
 #include <popsift/popsift.h>
 #include <rclcpp/rclcpp.hpp>
-#include <sensor_msgs/msg/point_cloud2.hpp>
+#include <sensor_msgs/msg/camera_info.hpp>
+#include <sensor_msgs/msg/image.hpp>
 #include <sl/Camera.hpp>
 
 #include "woodland_navigation/msg/feature_keypoints.hpp"
@@ -16,14 +17,16 @@ struct Frame
 {
     cv::Mat gray;
     cv::Mat depth;
-    cv::Mat xyz;
     int64_t stamp_ns = 0;
 };
 
 void captureLoop(
     sl::Camera &zed,
     rclcpp::Node::SharedPtr node,
-    rclcpp::Publisher<sensor_msgs::msg::PointCloud2>::SharedPtr cloud_pub,
+    rclcpp::Publisher<sensor_msgs::msg::Image>::SharedPtr image_pub,
+    rclcpp::Publisher<sensor_msgs::msg::Image>::SharedPtr depth_pub,
+    rclcpp::Publisher<sensor_msgs::msg::CameraInfo>::SharedPtr camera_info_pub,
+    sensor_msgs::msg::CameraInfo camera_info,
     bool playback);
 
 void extract(

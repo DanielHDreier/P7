@@ -1,0 +1,112 @@
+from launch import LaunchDescription
+from launch.actions import DeclareLaunchArgument
+from launch.substitutions import LaunchConfiguration
+from launch_ros.actions import Node
+
+
+def generate_launch_description():
+    filter_type = LaunchConfiguration("filter_type")
+    visual_velocity_variance = LaunchConfiguration("visual_velocity_variance")
+    innovation_gate = LaunchConfiguration("innovation_gate")
+    max_visual_speed = LaunchConfiguration("max_visual_speed")
+    gyro_bias_z = LaunchConfiguration("gyro_bias_z")
+    stationary_speed_threshold = LaunchConfiguration("stationary_speed_threshold")
+    stationary_gyro_threshold = LaunchConfiguration("stationary_gyro_threshold")
+    auto_calibrate_gyro_bias = LaunchConfiguration("auto_calibrate_gyro_bias")
+    forward_sign = LaunchConfiguration("forward_sign")
+    lateral_sign = LaunchConfiguration("lateral_sign")
+    camera_x = LaunchConfiguration("camera_x")
+    camera_y = LaunchConfiguration("camera_y")
+    camera_z = LaunchConfiguration("camera_z")
+    camera_yaw = LaunchConfiguration("camera_yaw")
+    camera_pitch = LaunchConfiguration("camera_pitch")
+    camera_roll = LaunchConfiguration("camera_roll")
+
+    return LaunchDescription([
+        DeclareLaunchArgument(
+            "forward_sign",
+            default_value="-1.0",
+            description="Sign converting ZED optical-frame Z motion to base forward motion",
+        ),
+        DeclareLaunchArgument(
+            "lateral_sign",
+            default_value="1.0",
+            description="Sign converting ZED optical-frame X motion to base left motion",
+        ),
+        DeclareLaunchArgument(
+            "filter_type",
+            default_value="ekf",
+            description="Odometry filter: ekf, eskf, inekf, or ikf",
+        ),
+        DeclareLaunchArgument("visual_velocity_variance", default_value="0.03"),
+        DeclareLaunchArgument("innovation_gate", default_value="9.21"),
+        DeclareLaunchArgument("max_visual_speed", default_value="0.75"),
+        DeclareLaunchArgument("gyro_bias_z", default_value="0.0"),
+        DeclareLaunchArgument("stationary_speed_threshold", default_value="0.05"),
+        DeclareLaunchArgument("stationary_gyro_threshold", default_value="0.06"),
+        DeclareLaunchArgument("auto_calibrate_gyro_bias", default_value="true"),
+        DeclareLaunchArgument("camera_x", default_value="0.0"),
+        DeclareLaunchArgument("camera_y", default_value="0.0"),
+        DeclareLaunchArgument("camera_z", default_value="0.0"),
+        DeclareLaunchArgument("camera_yaw", default_value="-1.57079632679"),
+        DeclareLaunchArgument("camera_pitch", default_value="0.0"),
+        DeclareLaunchArgument("camera_roll", default_value="-1.57079632679"),
+        Node(
+            package="woodland_navigation",
+            executable="imu_node",
+            name="imu_node",
+            output="screen",
+        ),
+        Node(
+            package="woodland_navigation",
+            executable="zed_sdk",
+            name="feature_publisher",
+            output="screen",
+        ),
+        Node(
+            package="woodland_navigation",
+            executable="motion_estimation_node",
+            name="motion_estimation",
+            output="screen",
+        ),
+        Node(
+            package="woodland_navigation",
+            executable="visual_odom_adapter",
+            name="visual_odom_adapter",
+            output="screen",
+            parameters=[{
+                "forward_sign": forward_sign,
+                "lateral_sign": lateral_sign,
+            }],
+        ),
+        Node(
+            package="woodland_navigation",
+            executable="kalman_fusion_node",
+            name="kalman_fusion_node",
+            output="screen",
+            parameters=[{
+                "filter_type": filter_type,
+                "visual_velocity_variance": visual_velocity_variance,
+                "innovation_gate": innovation_gate,
+                "max_visual_speed": max_visual_speed,
+                "gyro_bias_z": gyro_bias_z,
+                "stationary_speed_threshold": stationary_speed_threshold,
+                "stationary_gyro_threshold": stationary_gyro_threshold,
+                "auto_calibrate_gyro_bias": auto_calibrate_gyro_bias,
+            }],
+        ),
+        Node(
+            package="tf2_ros",
+            executable="static_transform_publisher",
+            name="base_to_imu",
+            arguments=["0", "0", "0", "0", "0", "0", "base_link", "imu_link"],
+        ),
+        Node(
+            package="tf2_ros",
+            executable="static_transform_publisher",
+            name="base_to_zed",
+            arguments=[camera_x, camera_y, camera_z,
+                       camera_yaw, camera_pitch, camera_roll,
+                       "base_link", "zed_left_camera_optical_frame"],
+        ),
+    ])

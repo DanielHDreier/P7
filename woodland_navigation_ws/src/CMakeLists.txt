@@ -14,6 +14,8 @@ find_package(std_msgs REQUIRED)
 find_package(sensor_msgs REQUIRED)
 find_package(nav_msgs REQUIRED)
 find_package(geometry_msgs REQUIRED)
+find_package(tf2_ros REQUIRED)
+find_package(Eigen3 REQUIRED)
 find_path(I2C_INCLUDE_DIR i2c/smbus.h)
 
 rosidl_generate_interfaces(${PROJECT_NAME}
@@ -88,6 +90,14 @@ endif()
 add_executable(kalman_fusion_node
     modules/kalman_Fusion/kalman_fusion.cpp
 )
+target_link_libraries(kalman_fusion_node Eigen3::Eigen)
+ament_target_dependencies(kalman_fusion_node
+    rclcpp
+    nav_msgs
+    sensor_msgs
+    geometry_msgs
+    tf2_ros
+)
 
 add_executable(motion_estimation_node
     modules/motion_estimation/motion_estimation.cpp
@@ -100,10 +110,6 @@ rosidl_target_interfaces(motion_estimation_node
     ${PROJECT_NAME} "rosidl_typesupport_cpp"
 )
 
-add_executable(navigation_node
-    modules/navigation/navigation.cpp
-)
-
 add_executable(visual_odom_adapter
     modules/navigation/visual_odom_adapter.cpp
 )
@@ -113,6 +119,14 @@ ament_target_dependencies(visual_odom_adapter
 )
 rosidl_target_interfaces(visual_odom_adapter
     ${PROJECT_NAME} "rosidl_typesupport_cpp"
+)
+
+add_executable(arduino_base_controller
+    modules/navigation/arduino_base_controller.cpp
+)
+ament_target_dependencies(arduino_base_controller
+    rclcpp
+    geometry_msgs
 )
 
 add_executable(obstacle_detection_node
@@ -157,8 +171,8 @@ install(TARGETS
     feature_extraction_node
     kalman_fusion_node
     motion_estimation_node
-    navigation_node
     visual_odom_adapter
+    arduino_base_controller
     obstacle_detection_node
     DESTINATION lib/${PROJECT_NAME}
 )
@@ -180,6 +194,14 @@ endif()
 if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/config")
     install(DIRECTORY config/
         DESTINATION share/${PROJECT_NAME}/config
+    )
+endif()
+
+if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/scripts")
+    install(PROGRAMS
+        scripts/drive_keyboard.py
+        scripts/record_drive.sh
+        DESTINATION lib/${PROJECT_NAME}
     )
 endif()
 

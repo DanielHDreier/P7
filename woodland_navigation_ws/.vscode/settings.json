@@ -1,3 +1,4 @@
 {
-  "cmake.sourceDirectory": "/home/daniel/Downloads/woodland_navigation_ws/src"
+  "cmake.sourceDirectory": "/home/daniel/Downloads/woodland_navigation_ws/src",
+  "cmake.ignoreCMakeListsMissing": true
 }

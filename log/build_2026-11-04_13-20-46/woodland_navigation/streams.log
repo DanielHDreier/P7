@@ -1,0 +1,372 @@
+[0.054s] Invoking command in '/home/xavier/P7/build/woodland_navigation': CMAKE_PREFIX_PATH=/opt/ros/foxy /home/xavier/.local/bin/cmake /home/xavier/P7/woodland_navigation_ws/src -DCMAKE_INSTALL_PREFIX=/home/xavier/P7/install/woodland_navigation
+[0.270s] CMake Warning (deprecated) at CMakeLists.txt:1 (cmake_minimum_required):
+[0.270s]   Compatibility with CMake < 3.10 will be removed from a future version of
+[0.270s]   CMake.
+[0.271s] 
+[0.271s]   Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+[0.271s]   to tell CMake that the project requires at least <min> but has been updated
+[0.271s]   to work with policies introduced by <max> or earlier.
+[0.272s] This warning is for project developers.  Use -Wno-author or -Wno-deprecated
+[0.272s] to suppress it.
+[0.272s] 
+[0.489s] -- The C compiler identification is GNU 9.4.0
+[0.777s] -- The CXX compiler identification is GNU 9.4.0
+[0.814s] -- Detecting C compiler ABI info
+[1.064s] -- Detecting C compiler ABI info - done
+[1.122s] -- Check for working C compiler: /usr/bin/cc - skipped
+[1.124s] -- Detecting C compile features
+[1.126s] -- Detecting C compile features - done
+[1.180s] -- Detecting CXX compiler ABI info
+[1.480s] -- Detecting CXX compiler ABI info - done
+[1.542s] -- Check for working CXX compiler: /usr/bin/c++ - skipped
+[1.544s] -- Detecting CXX compile features
+[1.546s] -- Detecting CXX compile features - done
+[1.581s] -- Found ament_cmake: 0.9.12 (/opt/ros/foxy/share/ament_cmake/cmake)
+[1.596s] CMake Warning (policy) at /opt/ros/foxy/share/ament_cmake_core/cmake/core/python.cmake:22 (find_package):
+[1.596s]   Policy CMP0148 is not set: The FindPythonInterp and FindPythonLibs modules
+[1.596s]   are removed.  Run "cmake --help-policy CMP0148" for policy details.  Use
+[1.597s]   the cmake_policy command to set the policy and suppress this warning.
+[1.597s] Call Stack (most recent call first):
+[1.597s]   /opt/ros/foxy/share/ament_cmake_core/cmake/core/all.cmake:53 (include)
+[1.597s]   /opt/ros/foxy/share/ament_cmake_core/cmake/ament_cmake_core-extras.cmake:17 (include)
+[1.598s]   /opt/ros/foxy/share/ament_cmake_core/cmake/ament_cmake_coreConfig.cmake:41 (include)
+[1.598s]   /opt/ros/foxy/share/ament_cmake/cmake/ament_cmake_export_dependencies-extras.cmake:15 (find_package)
+[1.598s]   /opt/ros/foxy/share/ament_cmake/cmake/ament_cmakeConfig.cmake:41 (include)
+[1.599s]   CMakeLists.txt:9 (find_package)
+[1.599s] This warning is for project developers.  Use -Wno-author or -Wno-policy to
+[1.599s] suppress it.
+[1.600s] 
+[1.670s] -- Found PythonInterp: /usr/bin/python3 (found suitable version "3.8.10", minimum required is "3")
+[1.671s] -- Using PYTHON_EXECUTABLE: /usr/bin/python3
+[2.446s] -- Found OpenCV: /usr (found version "4.5.4")
+[2.453s] -- Found rclcpp: 2.4.3 (/opt/ros/foxy/share/rclcpp/cmake)
+[2.604s] -- Using all available rosidl_typesupport_c: rosidl_typesupport_fastrtps_c;rosidl_typesupport_introspection_c
+[2.628s] -- Found rosidl_adapter: 1.3.1 (/opt/ros/foxy/share/rosidl_adapter/cmake)
+[3.001s] -- Found OpenSSL: /usr/lib/aarch64-linux-gnu/libcrypto.so (found version "1.1.1f")
+[3.112s] -- Found FastRTPS: /opt/ros/foxy/include
+[3.395s] -- Using all available rosidl_typesupport_cpp: rosidl_typesupport_fastrtps_cpp;rosidl_typesupport_introspection_cpp
+[3.578s] -- Found rmw_implementation_cmake: 1.0.4 (/opt/ros/foxy/share/rmw_implementation_cmake/cmake)
+[3.583s] -- Using RMW implementation 'rmw_fastrtps_cpp' as default
+[3.587s] -- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+[3.869s] -- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Failed
+[3.869s] -- Looking for pthread_create in pthreads
+[4.091s] -- Looking for pthread_create in pthreads - not found
+[4.092s] -- Looking for pthread_create in pthread
+[4.348s] -- Looking for pthread_create in pthread - found
+[4.354s] -- Found Threads: TRUE
+[4.804s] -- Found rosidl_default_generators: 1.0.1 (/opt/ros/foxy/share/rosidl_default_generators/cmake)
+[4.844s] -- Found sensor_msgs: 2.0.5 (/opt/ros/foxy/share/sensor_msgs/cmake)
+[5.146s] -- Found nav_msgs: 2.0.5 (/opt/ros/foxy/share/nav_msgs/cmake)
+[5.330s] CMake Warning (policy) at /opt/ros/foxy/share/rosidl_adapter/cmake/rosidl_adapt_interfaces.cmake:40 (find_package):
+[5.330s]   Policy CMP0148 is not set: The FindPythonInterp and FindPythonLibs modules
+[5.331s]   are removed.  Run "cmake --help-policy CMP0148" for policy details.  Use
+[5.331s]   the cmake_policy command to set the policy and suppress this warning.
+[5.331s] Call Stack (most recent call first):
+[5.332s]   /opt/ros/foxy/share/rosidl_cmake/cmake/rosidl_generate_interfaces.cmake:130 (rosidl_adapt_interfaces)
+[5.332s]   CMakeLists.txt:19 (rosidl_generate_interfaces)
+[5.332s] This warning is for project developers.  Use -Wno-author or -Wno-policy to
+[5.332s] suppress it.
+[5.333s] 
+[5.406s] -- Found PythonInterp: /usr/bin/python3 (found version "3.8.10")
+[6.001s] -- Found ament_cmake_ros: 0.9.2 (/opt/ros/foxy/share/ament_cmake_ros/cmake)
+[6.656s] -- Using all available rosidl_typesupport_c: rosidl_typesupport_fastrtps_c;rosidl_typesupport_introspection_c
+[6.868s] -- Using all available rosidl_typesupport_cpp: rosidl_typesupport_fastrtps_cpp;rosidl_typesupport_introspection_cpp
+[6.879s] CMake Warning (policy) at /opt/ros/foxy/share/rosidl_generator_py/cmake/rosidl_generator_py_generate_interfaces.cmake:20 (find_package):
+[6.879s]   Policy CMP0148 is not set: The FindPythonInterp and FindPythonLibs modules
+[6.880s]   are removed.  Run "cmake --help-policy CMP0148" for policy details.  Use
+[6.880s]   the cmake_policy command to set the policy and suppress this warning.
+[6.881s] Call Stack (most recent call first):
+[6.881s]   /opt/ros/foxy/share/ament_cmake_core/cmake/core/ament_execute_extensions.cmake:48 (include)
+[6.881s]   /opt/ros/foxy/share/rosidl_cmake/cmake/rosidl_generate_interfaces.cmake:286 (ament_execute_extensions)
+[6.881s]   CMakeLists.txt:19 (rosidl_generate_interfaces)
+[6.882s] This warning is for project developers.  Use -Wno-author or -Wno-policy to
+[6.882s] suppress it.
+[6.882s] 
+[6.952s] -- Found PythonInterp: /usr/bin/python3 (found suitable version "3.8.10", minimum required is "3.5")
+[6.958s] -- Found python_cmake_module: 0.8.1 (/opt/ros/foxy/share/python_cmake_module/cmake)
+[6.960s] CMake Warning (policy) at /opt/ros/foxy/share/python_cmake_module/cmake/Modules/FindPythonExtra.cmake:45 (find_package):
+[6.960s]   Policy CMP0148 is not set: The FindPythonInterp and FindPythonLibs modules
+[6.961s]   are removed.  Run "cmake --help-policy CMP0148" for policy details.  Use
+[6.961s]   the cmake_policy command to set the policy and suppress this warning.
+[6.961s] Call Stack (most recent call first):
+[6.962s]   /opt/ros/foxy/share/rosidl_generator_py/cmake/rosidl_generator_py_generate_interfaces.cmake:23 (find_package)
+[6.962s]   /opt/ros/foxy/share/ament_cmake_core/cmake/core/ament_execute_extensions.cmake:48 (include)
+[6.962s]   /opt/ros/foxy/share/rosidl_cmake/cmake/rosidl_generate_interfaces.cmake:286 (ament_execute_extensions)
+[6.962s]   CMakeLists.txt:19 (rosidl_generate_interfaces)
+[6.963s] This warning is for project developers.  Use -Wno-author or -Wno-policy to
+[6.963s] suppress it.
+[6.963s] 
+[7.036s] CMake Warning (policy) at /opt/ros/foxy/share/python_cmake_module/cmake/Modules/FindPythonExtra.cmake:133 (find_package):
+[7.037s]   Policy CMP0148 is not set: The FindPythonInterp and FindPythonLibs modules
+[7.037s]   are removed.  Run "cmake --help-policy CMP0148" for policy details.  Use
+[7.037s]   the cmake_policy command to set the policy and suppress this warning.
+[7.038s] Call Stack (most recent call first):
+[7.038s]   /opt/ros/foxy/share/rosidl_generator_py/cmake/rosidl_generator_py_generate_interfaces.cmake:23 (find_package)
+[7.038s]   /opt/ros/foxy/share/ament_cmake_core/cmake/core/ament_execute_extensions.cmake:48 (include)
+[7.038s]   /opt/ros/foxy/share/rosidl_cmake/cmake/rosidl_generate_interfaces.cmake:286 (ament_execute_extensions)
+[7.039s]   CMakeLists.txt:19 (rosidl_generate_interfaces)
+[7.039s] This warning is for project developers.  Use -Wno-author or -Wno-policy to
+[7.039s] suppress it.
+[7.039s] 
+[7.063s] -- Found PythonLibs: /usr/lib/aarch64-linux-gnu/libpython3.8.so (found suitable version "3.8.10", minimum required is "3.5")
+[7.064s] -- Using PYTHON_EXECUTABLE: /usr/bin/python3
+[7.064s] -- Using PYTHON_INCLUDE_DIRS: /usr/include/python3.8
+[7.065s] -- Using PYTHON_LIBRARIES: /usr/lib/aarch64-linux-gnu/libpython3.8.so
+[7.137s] -- Found PythonExtra: .so
+[7.397s] -- Configuring done (7.1s)
+[7.840s] -- Generating done (0.4s)
+[7.992s] -- Build files have been written to: /home/xavier/P7/build/woodland_navigation
+[8.033s] Invoked command in '/home/xavier/P7/build/woodland_navigation' returned '0': CMAKE_PREFIX_PATH=/opt/ros/foxy /home/xavier/.local/bin/cmake /home/xavier/P7/woodland_navigation_ws/src -DCMAKE_INSTALL_PREFIX=/home/xavier/P7/install/woodland_navigation
+[8.047s] Invoking command in '/home/xavier/P7/build/woodland_navigation': CMAKE_PREFIX_PATH=/opt/ros/foxy /home/xavier/.local/bin/cmake --build /home/xavier/P7/build/woodland_navigation -- -j8 -l8
+[8.459s] [  1%] Generating C code for ROS interfaces
+[8.506s] [  3%] Building CXX object CMakeFiles/obstacle_detection_node.dir/modules/obstacle_detection/obstacle_detection.cpp.o
+[8.542s] [  5%] Building CXX object CMakeFiles/arduino_base_controller.dir/modules/navigation/arduino_base_controller.cpp.o
+[8.550s] [  6%] Building CXX object CMakeFiles/feature_extraction_node.dir/modules/feature_extraction/feature_extraction.cpp.o
+[8.560s] [  8%] Generating C++ code for ROS interfaces
+[8.569s] [ 10%] Building CXX object CMakeFiles/imu_node.dir/modules/imu/imu.cpp.o
+[8.570s] [ 11%] Building CXX object CMakeFiles/kalman_fusion_node.dir/modules/kalman_Fusion/kalman_fusion.cpp.o
+[8.605s] [ 13%] Building CXX object CMakeFiles/imu_calibration_node.dir/modules/imu/imu_calibration_node.cpp.o
+[8.767s] [ 15%] Building CXX object CMakeFiles/obstacle_detection_node.dir/modules/feature_extraction/sub_module/camera_position.cpp.o
+[10.513s] [ 16%] Building C object CMakeFiles/woodland_navigation__rosidl_generator_c.dir/rosidl_generator_c/woodland_navigation/msg/detail/feature_keypoints__functions.c.o
+[11.019s] [ 18%] Building C object CMakeFiles/woodland_navigation__rosidl_generator_c.dir/rosidl_generator_c/woodland_navigation/msg/detail/motion_estimate__functions.c.o
+[11.175s] [ 18%] Built target woodland_navigation__cpp
+[11.198s] [ 20%] Building CXX object CMakeFiles/feature_extraction_node.dir/modules/feature_extraction/sub_module/image_input.cpp.o
+[11.277s] [ 21%] Linking C shared library libwoodland_navigation__rosidl_generator_c.so
+[11.415s] [ 23%] Linking CXX executable obstacle_detection_node
+[11.421s] [ 25%] Linking CXX executable kalman_fusion_node
+[11.466s] [ 25%] Built target woodland_navigation__rosidl_generator_c
+[11.493s] [ 26%] Generating C++ type support dispatch for ROS interfaces
+[11.740s] [ 26%] Built target kalman_fusion_node
+[11.827s] [ 28%] Generating C++ type support for eProsima Fast-RTPS
+[11.978s] [ 28%] Built target obstacle_detection_node
+[12.029s] [ 30%] Generating C introspection for ROS interfaces
+[12.585s] [ 31%] Building CXX object CMakeFiles/woodland_navigation__rosidl_typesupport_cpp.dir/rosidl_typesupport_cpp/woodland_navigation/msg/feature_keypoints__type_support.cpp.o
+[13.529s] [ 33%] Building C object CMakeFiles/woodland_navigation__rosidl_typesupport_introspection_c.dir/rosidl_typesupport_introspection_c/woodland_navigation/msg/detail/feature_keypoints__type_support.c.o
+[13.563s] [ 35%] Building CXX object CMakeFiles/woodland_navigation__rosidl_typesupport_fastrtps_cpp.dir/rosidl_typesupport_fastrtps_cpp/woodland_navigation/msg/detail/dds_fastrtps/feature_keypoints__type_support.cpp.o
+[13.742s] [ 36%] Building C object CMakeFiles/woodland_navigation__rosidl_typesupport_introspection_c.dir/rosidl_typesupport_introspection_c/woodland_navigation/msg/detail/motion_estimate__type_support.c.o
+[13.921s] [ 38%] Linking C shared library libwoodland_navigation__rosidl_typesupport_introspection_c.so
+[14.094s] [ 38%] Built target woodland_navigation__rosidl_typesupport_introspection_c
+[14.167s] [ 40%] Generating C type support dispatch for ROS interfaces
+[14.833s] [ 41%] Building CXX object CMakeFiles/woodland_navigation__rosidl_typesupport_cpp.dir/rosidl_typesupport_cpp/woodland_navigation/msg/motion_estimate__type_support.cpp.o
+[15.814s] [ 43%] Building CXX object CMakeFiles/woodland_navigation__rosidl_typesupport_c.dir/rosidl_typesupport_c/woodland_navigation/msg/feature_keypoints__type_support.cpp.o
+[16.073s] [ 45%] Building CXX object CMakeFiles/woodland_navigation__rosidl_typesupport_c.dir/rosidl_typesupport_c/woodland_navigation/msg/motion_estimate__type_support.cpp.o
+[16.275s] [ 46%] Linking CXX shared library libwoodland_navigation__rosidl_typesupport_c.so
+[16.582s] [ 46%] Built target woodland_navigation__rosidl_typesupport_c
+[16.684s] [ 48%] Generating C++ introspection for ROS interfaces
+[16.927s] [ 50%] Building CXX object CMakeFiles/woodland_navigation__rosidl_typesupport_fastrtps_cpp.dir/rosidl_typesupport_fastrtps_cpp/woodland_navigation/msg/detail/dds_fastrtps/motion_estimate__type_support.cpp.o
+[17.317s] [ 51%] Linking CXX shared library libwoodland_navigation__rosidl_typesupport_cpp.so
+[17.578s] [ 51%] Built target woodland_navigation__rosidl_typesupport_cpp
+[17.607s] [ 53%] Building CXX object CMakeFiles/feature_extraction_node.dir/modules/feature_extraction/sub_module/feature_extractor.cpp.o
+[18.442s] [ 55%] Building CXX object CMakeFiles/woodland_navigation__rosidl_typesupport_introspection_cpp.dir/rosidl_typesupport_introspection_cpp/woodland_navigation/msg/detail/feature_keypoints__type_support.cpp.o
+[20.241s] [ 56%] Linking CXX shared library libwoodland_navigation__rosidl_typesupport_fastrtps_cpp.so
+[20.697s] [ 58%] Building CXX object CMakeFiles/woodland_navigation__rosidl_typesupport_introspection_cpp.dir/rosidl_typesupport_introspection_cpp/woodland_navigation/msg/detail/motion_estimate__type_support.cpp.o
+[21.027s] [ 58%] Built target woodland_navigation__rosidl_typesupport_fastrtps_cpp
+[21.075s] [ 60%] Generating C type support for eProsima Fast-RTPS
+[22.079s] [ 61%] Linking CXX executable imu_calibration_node
+[22.214s] [ 63%] Linking CXX shared library libwoodland_navigation__rosidl_typesupport_introspection_cpp.so
+[22.517s] [ 63%] Built target woodland_navigation__rosidl_typesupport_introspection_cpp
+[22.528s] [ 63%] Built target imu_calibration_node
+[22.569s] [ 65%] Building CXX object CMakeFiles/woodland_navigation__rosidl_typesupport_fastrtps_c.dir/rosidl_typesupport_fastrtps_c/woodland_navigation/msg/detail/feature_keypoints__type_support_c.cpp.o
+[22.570s] [ 66%] Building CXX object CMakeFiles/woodland_navigation__rosidl_typesupport_fastrtps_c.dir/rosidl_typesupport_fastrtps_c/woodland_navigation/msg/detail/motion_estimate__type_support_c.cpp.o
+[24.387s] [ 68%] Linking CXX shared library libwoodland_navigation__rosidl_typesupport_fastrtps_c.so
+[24.690s] [ 68%] Built target woodland_navigation__rosidl_typesupport_fastrtps_c
+[24.775s] [ 68%] Built target woodland_navigation
+[24.879s] [ 70%] Building CXX object CMakeFiles/zed_sdk.dir/modules/feature_extraction/feature_extracion_sdk.cpp.o
+[24.880s] [ 71%] Generating Python code for ROS interfaces
+[24.880s] [ 73%] Building CXX object CMakeFiles/motion_estimation_node.dir/modules/motion_estimation/motion_estimation.cpp.o
+[24.929s] [ 75%] Building CXX object CMakeFiles/visual_odom_adapter.dir/modules/navigation/visual_odom_adapter.cpp.o
+[27.702s] [ 75%] Built target woodland_navigation__py
+[27.874s] [ 76%] Building C object CMakeFiles/woodland_navigation__python.dir/rosidl_generator_py/woodland_navigation/msg/_motion_estimate_s.c.o
+[27.883s] [ 78%] Building C object CMakeFiles/woodland_navigation__python.dir/rosidl_generator_py/woodland_navigation/msg/_feature_keypoints_s.c.o
+[28.869s] [ 80%] Linking C shared library rosidl_generator_py/woodland_navigation/libwoodland_navigation__python.so
+[29.165s] [ 80%] Built target woodland_navigation__python
+[29.254s] [ 81%] Building C object CMakeFiles/woodland_navigation__rosidl_typesupport_introspection_c__pyext.dir/rosidl_generator_py/woodland_navigation/_woodland_navigation_s.ep.rosidl_typesupport_introspection_c.c.o
+[29.319s] [ 83%] Building C object CMakeFiles/woodland_navigation__rosidl_typesupport_fastrtps_c__pyext.dir/rosidl_generator_py/woodland_navigation/_woodland_navigation_s.ep.rosidl_typesupport_fastrtps_c.c.o
+[29.824s] [ 85%] Linking C shared library rosidl_generator_py/woodland_navigation/woodland_navigation_s__rosidl_typesupport_introspection_c.cpython-38-aarch64-linux-gnu.so
+[29.998s] [ 86%] Linking CXX shared library rosidl_generator_py/woodland_navigation/woodland_navigation_s__rosidl_typesupport_fastrtps_c.cpython-38-aarch64-linux-gnu.so
+[30.010s] [ 88%] Linking CXX executable feature_extraction_node
+[30.029s] [ 88%] Built target woodland_navigation__rosidl_typesupport_introspection_c__pyext
+[30.134s] [ 90%] Building C object CMakeFiles/woodland_navigation__rosidl_typesupport_c__pyext.dir/rosidl_generator_py/woodland_navigation/_woodland_navigation_s.ep.rosidl_typesupport_c.c.o
+[30.448s] [ 90%] Built target woodland_navigation__rosidl_typesupport_fastrtps_c__pyext
+[30.921s] [ 90%] Built target feature_extraction_node
+[30.942s] [ 91%] Linking C shared library rosidl_generator_py/woodland_navigation/woodland_navigation_s__rosidl_typesupport_c.cpython-38-aarch64-linux-gnu.so
+[31.118s] [ 93%] Linking CXX executable imu_node
+[31.261s] [ 93%] Built target woodland_navigation__rosidl_typesupport_c__pyext
+[31.898s] [ 93%] Built target imu_node
+[35.403s] [ 95%] Linking CXX executable arduino_base_controller
+[36.359s] [ 95%] Built target arduino_base_controller
+[46.529s] [ 96%] Linking CXX executable visual_odom_adapter
+[47.415s] [ 96%] Built target visual_odom_adapter
+[48.122s] [ 98%] Linking CXX executable zed_sdk
+[49.200s] [ 98%] Built target zed_sdk
+[49.314s] [100%] Linking CXX executable motion_estimation_node
+[50.156s] [100%] Built target motion_estimation_node
+[50.190s] Invoked command in '/home/xavier/P7/build/woodland_navigation' returned '0': CMAKE_PREFIX_PATH=/opt/ros/foxy /home/xavier/.local/bin/cmake --build /home/xavier/P7/build/woodland_navigation -- -j8 -l8
+[50.442s] Invoking command in '/home/xavier/P7/build/woodland_navigation': CMAKE_PREFIX_PATH=/opt/ros/foxy /home/xavier/.local/bin/cmake --install /home/xavier/P7/build/woodland_navigation
+[50.657s] -- Install configuration: ""
+[50.658s] -- Installing: /home/xavier/P7/install/woodland_navigation/share/ament_index/resource_index/rosidl_interfaces/woodland_navigation
+[50.658s] -- Installing: /home/xavier/P7/install/woodland_navigation/include/woodland_navigation
+[50.659s] -- Installing: /home/xavier/P7/install/woodland_navigation/include/woodland_navigation/msg
+[50.659s] -- Installing: /home/xavier/P7/install/woodland_navigation/include/woodland_navigation/msg/rosidl_generator_c__visibility_control.h
+[50.661s] -- Installing: /home/xavier/P7/install/woodland_navigation/include/woodland_navigation/msg/motion_estimate.h
+[50.661s] -- Installing: /home/xavier/P7/install/woodland_navigation/include/woodland_navigation/msg/feature_keypoints.h
+[50.663s] -- Installing: /home/xavier/P7/install/woodland_navigation/include/woodland_navigation/msg/detail
+[50.663s] -- Installing: /home/xavier/P7/install/woodland_navigation/include/woodland_navigation/msg/detail/feature_keypoints__struct.h
+[50.664s] -- Installing: /home/xavier/P7/install/woodland_navigation/include/woodland_navigation/msg/detail/motion_estimate__type_support.h
+[50.665s] -- Installing: /home/xavier/P7/install/woodland_navigation/include/woodland_navigation/msg/detail/feature_keypoints__functions.h
+[50.666s] -- Installing: /home/xavier/P7/install/woodland_navigation/include/woodland_navigation/msg/detail/motion_estimate__functions.c
+[50.667s] -- Installing: /home/xavier/P7/install/woodland_navigation/include/woodland_navigation/msg/detail/feature_keypoints__functions.c
+[50.668s] -- Installing: /home/xavier/P7/install/woodland_navigation/include/woodland_navigation/msg/detail/motion_estimate__functions.h
+[50.669s] -- Installing: /home/xavier/P7/install/woodland_navigation/include/woodland_navigation/msg/detail/motion_estimate__struct.h
+[50.669s] -- Installing: /home/xavier/P7/install/woodland_navigation/include/woodland_navigation/msg/detail/feature_keypoints__type_support.h
+[50.669s] -- Installing: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/environment/library_path.sh
+[50.670s] -- Installing: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/environment/library_path.dsv
+[50.672s] -- Installing: /home/xavier/P7/install/woodland_navigation/lib/libwoodland_navigation__rosidl_generator_c.so
+[50.675s] -- Set non-toolchain portion of runtime path of "/home/xavier/P7/install/woodland_navigation/lib/libwoodland_navigation__rosidl_generator_c.so" to ""
+[50.676s] -- Up-to-date: /home/xavier/P7/install/woodland_navigation/include/woodland_navigation
+[50.677s] -- Up-to-date: /home/xavier/P7/install/woodland_navigation/include/woodland_navigation/msg
+[50.678s] -- Installing: /home/xavier/P7/install/woodland_navigation/include/woodland_navigation/msg/rosidl_typesupport_fastrtps_c__visibility_control.h
+[50.678s] -- Up-to-date: /home/xavier/P7/install/woodland_navigation/include/woodland_navigation/msg/detail
+[50.678s] -- Installing: /home/xavier/P7/install/woodland_navigation/include/woodland_navigation/msg/detail/feature_keypoints__rosidl_typesupport_fastrtps_c.h
+[50.679s] -- Installing: /home/xavier/P7/install/woodland_navigation/include/woodland_navigation/msg/detail/motion_estimate__rosidl_typesupport_fastrtps_c.h
+[50.679s] -- Installing: /home/xavier/P7/install/woodland_navigation/lib/libwoodland_navigation__rosidl_typesupport_fastrtps_c.so
+[50.681s] -- Set non-toolchain portion of runtime path of "/home/xavier/P7/install/woodland_navigation/lib/libwoodland_navigation__rosidl_typesupport_fastrtps_c.so" to ""
+[50.682s] -- Up-to-date: /home/xavier/P7/install/woodland_navigation/include/woodland_navigation
+[50.683s] -- Up-to-date: /home/xavier/P7/install/woodland_navigation/include/woodland_navigation/msg
+[50.683s] -- Installing: /home/xavier/P7/install/woodland_navigation/include/woodland_navigation/msg/rosidl_typesupport_fastrtps_cpp__visibility_control.h
+[50.684s] -- Up-to-date: /home/xavier/P7/install/woodland_navigation/include/woodland_navigation/msg/detail
+[50.684s] -- Installing: /home/xavier/P7/install/woodland_navigation/include/woodland_navigation/msg/detail/dds_fastrtps
+[50.684s] -- Installing: /home/xavier/P7/install/woodland_navigation/include/woodland_navigation/msg/detail/feature_keypoints__rosidl_typesupport_fastrtps_cpp.hpp
+[50.685s] -- Installing: /home/xavier/P7/install/woodland_navigation/include/woodland_navigation/msg/detail/motion_estimate__rosidl_typesupport_fastrtps_cpp.hpp
+[50.685s] -- Installing: /home/xavier/P7/install/woodland_navigation/lib/libwoodland_navigation__rosidl_typesupport_fastrtps_cpp.so
+[50.687s] -- Set non-toolchain portion of runtime path of "/home/xavier/P7/install/woodland_navigation/lib/libwoodland_navigation__rosidl_typesupport_fastrtps_cpp.so" to ""
+[50.689s] -- Up-to-date: /home/xavier/P7/install/woodland_navigation/include/woodland_navigation
+[50.689s] -- Up-to-date: /home/xavier/P7/install/woodland_navigation/include/woodland_navigation/msg
+[50.690s] -- Installing: /home/xavier/P7/install/woodland_navigation/include/woodland_navigation/msg/rosidl_typesupport_introspection_c__visibility_control.h
+[50.691s] -- Up-to-date: /home/xavier/P7/install/woodland_navigation/include/woodland_navigation/msg/detail
+[50.692s] -- Installing: /home/xavier/P7/install/woodland_navigation/include/woodland_navigation/msg/detail/motion_estimate__rosidl_typesupport_introspection_c.h
+[50.692s] -- Installing: /home/xavier/P7/install/woodland_navigation/include/woodland_navigation/msg/detail/motion_estimate__type_support.c
+[50.692s] -- Installing: /home/xavier/P7/install/woodland_navigation/include/woodland_navigation/msg/detail/feature_keypoints__type_support.c
+[50.692s] -- Installing: /home/xavier/P7/install/woodland_navigation/include/woodland_navigation/msg/detail/feature_keypoints__rosidl_typesupport_introspection_c.h
+[50.693s] -- Installing: /home/xavier/P7/install/woodland_navigation/lib/libwoodland_navigation__rosidl_typesupport_introspection_c.so
+[50.694s] -- Set non-toolchain portion of runtime path of "/home/xavier/P7/install/woodland_navigation/lib/libwoodland_navigation__rosidl_typesupport_introspection_c.so" to ""
+[50.694s] -- Installing: /home/xavier/P7/install/woodland_navigation/lib/libwoodland_navigation__rosidl_typesupport_c.so
+[50.697s] -- Set non-toolchain portion of runtime path of "/home/xavier/P7/install/woodland_navigation/lib/libwoodland_navigation__rosidl_typesupport_c.so" to ""
+[50.697s] -- Up-to-date: /home/xavier/P7/install/woodland_navigation/include/woodland_navigation
+[50.697s] -- Up-to-date: /home/xavier/P7/install/woodland_navigation/include/woodland_navigation/msg
+[50.699s] -- Installing: /home/xavier/P7/install/woodland_navigation/include/woodland_navigation/msg/rosidl_generator_cpp__visibility_control.hpp
+[50.701s] -- Installing: /home/xavier/P7/install/woodland_navigation/include/woodland_navigation/msg/feature_keypoints.hpp
+[50.701s] -- Installing: /home/xavier/P7/install/woodland_navigation/include/woodland_navigation/msg/motion_estimate.hpp
+[50.702s] -- Up-to-date: /home/xavier/P7/install/woodland_navigation/include/woodland_navigation/msg/detail
+[50.704s] -- Installing: /home/xavier/P7/install/woodland_navigation/include/woodland_navigation/msg/detail/feature_keypoints__type_support.hpp
+[50.706s] -- Installing: /home/xavier/P7/install/woodland_navigation/include/woodland_navigation/msg/detail/feature_keypoints__builder.hpp
+[50.706s] -- Installing: /home/xavier/P7/install/woodland_navigation/include/woodland_navigation/msg/detail/feature_keypoints__struct.hpp
+[50.707s] -- Installing: /home/xavier/P7/install/woodland_navigation/include/woodland_navigation/msg/detail/motion_estimate__type_support.hpp
+[50.707s] -- Installing: /home/xavier/P7/install/woodland_navigation/include/woodland_navigation/msg/detail/motion_estimate__builder.hpp
+[50.707s] -- Installing: /home/xavier/P7/install/woodland_navigation/include/woodland_navigation/msg/detail/feature_keypoints__traits.hpp
+[50.708s] -- Installing: /home/xavier/P7/install/woodland_navigation/include/woodland_navigation/msg/detail/motion_estimate__traits.hpp
+[50.708s] -- Installing: /home/xavier/P7/install/woodland_navigation/include/woodland_navigation/msg/detail/motion_estimate__struct.hpp
+[50.709s] -- Up-to-date: /home/xavier/P7/install/woodland_navigation/include/woodland_navigation
+[50.709s] -- Up-to-date: /home/xavier/P7/install/woodland_navigation/include/woodland_navigation/msg
+[50.709s] -- Up-to-date: /home/xavier/P7/install/woodland_navigation/include/woodland_navigation/msg/detail
+[50.709s] -- Installing: /home/xavier/P7/install/woodland_navigation/include/woodland_navigation/msg/detail/motion_estimate__rosidl_typesupport_introspection_cpp.hpp
+[50.710s] -- Installing: /home/xavier/P7/install/woodland_navigation/include/woodland_navigation/msg/detail/feature_keypoints__type_support.cpp
+[50.710s] -- Installing: /home/xavier/P7/install/woodland_navigation/include/woodland_navigation/msg/detail/feature_keypoints__rosidl_typesupport_introspection_cpp.hpp
+[50.711s] -- Installing: /home/xavier/P7/install/woodland_navigation/include/woodland_navigation/msg/detail/motion_estimate__type_support.cpp
+[50.711s] -- Installing: /home/xavier/P7/install/woodland_navigation/lib/libwoodland_navigation__rosidl_typesupport_introspection_cpp.so
+[50.711s] -- Set non-toolchain portion of runtime path of "/home/xavier/P7/install/woodland_navigation/lib/libwoodland_navigation__rosidl_typesupport_introspection_cpp.so" to ""
+[50.712s] -- Installing: /home/xavier/P7/install/woodland_navigation/lib/libwoodland_navigation__rosidl_typesupport_cpp.so
+[50.713s] -- Set non-toolchain portion of runtime path of "/home/xavier/P7/install/woodland_navigation/lib/libwoodland_navigation__rosidl_typesupport_cpp.so" to ""
+[50.713s] -- Installing: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/environment/pythonpath.sh
+[50.714s] -- Installing: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/environment/pythonpath.dsv
+[50.715s] -- Installing: /home/xavier/P7/install/woodland_navigation/lib/python3.8/site-packages/woodland_navigation/__init__.py
+[50.815s] Compiling '/home/xavier/P7/install/woodland_navigation/lib/python3.8/site-packages/woodland_navigation/__init__.py'...
+[50.827s] -- Installing: /home/xavier/P7/install/woodland_navigation/lib/python3.8/site-packages/woodland_navigation/msg
+[50.828s] -- Installing: /home/xavier/P7/install/woodland_navigation/lib/python3.8/site-packages/woodland_navigation/msg/_feature_keypoints_s.c
+[50.829s] -- Installing: /home/xavier/P7/install/woodland_navigation/lib/python3.8/site-packages/woodland_navigation/msg/_feature_keypoints.py
+[50.830s] -- Installing: /home/xavier/P7/install/woodland_navigation/lib/python3.8/site-packages/woodland_navigation/msg/_motion_estimate.py
+[50.831s] -- Installing: /home/xavier/P7/install/woodland_navigation/lib/python3.8/site-packages/woodland_navigation/msg/__init__.py
+[50.832s] -- Installing: /home/xavier/P7/install/woodland_navigation/lib/python3.8/site-packages/woodland_navigation/msg/_motion_estimate_s.c
+[50.832s] -- Installing: /home/xavier/P7/install/woodland_navigation/lib/python3.8/site-packages/woodland_navigation/woodland_navigation_s__rosidl_typesupport_fastrtps_c.cpython-38-aarch64-linux-gnu.so
+[50.835s] -- Set non-toolchain portion of runtime path of "/home/xavier/P7/install/woodland_navigation/lib/python3.8/site-packages/woodland_navigation/woodland_navigation_s__rosidl_typesupport_fastrtps_c.cpython-38-aarch64-linux-gnu.so" to ""
+[50.836s] -- Installing: /home/xavier/P7/install/woodland_navigation/lib/python3.8/site-packages/woodland_navigation/woodland_navigation_s__rosidl_typesupport_introspection_c.cpython-38-aarch64-linux-gnu.so
+[50.838s] -- Set non-toolchain portion of runtime path of "/home/xavier/P7/install/woodland_navigation/lib/python3.8/site-packages/woodland_navigation/woodland_navigation_s__rosidl_typesupport_introspection_c.cpython-38-aarch64-linux-gnu.so" to ""
+[50.839s] -- Installing: /home/xavier/P7/install/woodland_navigation/lib/python3.8/site-packages/woodland_navigation/woodland_navigation_s__rosidl_typesupport_c.cpython-38-aarch64-linux-gnu.so
+[50.841s] -- Set non-toolchain portion of runtime path of "/home/xavier/P7/install/woodland_navigation/lib/python3.8/site-packages/woodland_navigation/woodland_navigation_s__rosidl_typesupport_c.cpython-38-aarch64-linux-gnu.so" to ""
+[50.846s] -- Installing: /home/xavier/P7/install/woodland_navigation/lib/libwoodland_navigation__python.so
+[50.848s] -- Set non-toolchain portion of runtime path of "/home/xavier/P7/install/woodland_navigation/lib/libwoodland_navigation__python.so" to ""
+[50.848s] -- Installing: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/msg/FeatureKeypoints.idl
+[50.849s] -- Installing: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/msg/MotionEstimate.idl
+[50.850s] -- Installing: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/msg/FeatureKeypoints.msg
+[50.851s] -- Installing: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/msg/MotionEstimate.msg
+[50.851s] -- Installing: /home/xavier/P7/install/woodland_navigation/lib/woodland_navigation/zed_sdk
+[50.862s] -- Set non-toolchain portion of runtime path of "/home/xavier/P7/install/woodland_navigation/lib/woodland_navigation/zed_sdk" to "/usr/local/zed/lib"
+[50.863s] -- Installing: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/images
+[50.863s] -- Installing: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/images/Stair_Levels.jpg
+[50.871s] -- Installing: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/images/Ramp_Depression.jpg
+[50.882s] -- Installing: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/images/annotated_features.png
+[50.910s] -- Installing: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/images/Trees.jpg
+[50.917s] -- Installing: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/images/Tunnel.jpg
+[50.929s] -- Installing: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/images/Bushes.jpg
+[50.938s] -- Installing: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/images/Bush_And_Tree.jpg
+[50.952s] -- Installing: /home/xavier/P7/install/woodland_navigation/lib/woodland_navigation/feature_extraction_node
+[50.953s] -- Installing: /home/xavier/P7/install/woodland_navigation/lib/woodland_navigation/kalman_fusion_node
+[50.954s] -- Installing: /home/xavier/P7/install/woodland_navigation/lib/woodland_navigation/motion_estimation_node
+[50.972s] -- Set non-toolchain portion of runtime path of "/home/xavier/P7/install/woodland_navigation/lib/woodland_navigation/motion_estimation_node" to ""
+[50.973s] -- Installing: /home/xavier/P7/install/woodland_navigation/lib/woodland_navigation/visual_odom_adapter
+[50.991s] -- Set non-toolchain portion of runtime path of "/home/xavier/P7/install/woodland_navigation/lib/woodland_navigation/visual_odom_adapter" to ""
+[50.991s] -- Installing: /home/xavier/P7/install/woodland_navigation/lib/woodland_navigation/arduino_base_controller
+[51.007s] -- Set non-toolchain portion of runtime path of "/home/xavier/P7/install/woodland_navigation/lib/woodland_navigation/arduino_base_controller" to ""
+[51.007s] -- Installing: /home/xavier/P7/install/woodland_navigation/lib/woodland_navigation/obstacle_detection_node
+[51.008s] -- Installing: /home/xavier/P7/install/woodland_navigation/lib/woodland_navigation/imu_node
+[51.029s] -- Set non-toolchain portion of runtime path of "/home/xavier/P7/install/woodland_navigation/lib/woodland_navigation/imu_node" to ""
+[51.029s] -- Installing: /home/xavier/P7/install/woodland_navigation/lib/woodland_navigation/imu_calibration_node
+[51.032s] -- Set non-toolchain portion of runtime path of "/home/xavier/P7/install/woodland_navigation/lib/woodland_navigation/imu_calibration_node" to ""
+[51.033s] -- Installing: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/launch
+[51.033s] -- Installing: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/launch/sensors.launch.py
+[51.034s] -- Installing: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/launch/navigation.launch.py
+[51.035s] -- Installing: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/launch/__pycache__
+[51.035s] -- Installing: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/launch/__pycache__/navigation.launch.cpython-38.pyc
+[51.036s] -- Installing: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/launch/__pycache__/sensors.launch.cpython-38.pyc
+[51.037s] -- Installing: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/launch/__pycache__/mapping.launch.cpython-38.pyc
+[51.037s] -- Installing: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/launch/__pycache__/base_controller.launch.cpython-38.pyc
+[51.038s] -- Installing: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/launch/mapping.launch.py
+[51.038s] -- Installing: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/launch/base_controller.launch.py
+[51.039s] -- Installing: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/config
+[51.040s] -- Installing: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/config/base_controller.yaml
+[51.040s] -- Installing: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/config/nav2_params.yaml
+[51.040s] -- Installing: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/config/ekf.yaml
+[51.041s] -- Installing: /home/xavier/P7/install/woodland_navigation/share/ament_index/resource_index/package_run_dependencies/woodland_navigation
+[51.042s] -- Installing: /home/xavier/P7/install/woodland_navigation/share/ament_index/resource_index/parent_prefix_path/woodland_navigation
+[51.043s] -- Installing: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/environment/ament_prefix_path.sh
+[51.043s] -- Installing: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/environment/ament_prefix_path.dsv
+[51.044s] -- Installing: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/environment/path.sh
+[51.045s] -- Installing: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/environment/path.dsv
+[51.046s] -- Installing: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/local_setup.bash
+[51.046s] -- Installing: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/local_setup.sh
+[51.047s] -- Installing: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/local_setup.zsh
+[51.047s] -- Installing: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/local_setup.dsv
+[51.048s] -- Installing: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/package.dsv
+[51.049s] -- Installing: /home/xavier/P7/install/woodland_navigation/share/ament_index/resource_index/packages/woodland_navigation
+[51.049s] -- Installing: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/cmake/woodland_navigation__rosidl_generator_cExport.cmake
+[51.050s] -- Installing: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/cmake/woodland_navigation__rosidl_generator_cExport-noconfig.cmake
+[51.052s] -- Installing: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/cmake/woodland_navigation__rosidl_typesupport_introspection_cExport.cmake
+[51.052s] -- Installing: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/cmake/woodland_navigation__rosidl_typesupport_introspection_cExport-noconfig.cmake
+[51.053s] -- Installing: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/cmake/woodland_navigation__rosidl_typesupport_cExport.cmake
+[51.053s] -- Installing: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/cmake/woodland_navigation__rosidl_typesupport_cExport-noconfig.cmake
+[51.054s] -- Installing: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/cmake/woodland_navigation__rosidl_generator_cppExport.cmake
+[51.054s] -- Installing: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/cmake/woodland_navigation__rosidl_typesupport_introspection_cppExport.cmake
+[51.055s] -- Installing: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/cmake/woodland_navigation__rosidl_typesupport_introspection_cppExport-noconfig.cmake
+[51.056s] -- Installing: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/cmake/woodland_navigation__rosidl_typesupport_cppExport.cmake
+[51.056s] -- Installing: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/cmake/woodland_navigation__rosidl_typesupport_cppExport-noconfig.cmake
+[51.057s] -- Installing: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/cmake/rosidl_cmake-extras.cmake
+[51.057s] -- Installing: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/cmake/ament_cmake_export_dependencies-extras.cmake
+[51.058s] -- Installing: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/cmake/ament_cmake_export_libraries-extras.cmake
+[51.059s] -- Installing: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/cmake/ament_cmake_export_targets-extras.cmake
+[51.059s] -- Installing: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/cmake/ament_cmake_export_include_directories-extras.cmake
+[51.060s] -- Installing: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/cmake/rosidl_cmake_export_typesupport_libraries-extras.cmake
+[51.060s] -- Installing: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/cmake/rosidl_cmake_export_typesupport_targets-extras.cmake
+[51.061s] -- Installing: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/cmake/woodland_navigationConfig.cmake
+[51.063s] -- Installing: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/cmake/woodland_navigationConfig-version.cmake
+[51.063s] -- Installing: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/package.xml
+[51.071s] Invoked command in '/home/xavier/P7/build/woodland_navigation' returned '0': CMAKE_PREFIX_PATH=/opt/ros/foxy /home/xavier/.local/bin/cmake --install /home/xavier/P7/build/woodland_navigation

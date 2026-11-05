@@ -1,0 +1,12 @@
+std_msgs/Header header
+float64 dx
+float64 dy
+float64 dz
+float64 vx
+float64 vy
+float64 vz
+float64 t_start
+float64 t_end
+uint32 inlier_count
+bool valid
+float64[36] covariance
