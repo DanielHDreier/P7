@@ -222,7 +222,11 @@ def fit_gyroscope(transitions, gyro_bias):
 
 def write_ros_parameters(path, accel_bias, accel_matrix, gyro_bias, gyro_matrix):
     def values(items):
-        return "[" + ", ".join(f"{float(value):.12g}" for value in items) + "]"
+        def format_value(value):
+            formatted = f"{float(value):.12g}"
+            return formatted if any(character in formatted for character in ".eE") else f"{formatted}.0"
+
+        return "[" + ", ".join(format_value(value) for value in items) + "]"
 
     content = (
         "imu_node:\n"

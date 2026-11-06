@@ -6,9 +6,13 @@
 
 module woodland_navigation {
   module msg {
+    @verbatim (language="comment", text=
+      " Feature-extraction output consumed by motion_estimation.")
     struct FeatureKeypoints {
       std_msgs::msg::Header header;
 
+      @verbatim (language="comment", text=
+        " Camera intrinsics in pixels.")
       float fx;
 
       float fy;
@@ -17,6 +21,8 @@ module woodland_navigation {
 
       float cy;
 
+      @verbatim (language="comment", text=
+        " Pixel coordinates and per-keypoint attributes; all arrays use the same order.")
       sequence<float> x;
 
       sequence<float> y;
@@ -27,12 +33,16 @@ module woodland_navigation {
 
       sequence<float> response;
 
+      @verbatim (language="comment", text=
+        " Camera-frame 3D coordinates in meters, aligned with x/y.")
       sequence<float> x_3d;
 
       sequence<float> y_3d;
 
       sequence<float> z_3d;
 
+      @verbatim (language="comment", text=
+        " Flattened row-major descriptor matrix, one 128-value row per keypoint.")
       sequence<float> descriptors;
 
       uint32 descriptor_rows;

@@ -1,1 +1,1 @@
-rclcpp;rosidl_default_generators;rosidl_default_runtime;std_msgs;sensor_msgs;nav_msgs;geometry_msgs;tf2_ros;robot_localization;nav2_bringup;pointcloud_to_laserscan;slam_toolbox
+rclcpp;rosidl_default_generators;rosidl_default_runtime;std_msgs;sensor_msgs;nav_msgs;geometry_msgs;tf2_ros;rclpy;action_msgs;nav2_msgs;python3-numpy;python3-scipy;robot_localization;nav2_bringup;depthimage_to_laserscan;slam_toolbox

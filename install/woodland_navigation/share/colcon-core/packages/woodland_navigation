@@ -1,1 +1,1 @@
-geometry_msgs:nav2_bringup:nav_msgs:pointcloud_to_laserscan:rclcpp:robot_localization:rosidl_default_generators:rosidl_default_runtime:sensor_msgs:slam_toolbox:std_msgs:tf2_ros
+action_msgs:depthimage_to_laserscan:geometry_msgs:nav2_bringup:nav2_msgs:nav_msgs:python3-numpy:python3-scipy:rclcpp:rclpy:robot_localization:rosidl_default_generators:rosidl_default_runtime:sensor_msgs:slam_toolbox:std_msgs:tf2_ros

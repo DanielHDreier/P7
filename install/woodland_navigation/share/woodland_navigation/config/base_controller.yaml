@@ -1,15 +1,1 @@
-arduino_base_controller:
-  ros__parameters:
-    serial_device: /dev/ttyACM0
-    wheelbase_m: 0.30
-    max_linear_speed: 0.5
-    max_pwm: 50
-    max_steering_angle_deg: 30.0
-    servo_center: 90
-    servo_min: 60
-    servo_max: 120
-    servo_degrees_per_steering_degree: 1.0
-    steering_sign: 1
-    motor_sign: 1
-    command_timeout_sec: 0.3
-    enable_motor: false
+/home/xavier/P7/woodland_navigation_ws/src/config/base_controller.yaml

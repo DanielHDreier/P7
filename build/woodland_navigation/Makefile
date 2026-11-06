@@ -380,17 +380,17 @@ zed_sdk/fast:
 .PHONY : zed_sdk/fast
 
 #=============================================================================
-# Target rules for targets named feature_extraction_node
+# Target rules for targets named motion_estimation_node
 
 # Build rule for target.
-feature_extraction_node: cmake_check_build_system
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 feature_extraction_node
-.PHONY : feature_extraction_node
+motion_estimation_node: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 motion_estimation_node
+.PHONY : motion_estimation_node
 
 # fast build rule for target.
-feature_extraction_node/fast:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/feature_extraction_node.dir/build.make CMakeFiles/feature_extraction_node.dir/build
-.PHONY : feature_extraction_node/fast
+motion_estimation_node/fast:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/motion_estimation_node.dir/build.make CMakeFiles/motion_estimation_node.dir/build
+.PHONY : motion_estimation_node/fast
 
 #=============================================================================
 # Target rules for targets named kalman_fusion_node
@@ -406,32 +406,6 @@ kalman_fusion_node/fast:
 .PHONY : kalman_fusion_node/fast
 
 #=============================================================================
-# Target rules for targets named motion_estimation_node
-
-# Build rule for target.
-motion_estimation_node: cmake_check_build_system
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 motion_estimation_node
-.PHONY : motion_estimation_node
-
-# fast build rule for target.
-motion_estimation_node/fast:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/motion_estimation_node.dir/build.make CMakeFiles/motion_estimation_node.dir/build
-.PHONY : motion_estimation_node/fast
-
-#=============================================================================
-# Target rules for targets named visual_odom_adapter
-
-# Build rule for target.
-visual_odom_adapter: cmake_check_build_system
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 visual_odom_adapter
-.PHONY : visual_odom_adapter
-
-# fast build rule for target.
-visual_odom_adapter/fast:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/visual_odom_adapter.dir/build.make CMakeFiles/visual_odom_adapter.dir/build
-.PHONY : visual_odom_adapter/fast
-
-#=============================================================================
 # Target rules for targets named arduino_base_controller
 
 # Build rule for target.
@@ -443,19 +417,6 @@ arduino_base_controller: cmake_check_build_system
 arduino_base_controller/fast:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/arduino_base_controller.dir/build.make CMakeFiles/arduino_base_controller.dir/build
 .PHONY : arduino_base_controller/fast
-
-#=============================================================================
-# Target rules for targets named obstacle_detection_node
-
-# Build rule for target.
-obstacle_detection_node: cmake_check_build_system
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 obstacle_detection_node
-.PHONY : obstacle_detection_node
-
-# fast build rule for target.
-obstacle_detection_node/fast:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/obstacle_detection_node.dir/build.make CMakeFiles/obstacle_detection_node.dir/build
-.PHONY : obstacle_detection_node/fast
 
 #=============================================================================
 # Target rules for targets named imu_node
@@ -520,102 +481,6 @@ modules/feature_extraction/feature_extracion_sdk.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/zed_sdk.dir/build.make CMakeFiles/zed_sdk.dir/modules/feature_extraction/feature_extracion_sdk.cpp.s
 .PHONY : modules/feature_extraction/feature_extracion_sdk.cpp.s
 
-modules/feature_extraction/feature_extraction.o: modules/feature_extraction/feature_extraction.cpp.o
-.PHONY : modules/feature_extraction/feature_extraction.o
-
-# target to build an object file
-modules/feature_extraction/feature_extraction.cpp.o:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/feature_extraction_node.dir/build.make CMakeFiles/feature_extraction_node.dir/modules/feature_extraction/feature_extraction.cpp.o
-.PHONY : modules/feature_extraction/feature_extraction.cpp.o
-
-modules/feature_extraction/feature_extraction.i: modules/feature_extraction/feature_extraction.cpp.i
-.PHONY : modules/feature_extraction/feature_extraction.i
-
-# target to preprocess a source file
-modules/feature_extraction/feature_extraction.cpp.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/feature_extraction_node.dir/build.make CMakeFiles/feature_extraction_node.dir/modules/feature_extraction/feature_extraction.cpp.i
-.PHONY : modules/feature_extraction/feature_extraction.cpp.i
-
-modules/feature_extraction/feature_extraction.s: modules/feature_extraction/feature_extraction.cpp.s
-.PHONY : modules/feature_extraction/feature_extraction.s
-
-# target to generate assembly for a file
-modules/feature_extraction/feature_extraction.cpp.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/feature_extraction_node.dir/build.make CMakeFiles/feature_extraction_node.dir/modules/feature_extraction/feature_extraction.cpp.s
-.PHONY : modules/feature_extraction/feature_extraction.cpp.s
-
-modules/feature_extraction/sub_module/camera_position.o: modules/feature_extraction/sub_module/camera_position.cpp.o
-.PHONY : modules/feature_extraction/sub_module/camera_position.o
-
-# target to build an object file
-modules/feature_extraction/sub_module/camera_position.cpp.o:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/obstacle_detection_node.dir/build.make CMakeFiles/obstacle_detection_node.dir/modules/feature_extraction/sub_module/camera_position.cpp.o
-.PHONY : modules/feature_extraction/sub_module/camera_position.cpp.o
-
-modules/feature_extraction/sub_module/camera_position.i: modules/feature_extraction/sub_module/camera_position.cpp.i
-.PHONY : modules/feature_extraction/sub_module/camera_position.i
-
-# target to preprocess a source file
-modules/feature_extraction/sub_module/camera_position.cpp.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/obstacle_detection_node.dir/build.make CMakeFiles/obstacle_detection_node.dir/modules/feature_extraction/sub_module/camera_position.cpp.i
-.PHONY : modules/feature_extraction/sub_module/camera_position.cpp.i
-
-modules/feature_extraction/sub_module/camera_position.s: modules/feature_extraction/sub_module/camera_position.cpp.s
-.PHONY : modules/feature_extraction/sub_module/camera_position.s
-
-# target to generate assembly for a file
-modules/feature_extraction/sub_module/camera_position.cpp.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/obstacle_detection_node.dir/build.make CMakeFiles/obstacle_detection_node.dir/modules/feature_extraction/sub_module/camera_position.cpp.s
-.PHONY : modules/feature_extraction/sub_module/camera_position.cpp.s
-
-modules/feature_extraction/sub_module/feature_extractor.o: modules/feature_extraction/sub_module/feature_extractor.cpp.o
-.PHONY : modules/feature_extraction/sub_module/feature_extractor.o
-
-# target to build an object file
-modules/feature_extraction/sub_module/feature_extractor.cpp.o:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/feature_extraction_node.dir/build.make CMakeFiles/feature_extraction_node.dir/modules/feature_extraction/sub_module/feature_extractor.cpp.o
-.PHONY : modules/feature_extraction/sub_module/feature_extractor.cpp.o
-
-modules/feature_extraction/sub_module/feature_extractor.i: modules/feature_extraction/sub_module/feature_extractor.cpp.i
-.PHONY : modules/feature_extraction/sub_module/feature_extractor.i
-
-# target to preprocess a source file
-modules/feature_extraction/sub_module/feature_extractor.cpp.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/feature_extraction_node.dir/build.make CMakeFiles/feature_extraction_node.dir/modules/feature_extraction/sub_module/feature_extractor.cpp.i
-.PHONY : modules/feature_extraction/sub_module/feature_extractor.cpp.i
-
-modules/feature_extraction/sub_module/feature_extractor.s: modules/feature_extraction/sub_module/feature_extractor.cpp.s
-.PHONY : modules/feature_extraction/sub_module/feature_extractor.s
-
-# target to generate assembly for a file
-modules/feature_extraction/sub_module/feature_extractor.cpp.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/feature_extraction_node.dir/build.make CMakeFiles/feature_extraction_node.dir/modules/feature_extraction/sub_module/feature_extractor.cpp.s
-.PHONY : modules/feature_extraction/sub_module/feature_extractor.cpp.s
-
-modules/feature_extraction/sub_module/image_input.o: modules/feature_extraction/sub_module/image_input.cpp.o
-.PHONY : modules/feature_extraction/sub_module/image_input.o
-
-# target to build an object file
-modules/feature_extraction/sub_module/image_input.cpp.o:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/feature_extraction_node.dir/build.make CMakeFiles/feature_extraction_node.dir/modules/feature_extraction/sub_module/image_input.cpp.o
-.PHONY : modules/feature_extraction/sub_module/image_input.cpp.o
-
-modules/feature_extraction/sub_module/image_input.i: modules/feature_extraction/sub_module/image_input.cpp.i
-.PHONY : modules/feature_extraction/sub_module/image_input.i
-
-# target to preprocess a source file
-modules/feature_extraction/sub_module/image_input.cpp.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/feature_extraction_node.dir/build.make CMakeFiles/feature_extraction_node.dir/modules/feature_extraction/sub_module/image_input.cpp.i
-.PHONY : modules/feature_extraction/sub_module/image_input.cpp.i
-
-modules/feature_extraction/sub_module/image_input.s: modules/feature_extraction/sub_module/image_input.cpp.s
-.PHONY : modules/feature_extraction/sub_module/image_input.s
-
-# target to generate assembly for a file
-modules/feature_extraction/sub_module/image_input.cpp.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/feature_extraction_node.dir/build.make CMakeFiles/feature_extraction_node.dir/modules/feature_extraction/sub_module/image_input.cpp.s
-.PHONY : modules/feature_extraction/sub_module/image_input.cpp.s
-
 modules/imu/imu.o: modules/imu/imu.cpp.o
 .PHONY : modules/imu/imu.o
 
@@ -640,29 +505,29 @@ modules/imu/imu.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/imu_node.dir/build.make CMakeFiles/imu_node.dir/modules/imu/imu.cpp.s
 .PHONY : modules/imu/imu.cpp.s
 
-modules/imu/imu_calibration_node.o: modules/imu/imu_calibration_node.cpp.o
-.PHONY : modules/imu/imu_calibration_node.o
+modules/imu/imu_calibraiton/imu_calibration_node.o: modules/imu/imu_calibraiton/imu_calibration_node.cpp.o
+.PHONY : modules/imu/imu_calibraiton/imu_calibration_node.o
 
 # target to build an object file
-modules/imu/imu_calibration_node.cpp.o:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/imu_calibration_node.dir/build.make CMakeFiles/imu_calibration_node.dir/modules/imu/imu_calibration_node.cpp.o
-.PHONY : modules/imu/imu_calibration_node.cpp.o
+modules/imu/imu_calibraiton/imu_calibration_node.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/imu_calibration_node.dir/build.make CMakeFiles/imu_calibration_node.dir/modules/imu/imu_calibraiton/imu_calibration_node.cpp.o
+.PHONY : modules/imu/imu_calibraiton/imu_calibration_node.cpp.o
 
-modules/imu/imu_calibration_node.i: modules/imu/imu_calibration_node.cpp.i
-.PHONY : modules/imu/imu_calibration_node.i
+modules/imu/imu_calibraiton/imu_calibration_node.i: modules/imu/imu_calibraiton/imu_calibration_node.cpp.i
+.PHONY : modules/imu/imu_calibraiton/imu_calibration_node.i
 
 # target to preprocess a source file
-modules/imu/imu_calibration_node.cpp.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/imu_calibration_node.dir/build.make CMakeFiles/imu_calibration_node.dir/modules/imu/imu_calibration_node.cpp.i
-.PHONY : modules/imu/imu_calibration_node.cpp.i
+modules/imu/imu_calibraiton/imu_calibration_node.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/imu_calibration_node.dir/build.make CMakeFiles/imu_calibration_node.dir/modules/imu/imu_calibraiton/imu_calibration_node.cpp.i
+.PHONY : modules/imu/imu_calibraiton/imu_calibration_node.cpp.i
 
-modules/imu/imu_calibration_node.s: modules/imu/imu_calibration_node.cpp.s
-.PHONY : modules/imu/imu_calibration_node.s
+modules/imu/imu_calibraiton/imu_calibration_node.s: modules/imu/imu_calibraiton/imu_calibration_node.cpp.s
+.PHONY : modules/imu/imu_calibraiton/imu_calibration_node.s
 
 # target to generate assembly for a file
-modules/imu/imu_calibration_node.cpp.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/imu_calibration_node.dir/build.make CMakeFiles/imu_calibration_node.dir/modules/imu/imu_calibration_node.cpp.s
-.PHONY : modules/imu/imu_calibration_node.cpp.s
+modules/imu/imu_calibraiton/imu_calibration_node.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/imu_calibration_node.dir/build.make CMakeFiles/imu_calibration_node.dir/modules/imu/imu_calibraiton/imu_calibration_node.cpp.s
+.PHONY : modules/imu/imu_calibraiton/imu_calibration_node.cpp.s
 
 modules/kalman_Fusion/kalman_fusion.o: modules/kalman_Fusion/kalman_fusion.cpp.o
 .PHONY : modules/kalman_Fusion/kalman_fusion.o
@@ -736,54 +601,6 @@ modules/navigation/arduino_base_controller.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/arduino_base_controller.dir/build.make CMakeFiles/arduino_base_controller.dir/modules/navigation/arduino_base_controller.cpp.s
 .PHONY : modules/navigation/arduino_base_controller.cpp.s
 
-modules/navigation/visual_odom_adapter.o: modules/navigation/visual_odom_adapter.cpp.o
-.PHONY : modules/navigation/visual_odom_adapter.o
-
-# target to build an object file
-modules/navigation/visual_odom_adapter.cpp.o:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/visual_odom_adapter.dir/build.make CMakeFiles/visual_odom_adapter.dir/modules/navigation/visual_odom_adapter.cpp.o
-.PHONY : modules/navigation/visual_odom_adapter.cpp.o
-
-modules/navigation/visual_odom_adapter.i: modules/navigation/visual_odom_adapter.cpp.i
-.PHONY : modules/navigation/visual_odom_adapter.i
-
-# target to preprocess a source file
-modules/navigation/visual_odom_adapter.cpp.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/visual_odom_adapter.dir/build.make CMakeFiles/visual_odom_adapter.dir/modules/navigation/visual_odom_adapter.cpp.i
-.PHONY : modules/navigation/visual_odom_adapter.cpp.i
-
-modules/navigation/visual_odom_adapter.s: modules/navigation/visual_odom_adapter.cpp.s
-.PHONY : modules/navigation/visual_odom_adapter.s
-
-# target to generate assembly for a file
-modules/navigation/visual_odom_adapter.cpp.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/visual_odom_adapter.dir/build.make CMakeFiles/visual_odom_adapter.dir/modules/navigation/visual_odom_adapter.cpp.s
-.PHONY : modules/navigation/visual_odom_adapter.cpp.s
-
-modules/obstacle_detection/obstacle_detection.o: modules/obstacle_detection/obstacle_detection.cpp.o
-.PHONY : modules/obstacle_detection/obstacle_detection.o
-
-# target to build an object file
-modules/obstacle_detection/obstacle_detection.cpp.o:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/obstacle_detection_node.dir/build.make CMakeFiles/obstacle_detection_node.dir/modules/obstacle_detection/obstacle_detection.cpp.o
-.PHONY : modules/obstacle_detection/obstacle_detection.cpp.o
-
-modules/obstacle_detection/obstacle_detection.i: modules/obstacle_detection/obstacle_detection.cpp.i
-.PHONY : modules/obstacle_detection/obstacle_detection.i
-
-# target to preprocess a source file
-modules/obstacle_detection/obstacle_detection.cpp.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/obstacle_detection_node.dir/build.make CMakeFiles/obstacle_detection_node.dir/modules/obstacle_detection/obstacle_detection.cpp.i
-.PHONY : modules/obstacle_detection/obstacle_detection.cpp.i
-
-modules/obstacle_detection/obstacle_detection.s: modules/obstacle_detection/obstacle_detection.cpp.s
-.PHONY : modules/obstacle_detection/obstacle_detection.s
-
-# target to generate assembly for a file
-modules/obstacle_detection/obstacle_detection.cpp.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/obstacle_detection_node.dir/build.make CMakeFiles/obstacle_detection_node.dir/modules/obstacle_detection/obstacle_detection.cpp.s
-.PHONY : modules/obstacle_detection/obstacle_detection.cpp.s
-
 rosidl_generator_c/woodland_navigation/msg/detail/feature_keypoints__functions.o: rosidl_generator_c/woodland_navigation/msg/detail/feature_keypoints__functions.c.o
 .PHONY : rosidl_generator_c/woodland_navigation/msg/detail/feature_keypoints__functions.o
 
@@ -807,30 +624,6 @@ rosidl_generator_c/woodland_navigation/msg/detail/feature_keypoints__functions.s
 rosidl_generator_c/woodland_navigation/msg/detail/feature_keypoints__functions.c.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/woodland_navigation__rosidl_generator_c.dir/build.make CMakeFiles/woodland_navigation__rosidl_generator_c.dir/rosidl_generator_c/woodland_navigation/msg/detail/feature_keypoints__functions.c.s
 .PHONY : rosidl_generator_c/woodland_navigation/msg/detail/feature_keypoints__functions.c.s
-
-rosidl_generator_c/woodland_navigation/msg/detail/motion_estimate__functions.o: rosidl_generator_c/woodland_navigation/msg/detail/motion_estimate__functions.c.o
-.PHONY : rosidl_generator_c/woodland_navigation/msg/detail/motion_estimate__functions.o
-
-# target to build an object file
-rosidl_generator_c/woodland_navigation/msg/detail/motion_estimate__functions.c.o:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/woodland_navigation__rosidl_generator_c.dir/build.make CMakeFiles/woodland_navigation__rosidl_generator_c.dir/rosidl_generator_c/woodland_navigation/msg/detail/motion_estimate__functions.c.o
-.PHONY : rosidl_generator_c/woodland_navigation/msg/detail/motion_estimate__functions.c.o
-
-rosidl_generator_c/woodland_navigation/msg/detail/motion_estimate__functions.i: rosidl_generator_c/woodland_navigation/msg/detail/motion_estimate__functions.c.i
-.PHONY : rosidl_generator_c/woodland_navigation/msg/detail/motion_estimate__functions.i
-
-# target to preprocess a source file
-rosidl_generator_c/woodland_navigation/msg/detail/motion_estimate__functions.c.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/woodland_navigation__rosidl_generator_c.dir/build.make CMakeFiles/woodland_navigation__rosidl_generator_c.dir/rosidl_generator_c/woodland_navigation/msg/detail/motion_estimate__functions.c.i
-.PHONY : rosidl_generator_c/woodland_navigation/msg/detail/motion_estimate__functions.c.i
-
-rosidl_generator_c/woodland_navigation/msg/detail/motion_estimate__functions.s: rosidl_generator_c/woodland_navigation/msg/detail/motion_estimate__functions.c.s
-.PHONY : rosidl_generator_c/woodland_navigation/msg/detail/motion_estimate__functions.s
-
-# target to generate assembly for a file
-rosidl_generator_c/woodland_navigation/msg/detail/motion_estimate__functions.c.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/woodland_navigation__rosidl_generator_c.dir/build.make CMakeFiles/woodland_navigation__rosidl_generator_c.dir/rosidl_generator_c/woodland_navigation/msg/detail/motion_estimate__functions.c.s
-.PHONY : rosidl_generator_c/woodland_navigation/msg/detail/motion_estimate__functions.c.s
 
 rosidl_generator_py/woodland_navigation/_woodland_navigation_s.ep.rosidl_typesupport_c.o: rosidl_generator_py/woodland_navigation/_woodland_navigation_s.ep.rosidl_typesupport_c.c.o
 .PHONY : rosidl_generator_py/woodland_navigation/_woodland_navigation_s.ep.rosidl_typesupport_c.o
@@ -928,30 +721,6 @@ rosidl_generator_py/woodland_navigation/msg/_feature_keypoints_s.c.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/woodland_navigation__python.dir/build.make CMakeFiles/woodland_navigation__python.dir/rosidl_generator_py/woodland_navigation/msg/_feature_keypoints_s.c.s
 .PHONY : rosidl_generator_py/woodland_navigation/msg/_feature_keypoints_s.c.s
 
-rosidl_generator_py/woodland_navigation/msg/_motion_estimate_s.o: rosidl_generator_py/woodland_navigation/msg/_motion_estimate_s.c.o
-.PHONY : rosidl_generator_py/woodland_navigation/msg/_motion_estimate_s.o
-
-# target to build an object file
-rosidl_generator_py/woodland_navigation/msg/_motion_estimate_s.c.o:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/woodland_navigation__python.dir/build.make CMakeFiles/woodland_navigation__python.dir/rosidl_generator_py/woodland_navigation/msg/_motion_estimate_s.c.o
-.PHONY : rosidl_generator_py/woodland_navigation/msg/_motion_estimate_s.c.o
-
-rosidl_generator_py/woodland_navigation/msg/_motion_estimate_s.i: rosidl_generator_py/woodland_navigation/msg/_motion_estimate_s.c.i
-.PHONY : rosidl_generator_py/woodland_navigation/msg/_motion_estimate_s.i
-
-# target to preprocess a source file
-rosidl_generator_py/woodland_navigation/msg/_motion_estimate_s.c.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/woodland_navigation__python.dir/build.make CMakeFiles/woodland_navigation__python.dir/rosidl_generator_py/woodland_navigation/msg/_motion_estimate_s.c.i
-.PHONY : rosidl_generator_py/woodland_navigation/msg/_motion_estimate_s.c.i
-
-rosidl_generator_py/woodland_navigation/msg/_motion_estimate_s.s: rosidl_generator_py/woodland_navigation/msg/_motion_estimate_s.c.s
-.PHONY : rosidl_generator_py/woodland_navigation/msg/_motion_estimate_s.s
-
-# target to generate assembly for a file
-rosidl_generator_py/woodland_navigation/msg/_motion_estimate_s.c.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/woodland_navigation__python.dir/build.make CMakeFiles/woodland_navigation__python.dir/rosidl_generator_py/woodland_navigation/msg/_motion_estimate_s.c.s
-.PHONY : rosidl_generator_py/woodland_navigation/msg/_motion_estimate_s.c.s
-
 rosidl_typesupport_c/woodland_navigation/msg/feature_keypoints__type_support.o: rosidl_typesupport_c/woodland_navigation/msg/feature_keypoints__type_support.cpp.o
 .PHONY : rosidl_typesupport_c/woodland_navigation/msg/feature_keypoints__type_support.o
 
@@ -975,30 +744,6 @@ rosidl_typesupport_c/woodland_navigation/msg/feature_keypoints__type_support.s: 
 rosidl_typesupport_c/woodland_navigation/msg/feature_keypoints__type_support.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/woodland_navigation__rosidl_typesupport_c.dir/build.make CMakeFiles/woodland_navigation__rosidl_typesupport_c.dir/rosidl_typesupport_c/woodland_navigation/msg/feature_keypoints__type_support.cpp.s
 .PHONY : rosidl_typesupport_c/woodland_navigation/msg/feature_keypoints__type_support.cpp.s
-
-rosidl_typesupport_c/woodland_navigation/msg/motion_estimate__type_support.o: rosidl_typesupport_c/woodland_navigation/msg/motion_estimate__type_support.cpp.o
-.PHONY : rosidl_typesupport_c/woodland_navigation/msg/motion_estimate__type_support.o
-
-# target to build an object file
-rosidl_typesupport_c/woodland_navigation/msg/motion_estimate__type_support.cpp.o:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/woodland_navigation__rosidl_typesupport_c.dir/build.make CMakeFiles/woodland_navigation__rosidl_typesupport_c.dir/rosidl_typesupport_c/woodland_navigation/msg/motion_estimate__type_support.cpp.o
-.PHONY : rosidl_typesupport_c/woodland_navigation/msg/motion_estimate__type_support.cpp.o
-
-rosidl_typesupport_c/woodland_navigation/msg/motion_estimate__type_support.i: rosidl_typesupport_c/woodland_navigation/msg/motion_estimate__type_support.cpp.i
-.PHONY : rosidl_typesupport_c/woodland_navigation/msg/motion_estimate__type_support.i
-
-# target to preprocess a source file
-rosidl_typesupport_c/woodland_navigation/msg/motion_estimate__type_support.cpp.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/woodland_navigation__rosidl_typesupport_c.dir/build.make CMakeFiles/woodland_navigation__rosidl_typesupport_c.dir/rosidl_typesupport_c/woodland_navigation/msg/motion_estimate__type_support.cpp.i
-.PHONY : rosidl_typesupport_c/woodland_navigation/msg/motion_estimate__type_support.cpp.i
-
-rosidl_typesupport_c/woodland_navigation/msg/motion_estimate__type_support.s: rosidl_typesupport_c/woodland_navigation/msg/motion_estimate__type_support.cpp.s
-.PHONY : rosidl_typesupport_c/woodland_navigation/msg/motion_estimate__type_support.s
-
-# target to generate assembly for a file
-rosidl_typesupport_c/woodland_navigation/msg/motion_estimate__type_support.cpp.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/woodland_navigation__rosidl_typesupport_c.dir/build.make CMakeFiles/woodland_navigation__rosidl_typesupport_c.dir/rosidl_typesupport_c/woodland_navigation/msg/motion_estimate__type_support.cpp.s
-.PHONY : rosidl_typesupport_c/woodland_navigation/msg/motion_estimate__type_support.cpp.s
 
 rosidl_typesupport_cpp/woodland_navigation/msg/feature_keypoints__type_support.o: rosidl_typesupport_cpp/woodland_navigation/msg/feature_keypoints__type_support.cpp.o
 .PHONY : rosidl_typesupport_cpp/woodland_navigation/msg/feature_keypoints__type_support.o
@@ -1024,30 +769,6 @@ rosidl_typesupport_cpp/woodland_navigation/msg/feature_keypoints__type_support.c
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/woodland_navigation__rosidl_typesupport_cpp.dir/build.make CMakeFiles/woodland_navigation__rosidl_typesupport_cpp.dir/rosidl_typesupport_cpp/woodland_navigation/msg/feature_keypoints__type_support.cpp.s
 .PHONY : rosidl_typesupport_cpp/woodland_navigation/msg/feature_keypoints__type_support.cpp.s
 
-rosidl_typesupport_cpp/woodland_navigation/msg/motion_estimate__type_support.o: rosidl_typesupport_cpp/woodland_navigation/msg/motion_estimate__type_support.cpp.o
-.PHONY : rosidl_typesupport_cpp/woodland_navigation/msg/motion_estimate__type_support.o
-
-# target to build an object file
-rosidl_typesupport_cpp/woodland_navigation/msg/motion_estimate__type_support.cpp.o:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/woodland_navigation__rosidl_typesupport_cpp.dir/build.make CMakeFiles/woodland_navigation__rosidl_typesupport_cpp.dir/rosidl_typesupport_cpp/woodland_navigation/msg/motion_estimate__type_support.cpp.o
-.PHONY : rosidl_typesupport_cpp/woodland_navigation/msg/motion_estimate__type_support.cpp.o
-
-rosidl_typesupport_cpp/woodland_navigation/msg/motion_estimate__type_support.i: rosidl_typesupport_cpp/woodland_navigation/msg/motion_estimate__type_support.cpp.i
-.PHONY : rosidl_typesupport_cpp/woodland_navigation/msg/motion_estimate__type_support.i
-
-# target to preprocess a source file
-rosidl_typesupport_cpp/woodland_navigation/msg/motion_estimate__type_support.cpp.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/woodland_navigation__rosidl_typesupport_cpp.dir/build.make CMakeFiles/woodland_navigation__rosidl_typesupport_cpp.dir/rosidl_typesupport_cpp/woodland_navigation/msg/motion_estimate__type_support.cpp.i
-.PHONY : rosidl_typesupport_cpp/woodland_navigation/msg/motion_estimate__type_support.cpp.i
-
-rosidl_typesupport_cpp/woodland_navigation/msg/motion_estimate__type_support.s: rosidl_typesupport_cpp/woodland_navigation/msg/motion_estimate__type_support.cpp.s
-.PHONY : rosidl_typesupport_cpp/woodland_navigation/msg/motion_estimate__type_support.s
-
-# target to generate assembly for a file
-rosidl_typesupport_cpp/woodland_navigation/msg/motion_estimate__type_support.cpp.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/woodland_navigation__rosidl_typesupport_cpp.dir/build.make CMakeFiles/woodland_navigation__rosidl_typesupport_cpp.dir/rosidl_typesupport_cpp/woodland_navigation/msg/motion_estimate__type_support.cpp.s
-.PHONY : rosidl_typesupport_cpp/woodland_navigation/msg/motion_estimate__type_support.cpp.s
-
 rosidl_typesupport_fastrtps_c/woodland_navigation/msg/detail/feature_keypoints__type_support_c.o: rosidl_typesupport_fastrtps_c/woodland_navigation/msg/detail/feature_keypoints__type_support_c.cpp.o
 .PHONY : rosidl_typesupport_fastrtps_c/woodland_navigation/msg/detail/feature_keypoints__type_support_c.o
 
@@ -1071,30 +792,6 @@ rosidl_typesupport_fastrtps_c/woodland_navigation/msg/detail/feature_keypoints__
 rosidl_typesupport_fastrtps_c/woodland_navigation/msg/detail/feature_keypoints__type_support_c.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/woodland_navigation__rosidl_typesupport_fastrtps_c.dir/build.make CMakeFiles/woodland_navigation__rosidl_typesupport_fastrtps_c.dir/rosidl_typesupport_fastrtps_c/woodland_navigation/msg/detail/feature_keypoints__type_support_c.cpp.s
 .PHONY : rosidl_typesupport_fastrtps_c/woodland_navigation/msg/detail/feature_keypoints__type_support_c.cpp.s
-
-rosidl_typesupport_fastrtps_c/woodland_navigation/msg/detail/motion_estimate__type_support_c.o: rosidl_typesupport_fastrtps_c/woodland_navigation/msg/detail/motion_estimate__type_support_c.cpp.o
-.PHONY : rosidl_typesupport_fastrtps_c/woodland_navigation/msg/detail/motion_estimate__type_support_c.o
-
-# target to build an object file
-rosidl_typesupport_fastrtps_c/woodland_navigation/msg/detail/motion_estimate__type_support_c.cpp.o:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/woodland_navigation__rosidl_typesupport_fastrtps_c.dir/build.make CMakeFiles/woodland_navigation__rosidl_typesupport_fastrtps_c.dir/rosidl_typesupport_fastrtps_c/woodland_navigation/msg/detail/motion_estimate__type_support_c.cpp.o
-.PHONY : rosidl_typesupport_fastrtps_c/woodland_navigation/msg/detail/motion_estimate__type_support_c.cpp.o
-
-rosidl_typesupport_fastrtps_c/woodland_navigation/msg/detail/motion_estimate__type_support_c.i: rosidl_typesupport_fastrtps_c/woodland_navigation/msg/detail/motion_estimate__type_support_c.cpp.i
-.PHONY : rosidl_typesupport_fastrtps_c/woodland_navigation/msg/detail/motion_estimate__type_support_c.i
-
-# target to preprocess a source file
-rosidl_typesupport_fastrtps_c/woodland_navigation/msg/detail/motion_estimate__type_support_c.cpp.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/woodland_navigation__rosidl_typesupport_fastrtps_c.dir/build.make CMakeFiles/woodland_navigation__rosidl_typesupport_fastrtps_c.dir/rosidl_typesupport_fastrtps_c/woodland_navigation/msg/detail/motion_estimate__type_support_c.cpp.i
-.PHONY : rosidl_typesupport_fastrtps_c/woodland_navigation/msg/detail/motion_estimate__type_support_c.cpp.i
-
-rosidl_typesupport_fastrtps_c/woodland_navigation/msg/detail/motion_estimate__type_support_c.s: rosidl_typesupport_fastrtps_c/woodland_navigation/msg/detail/motion_estimate__type_support_c.cpp.s
-.PHONY : rosidl_typesupport_fastrtps_c/woodland_navigation/msg/detail/motion_estimate__type_support_c.s
-
-# target to generate assembly for a file
-rosidl_typesupport_fastrtps_c/woodland_navigation/msg/detail/motion_estimate__type_support_c.cpp.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/woodland_navigation__rosidl_typesupport_fastrtps_c.dir/build.make CMakeFiles/woodland_navigation__rosidl_typesupport_fastrtps_c.dir/rosidl_typesupport_fastrtps_c/woodland_navigation/msg/detail/motion_estimate__type_support_c.cpp.s
-.PHONY : rosidl_typesupport_fastrtps_c/woodland_navigation/msg/detail/motion_estimate__type_support_c.cpp.s
 
 rosidl_typesupport_fastrtps_cpp/woodland_navigation/msg/detail/dds_fastrtps/feature_keypoints__type_support.o: rosidl_typesupport_fastrtps_cpp/woodland_navigation/msg/detail/dds_fastrtps/feature_keypoints__type_support.cpp.o
 .PHONY : rosidl_typesupport_fastrtps_cpp/woodland_navigation/msg/detail/dds_fastrtps/feature_keypoints__type_support.o
@@ -1120,30 +817,6 @@ rosidl_typesupport_fastrtps_cpp/woodland_navigation/msg/detail/dds_fastrtps/feat
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/woodland_navigation__rosidl_typesupport_fastrtps_cpp.dir/build.make CMakeFiles/woodland_navigation__rosidl_typesupport_fastrtps_cpp.dir/rosidl_typesupport_fastrtps_cpp/woodland_navigation/msg/detail/dds_fastrtps/feature_keypoints__type_support.cpp.s
 .PHONY : rosidl_typesupport_fastrtps_cpp/woodland_navigation/msg/detail/dds_fastrtps/feature_keypoints__type_support.cpp.s
 
-rosidl_typesupport_fastrtps_cpp/woodland_navigation/msg/detail/dds_fastrtps/motion_estimate__type_support.o: rosidl_typesupport_fastrtps_cpp/woodland_navigation/msg/detail/dds_fastrtps/motion_estimate__type_support.cpp.o
-.PHONY : rosidl_typesupport_fastrtps_cpp/woodland_navigation/msg/detail/dds_fastrtps/motion_estimate__type_support.o
-
-# target to build an object file
-rosidl_typesupport_fastrtps_cpp/woodland_navigation/msg/detail/dds_fastrtps/motion_estimate__type_support.cpp.o:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/woodland_navigation__rosidl_typesupport_fastrtps_cpp.dir/build.make CMakeFiles/woodland_navigation__rosidl_typesupport_fastrtps_cpp.dir/rosidl_typesupport_fastrtps_cpp/woodland_navigation/msg/detail/dds_fastrtps/motion_estimate__type_support.cpp.o
-.PHONY : rosidl_typesupport_fastrtps_cpp/woodland_navigation/msg/detail/dds_fastrtps/motion_estimate__type_support.cpp.o
-
-rosidl_typesupport_fastrtps_cpp/woodland_navigation/msg/detail/dds_fastrtps/motion_estimate__type_support.i: rosidl_typesupport_fastrtps_cpp/woodland_navigation/msg/detail/dds_fastrtps/motion_estimate__type_support.cpp.i
-.PHONY : rosidl_typesupport_fastrtps_cpp/woodland_navigation/msg/detail/dds_fastrtps/motion_estimate__type_support.i
-
-# target to preprocess a source file
-rosidl_typesupport_fastrtps_cpp/woodland_navigation/msg/detail/dds_fastrtps/motion_estimate__type_support.cpp.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/woodland_navigation__rosidl_typesupport_fastrtps_cpp.dir/build.make CMakeFiles/woodland_navigation__rosidl_typesupport_fastrtps_cpp.dir/rosidl_typesupport_fastrtps_cpp/woodland_navigation/msg/detail/dds_fastrtps/motion_estimate__type_support.cpp.i
-.PHONY : rosidl_typesupport_fastrtps_cpp/woodland_navigation/msg/detail/dds_fastrtps/motion_estimate__type_support.cpp.i
-
-rosidl_typesupport_fastrtps_cpp/woodland_navigation/msg/detail/dds_fastrtps/motion_estimate__type_support.s: rosidl_typesupport_fastrtps_cpp/woodland_navigation/msg/detail/dds_fastrtps/motion_estimate__type_support.cpp.s
-.PHONY : rosidl_typesupport_fastrtps_cpp/woodland_navigation/msg/detail/dds_fastrtps/motion_estimate__type_support.s
-
-# target to generate assembly for a file
-rosidl_typesupport_fastrtps_cpp/woodland_navigation/msg/detail/dds_fastrtps/motion_estimate__type_support.cpp.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/woodland_navigation__rosidl_typesupport_fastrtps_cpp.dir/build.make CMakeFiles/woodland_navigation__rosidl_typesupport_fastrtps_cpp.dir/rosidl_typesupport_fastrtps_cpp/woodland_navigation/msg/detail/dds_fastrtps/motion_estimate__type_support.cpp.s
-.PHONY : rosidl_typesupport_fastrtps_cpp/woodland_navigation/msg/detail/dds_fastrtps/motion_estimate__type_support.cpp.s
-
 rosidl_typesupport_introspection_c/woodland_navigation/msg/detail/feature_keypoints__type_support.o: rosidl_typesupport_introspection_c/woodland_navigation/msg/detail/feature_keypoints__type_support.c.o
 .PHONY : rosidl_typesupport_introspection_c/woodland_navigation/msg/detail/feature_keypoints__type_support.o
 
@@ -1167,30 +840,6 @@ rosidl_typesupport_introspection_c/woodland_navigation/msg/detail/feature_keypoi
 rosidl_typesupport_introspection_c/woodland_navigation/msg/detail/feature_keypoints__type_support.c.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/woodland_navigation__rosidl_typesupport_introspection_c.dir/build.make CMakeFiles/woodland_navigation__rosidl_typesupport_introspection_c.dir/rosidl_typesupport_introspection_c/woodland_navigation/msg/detail/feature_keypoints__type_support.c.s
 .PHONY : rosidl_typesupport_introspection_c/woodland_navigation/msg/detail/feature_keypoints__type_support.c.s
-
-rosidl_typesupport_introspection_c/woodland_navigation/msg/detail/motion_estimate__type_support.o: rosidl_typesupport_introspection_c/woodland_navigation/msg/detail/motion_estimate__type_support.c.o
-.PHONY : rosidl_typesupport_introspection_c/woodland_navigation/msg/detail/motion_estimate__type_support.o
-
-# target to build an object file
-rosidl_typesupport_introspection_c/woodland_navigation/msg/detail/motion_estimate__type_support.c.o:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/woodland_navigation__rosidl_typesupport_introspection_c.dir/build.make CMakeFiles/woodland_navigation__rosidl_typesupport_introspection_c.dir/rosidl_typesupport_introspection_c/woodland_navigation/msg/detail/motion_estimate__type_support.c.o
-.PHONY : rosidl_typesupport_introspection_c/woodland_navigation/msg/detail/motion_estimate__type_support.c.o
-
-rosidl_typesupport_introspection_c/woodland_navigation/msg/detail/motion_estimate__type_support.i: rosidl_typesupport_introspection_c/woodland_navigation/msg/detail/motion_estimate__type_support.c.i
-.PHONY : rosidl_typesupport_introspection_c/woodland_navigation/msg/detail/motion_estimate__type_support.i
-
-# target to preprocess a source file
-rosidl_typesupport_introspection_c/woodland_navigation/msg/detail/motion_estimate__type_support.c.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/woodland_navigation__rosidl_typesupport_introspection_c.dir/build.make CMakeFiles/woodland_navigation__rosidl_typesupport_introspection_c.dir/rosidl_typesupport_introspection_c/woodland_navigation/msg/detail/motion_estimate__type_support.c.i
-.PHONY : rosidl_typesupport_introspection_c/woodland_navigation/msg/detail/motion_estimate__type_support.c.i
-
-rosidl_typesupport_introspection_c/woodland_navigation/msg/detail/motion_estimate__type_support.s: rosidl_typesupport_introspection_c/woodland_navigation/msg/detail/motion_estimate__type_support.c.s
-.PHONY : rosidl_typesupport_introspection_c/woodland_navigation/msg/detail/motion_estimate__type_support.s
-
-# target to generate assembly for a file
-rosidl_typesupport_introspection_c/woodland_navigation/msg/detail/motion_estimate__type_support.c.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/woodland_navigation__rosidl_typesupport_introspection_c.dir/build.make CMakeFiles/woodland_navigation__rosidl_typesupport_introspection_c.dir/rosidl_typesupport_introspection_c/woodland_navigation/msg/detail/motion_estimate__type_support.c.s
-.PHONY : rosidl_typesupport_introspection_c/woodland_navigation/msg/detail/motion_estimate__type_support.c.s
 
 rosidl_typesupport_introspection_cpp/woodland_navigation/msg/detail/feature_keypoints__type_support.o: rosidl_typesupport_introspection_cpp/woodland_navigation/msg/detail/feature_keypoints__type_support.cpp.o
 .PHONY : rosidl_typesupport_introspection_cpp/woodland_navigation/msg/detail/feature_keypoints__type_support.o
@@ -1216,30 +865,6 @@ rosidl_typesupport_introspection_cpp/woodland_navigation/msg/detail/feature_keyp
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/woodland_navigation__rosidl_typesupport_introspection_cpp.dir/build.make CMakeFiles/woodland_navigation__rosidl_typesupport_introspection_cpp.dir/rosidl_typesupport_introspection_cpp/woodland_navigation/msg/detail/feature_keypoints__type_support.cpp.s
 .PHONY : rosidl_typesupport_introspection_cpp/woodland_navigation/msg/detail/feature_keypoints__type_support.cpp.s
 
-rosidl_typesupport_introspection_cpp/woodland_navigation/msg/detail/motion_estimate__type_support.o: rosidl_typesupport_introspection_cpp/woodland_navigation/msg/detail/motion_estimate__type_support.cpp.o
-.PHONY : rosidl_typesupport_introspection_cpp/woodland_navigation/msg/detail/motion_estimate__type_support.o
-
-# target to build an object file
-rosidl_typesupport_introspection_cpp/woodland_navigation/msg/detail/motion_estimate__type_support.cpp.o:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/woodland_navigation__rosidl_typesupport_introspection_cpp.dir/build.make CMakeFiles/woodland_navigation__rosidl_typesupport_introspection_cpp.dir/rosidl_typesupport_introspection_cpp/woodland_navigation/msg/detail/motion_estimate__type_support.cpp.o
-.PHONY : rosidl_typesupport_introspection_cpp/woodland_navigation/msg/detail/motion_estimate__type_support.cpp.o
-
-rosidl_typesupport_introspection_cpp/woodland_navigation/msg/detail/motion_estimate__type_support.i: rosidl_typesupport_introspection_cpp/woodland_navigation/msg/detail/motion_estimate__type_support.cpp.i
-.PHONY : rosidl_typesupport_introspection_cpp/woodland_navigation/msg/detail/motion_estimate__type_support.i
-
-# target to preprocess a source file
-rosidl_typesupport_introspection_cpp/woodland_navigation/msg/detail/motion_estimate__type_support.cpp.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/woodland_navigation__rosidl_typesupport_introspection_cpp.dir/build.make CMakeFiles/woodland_navigation__rosidl_typesupport_introspection_cpp.dir/rosidl_typesupport_introspection_cpp/woodland_navigation/msg/detail/motion_estimate__type_support.cpp.i
-.PHONY : rosidl_typesupport_introspection_cpp/woodland_navigation/msg/detail/motion_estimate__type_support.cpp.i
-
-rosidl_typesupport_introspection_cpp/woodland_navigation/msg/detail/motion_estimate__type_support.s: rosidl_typesupport_introspection_cpp/woodland_navigation/msg/detail/motion_estimate__type_support.cpp.s
-.PHONY : rosidl_typesupport_introspection_cpp/woodland_navigation/msg/detail/motion_estimate__type_support.s
-
-# target to generate assembly for a file
-rosidl_typesupport_introspection_cpp/woodland_navigation/msg/detail/motion_estimate__type_support.cpp.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/woodland_navigation__rosidl_typesupport_introspection_cpp.dir/build.make CMakeFiles/woodland_navigation__rosidl_typesupport_introspection_cpp.dir/rosidl_typesupport_introspection_cpp/woodland_navigation/msg/detail/motion_estimate__type_support.cpp.s
-.PHONY : rosidl_typesupport_introspection_cpp/woodland_navigation/msg/detail/motion_estimate__type_support.cpp.s
-
 # Help Target
 help:
 	@echo "The following are some of the valid targets for this Makefile:"
@@ -1259,13 +884,10 @@ help:
 	@echo "... woodland_navigation__py"
 	@echo "... woodland_navigation_uninstall"
 	@echo "... arduino_base_controller"
-	@echo "... feature_extraction_node"
 	@echo "... imu_calibration_node"
 	@echo "... imu_node"
 	@echo "... kalman_fusion_node"
 	@echo "... motion_estimation_node"
-	@echo "... obstacle_detection_node"
-	@echo "... visual_odom_adapter"
 	@echo "... woodland_navigation__python"
 	@echo "... woodland_navigation__rosidl_generator_c"
 	@echo "... woodland_navigation__rosidl_typesupport_c"
@@ -1281,24 +903,12 @@ help:
 	@echo "... modules/feature_extraction/feature_extracion_sdk.o"
 	@echo "... modules/feature_extraction/feature_extracion_sdk.i"
 	@echo "... modules/feature_extraction/feature_extracion_sdk.s"
-	@echo "... modules/feature_extraction/feature_extraction.o"
-	@echo "... modules/feature_extraction/feature_extraction.i"
-	@echo "... modules/feature_extraction/feature_extraction.s"
-	@echo "... modules/feature_extraction/sub_module/camera_position.o"
-	@echo "... modules/feature_extraction/sub_module/camera_position.i"
-	@echo "... modules/feature_extraction/sub_module/camera_position.s"
-	@echo "... modules/feature_extraction/sub_module/feature_extractor.o"
-	@echo "... modules/feature_extraction/sub_module/feature_extractor.i"
-	@echo "... modules/feature_extraction/sub_module/feature_extractor.s"
-	@echo "... modules/feature_extraction/sub_module/image_input.o"
-	@echo "... modules/feature_extraction/sub_module/image_input.i"
-	@echo "... modules/feature_extraction/sub_module/image_input.s"
 	@echo "... modules/imu/imu.o"
 	@echo "... modules/imu/imu.i"
 	@echo "... modules/imu/imu.s"
-	@echo "... modules/imu/imu_calibration_node.o"
-	@echo "... modules/imu/imu_calibration_node.i"
-	@echo "... modules/imu/imu_calibration_node.s"
+	@echo "... modules/imu/imu_calibraiton/imu_calibration_node.o"
+	@echo "... modules/imu/imu_calibraiton/imu_calibration_node.i"
+	@echo "... modules/imu/imu_calibraiton/imu_calibration_node.s"
 	@echo "... modules/kalman_Fusion/kalman_fusion.o"
 	@echo "... modules/kalman_Fusion/kalman_fusion.i"
 	@echo "... modules/kalman_Fusion/kalman_fusion.s"
@@ -1308,18 +918,9 @@ help:
 	@echo "... modules/navigation/arduino_base_controller.o"
 	@echo "... modules/navigation/arduino_base_controller.i"
 	@echo "... modules/navigation/arduino_base_controller.s"
-	@echo "... modules/navigation/visual_odom_adapter.o"
-	@echo "... modules/navigation/visual_odom_adapter.i"
-	@echo "... modules/navigation/visual_odom_adapter.s"
-	@echo "... modules/obstacle_detection/obstacle_detection.o"
-	@echo "... modules/obstacle_detection/obstacle_detection.i"
-	@echo "... modules/obstacle_detection/obstacle_detection.s"
 	@echo "... rosidl_generator_c/woodland_navigation/msg/detail/feature_keypoints__functions.o"
 	@echo "... rosidl_generator_c/woodland_navigation/msg/detail/feature_keypoints__functions.i"
 	@echo "... rosidl_generator_c/woodland_navigation/msg/detail/feature_keypoints__functions.s"
-	@echo "... rosidl_generator_c/woodland_navigation/msg/detail/motion_estimate__functions.o"
-	@echo "... rosidl_generator_c/woodland_navigation/msg/detail/motion_estimate__functions.i"
-	@echo "... rosidl_generator_c/woodland_navigation/msg/detail/motion_estimate__functions.s"
 	@echo "... rosidl_generator_py/woodland_navigation/_woodland_navigation_s.ep.rosidl_typesupport_c.o"
 	@echo "... rosidl_generator_py/woodland_navigation/_woodland_navigation_s.ep.rosidl_typesupport_c.i"
 	@echo "... rosidl_generator_py/woodland_navigation/_woodland_navigation_s.ep.rosidl_typesupport_c.s"
@@ -1332,45 +933,24 @@ help:
 	@echo "... rosidl_generator_py/woodland_navigation/msg/_feature_keypoints_s.o"
 	@echo "... rosidl_generator_py/woodland_navigation/msg/_feature_keypoints_s.i"
 	@echo "... rosidl_generator_py/woodland_navigation/msg/_feature_keypoints_s.s"
-	@echo "... rosidl_generator_py/woodland_navigation/msg/_motion_estimate_s.o"
-	@echo "... rosidl_generator_py/woodland_navigation/msg/_motion_estimate_s.i"
-	@echo "... rosidl_generator_py/woodland_navigation/msg/_motion_estimate_s.s"
 	@echo "... rosidl_typesupport_c/woodland_navigation/msg/feature_keypoints__type_support.o"
 	@echo "... rosidl_typesupport_c/woodland_navigation/msg/feature_keypoints__type_support.i"
 	@echo "... rosidl_typesupport_c/woodland_navigation/msg/feature_keypoints__type_support.s"
-	@echo "... rosidl_typesupport_c/woodland_navigation/msg/motion_estimate__type_support.o"
-	@echo "... rosidl_typesupport_c/woodland_navigation/msg/motion_estimate__type_support.i"
-	@echo "... rosidl_typesupport_c/woodland_navigation/msg/motion_estimate__type_support.s"
 	@echo "... rosidl_typesupport_cpp/woodland_navigation/msg/feature_keypoints__type_support.o"
 	@echo "... rosidl_typesupport_cpp/woodland_navigation/msg/feature_keypoints__type_support.i"
 	@echo "... rosidl_typesupport_cpp/woodland_navigation/msg/feature_keypoints__type_support.s"
-	@echo "... rosidl_typesupport_cpp/woodland_navigation/msg/motion_estimate__type_support.o"
-	@echo "... rosidl_typesupport_cpp/woodland_navigation/msg/motion_estimate__type_support.i"
-	@echo "... rosidl_typesupport_cpp/woodland_navigation/msg/motion_estimate__type_support.s"
 	@echo "... rosidl_typesupport_fastrtps_c/woodland_navigation/msg/detail/feature_keypoints__type_support_c.o"
 	@echo "... rosidl_typesupport_fastrtps_c/woodland_navigation/msg/detail/feature_keypoints__type_support_c.i"
 	@echo "... rosidl_typesupport_fastrtps_c/woodland_navigation/msg/detail/feature_keypoints__type_support_c.s"
-	@echo "... rosidl_typesupport_fastrtps_c/woodland_navigation/msg/detail/motion_estimate__type_support_c.o"
-	@echo "... rosidl_typesupport_fastrtps_c/woodland_navigation/msg/detail/motion_estimate__type_support_c.i"
-	@echo "... rosidl_typesupport_fastrtps_c/woodland_navigation/msg/detail/motion_estimate__type_support_c.s"
 	@echo "... rosidl_typesupport_fastrtps_cpp/woodland_navigation/msg/detail/dds_fastrtps/feature_keypoints__type_support.o"
 	@echo "... rosidl_typesupport_fastrtps_cpp/woodland_navigation/msg/detail/dds_fastrtps/feature_keypoints__type_support.i"
 	@echo "... rosidl_typesupport_fastrtps_cpp/woodland_navigation/msg/detail/dds_fastrtps/feature_keypoints__type_support.s"
-	@echo "... rosidl_typesupport_fastrtps_cpp/woodland_navigation/msg/detail/dds_fastrtps/motion_estimate__type_support.o"
-	@echo "... rosidl_typesupport_fastrtps_cpp/woodland_navigation/msg/detail/dds_fastrtps/motion_estimate__type_support.i"
-	@echo "... rosidl_typesupport_fastrtps_cpp/woodland_navigation/msg/detail/dds_fastrtps/motion_estimate__type_support.s"
 	@echo "... rosidl_typesupport_introspection_c/woodland_navigation/msg/detail/feature_keypoints__type_support.o"
 	@echo "... rosidl_typesupport_introspection_c/woodland_navigation/msg/detail/feature_keypoints__type_support.i"
 	@echo "... rosidl_typesupport_introspection_c/woodland_navigation/msg/detail/feature_keypoints__type_support.s"
-	@echo "... rosidl_typesupport_introspection_c/woodland_navigation/msg/detail/motion_estimate__type_support.o"
-	@echo "... rosidl_typesupport_introspection_c/woodland_navigation/msg/detail/motion_estimate__type_support.i"
-	@echo "... rosidl_typesupport_introspection_c/woodland_navigation/msg/detail/motion_estimate__type_support.s"
 	@echo "... rosidl_typesupport_introspection_cpp/woodland_navigation/msg/detail/feature_keypoints__type_support.o"
 	@echo "... rosidl_typesupport_introspection_cpp/woodland_navigation/msg/detail/feature_keypoints__type_support.i"
 	@echo "... rosidl_typesupport_introspection_cpp/woodland_navigation/msg/detail/feature_keypoints__type_support.s"
-	@echo "... rosidl_typesupport_introspection_cpp/woodland_navigation/msg/detail/motion_estimate__type_support.o"
-	@echo "... rosidl_typesupport_introspection_cpp/woodland_navigation/msg/detail/motion_estimate__type_support.i"
-	@echo "... rosidl_typesupport_introspection_cpp/woodland_navigation/msg/detail/motion_estimate__type_support.s"
 .PHONY : help
 
 

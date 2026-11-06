@@ -23,7 +23,6 @@ struct Frame
 void captureLoop(
     sl::Camera &zed,
     rclcpp::Node::SharedPtr node,
-    rclcpp::Publisher<sensor_msgs::msg::Image>::SharedPtr image_pub,
     rclcpp::Publisher<sensor_msgs::msg::Image>::SharedPtr depth_pub,
     rclcpp::Publisher<sensor_msgs::msg::CameraInfo>::SharedPtr camera_info_pub,
     sensor_msgs::msg::CameraInfo camera_info,

@@ -20,13 +20,13 @@
 using Clock = std::chrono::steady_clock;
 using namespace std::chrono_literals;
 
-constexpr float kMaxRange = 20.0f;      // max valid depth (m)
-constexpr float kPeakThreshold = 0.01f; // SIFT contrast threshold; raise for fewer/faster features
-constexpr int kMaxFeatures = 3000;       // keypoints published per frame
-constexpr int kExtremaBudget = 3000;     // extrema PopSift keeps before the depth filter
+constexpr float kMaxRange = 20.0f;       // max valid depth (m)
+constexpr float kPeakThreshold = 0.01f;  // SIFT contrast threshold; raise for fewer/faster features
+constexpr int kMaxFeatures = 1000;       // keypoints published per frame
+constexpr int kExtremaBudget = 1000;     // extrema PopSift keeps before the depth filter
 constexpr int kDescLen = 128;
 constexpr bool kUpsample = false; // false = native 1280x720, true = 2x first octave (slower)
-const int CameraFps = 30;
+const int CameraFps = 15;
 
 std::vector<double> cameraFrameToIMU(double theta, bool is_camera_left = true) // Not implemented yet
 {
@@ -65,33 +65,9 @@ sensor_msgs::msg::Image makeDepthImage(
     return image;
 }
 
-sensor_msgs::msg::Image makeGrayImage(
-    const cv::Mat &gray,
-    const rclcpp::Time &stamp)
-{
-    sensor_msgs::msg::Image image;
-    image.header.stamp = stamp;
-    image.header.frame_id = "zed_left_camera_optical_frame";
-    image.height = static_cast<uint32_t>(gray.rows);
-    image.width = static_cast<uint32_t>(gray.cols);
-    image.encoding = sensor_msgs::image_encodings::MONO8;
-    image.is_bigendian = false;
-    image.step = static_cast<uint32_t>(gray.cols);
-    image.data.resize(static_cast<std::size_t>(image.step) * image.height);
-    for (int row = 0; row < gray.rows; ++row)
-    {
-        std::memcpy(
-            image.data.data() + static_cast<std::size_t>(row) * image.step,
-            gray.ptr<uint8_t>(row),
-            image.step);
-    }
-    return image;
-}
-
 void captureLoop(
     sl::Camera &zed,
     rclcpp::Node::SharedPtr node,
-    rclcpp::Publisher<sensor_msgs::msg::Image>::SharedPtr image_pub,
     rclcpp::Publisher<sensor_msgs::msg::Image>::SharedPtr depth_pub,
     rclcpp::Publisher<sensor_msgs::msg::CameraInfo>::SharedPtr camera_info_pub,
     sensor_msgs::msg::CameraInfo camera_info,
@@ -124,7 +100,6 @@ void captureLoop(
                 d.getPtr<sl::float1>(sl::MEM::CPU), d.getStepBytes(sl::MEM::CPU))
             .copyTo(f.depth);
         const rclcpp::Time stamp(f.stamp_ns, RCL_ROS_TIME);
-        image_pub->publish(makeGrayImage(f.gray, stamp));
         depth_pub->publish(makeDepthImage(f.depth, stamp));
         camera_info.header.stamp = stamp;
         camera_info_pub->publish(camera_info);
@@ -199,8 +174,6 @@ int main(int argc, char *argv[])
     rclcpp::init(argc, argv);
     auto node = rclcpp::Node::make_shared("feature_publisher");
     auto pub = node->create_publisher<FeatureMsg>("feature", 10);
-    auto image_pub = node->create_publisher<sensor_msgs::msg::Image>(
-        "camera/image_raw", rclcpp::QoS(1).reliable());
     auto depth_pub = node->create_publisher<sensor_msgs::msg::Image>(
         "depth/image_rect_raw", rclcpp::QoS(1).reliable());
     auto camera_info_pub = node->create_publisher<sensor_msgs::msg::CameraInfo>(
@@ -270,7 +243,6 @@ int main(int argc, char *argv[])
                             captureLoop(
                                 zed,
                                 node,
-                                image_pub,
                                 depth_pub,
                                 camera_info_pub,
                                 camera_info,

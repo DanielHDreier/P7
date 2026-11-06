@@ -25,6 +25,7 @@ public:
         wheelbase_ = declare_parameter<double>("wheelbase_m", 0.30);
         max_linear_speed_ = declare_parameter<double>("max_linear_speed", 0.5);
         max_pwm_ = declare_parameter<int>("max_pwm", 50);
+        min_start_pwm_ = declare_parameter<int>("min_start_pwm", 30);
         max_steering_angle_deg_ =
             declare_parameter<double>("max_steering_angle_deg", 30.0);
         servo_center_ = declare_parameter<int>("servo_center", 90);
@@ -73,6 +74,7 @@ private:
         if (wheelbase_ <= 0.0 || !std::isfinite(wheelbase_) ||
             max_linear_speed_ <= 0.0 || !std::isfinite(max_linear_speed_) ||
             max_pwm_ < 1 || max_pwm_ > 255 ||
+            min_start_pwm_ < 0 || min_start_pwm_ > max_pwm_ ||
             max_steering_angle_deg_ <= 0.0 ||
             max_steering_angle_deg_ > 90.0 ||
             !std::isfinite(max_steering_angle_deg_) ||
@@ -144,8 +146,12 @@ private:
 
         const double velocity = std::clamp(
             message->linear.x, -max_linear_speed_, max_linear_speed_);
-        target_pwm_ = motor_sign_ * static_cast<int>(std::lround(
-            velocity / max_linear_speed_ * max_pwm_));
+        const int requested_pwm = static_cast<int>(std::lround(
+            std::abs(velocity) / max_linear_speed_ * max_pwm_));
+        const int pwm = requested_pwm == 0
+            ? 0
+            : std::max(requested_pwm, min_start_pwm_);
+        target_pwm_ = motor_sign_ * (velocity < 0.0 ? -pwm : pwm);
 
         double steering_angle_deg = 0.0;
         if (std::abs(velocity) > 0.02)
@@ -180,9 +186,7 @@ private:
 
         const int pwm = motor_enabled && command_is_fresh ? target_pwm_ : 0;
         const int servo_angle =
-            motor_enabled && command_is_fresh
-                ? target_servo_angle_
-                : servo_center_;
+            motor_enabled ? target_servo_angle_ : servo_center_;
         if (!writeCommand(pwm, servo_angle))
         {
             RCLCPP_ERROR_THROTTLE(
@@ -226,6 +230,7 @@ private:
     double wheelbase_;
     double max_linear_speed_;
     int max_pwm_;
+    int min_start_pwm_;
     double max_steering_angle_deg_;
     int servo_center_;
     int servo_min_;

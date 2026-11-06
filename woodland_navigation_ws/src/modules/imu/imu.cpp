@@ -18,7 +18,6 @@
 
 #include "rclcpp/rclcpp.hpp"
 #include "sensor_msgs/msg/imu.hpp"
-#include "sensor_msgs/msg/temperature.hpp"
 
 extern "C"
 {
@@ -26,7 +25,6 @@ extern "C"
 }
 
 using Clock = std::chrono::steady_clock;
-using ms = std::chrono::milliseconds;
 using RawSample = std::array<int16_t, 7>; // ax, ay, az, gx, gy, gz, temp in units q
 
 static int16_t be16(const __u8 *p) { return (int16_t)((p[0] << 8) | p[1]); }
@@ -60,6 +58,7 @@ public:
         rec_req_ = declare_parameter<bool>("calibration_record", false); // runtime toggle
         cal_dir_ = declare_parameter<std::string>("calibration_dir", "imu_calibration");
         calibration_file_ = declare_parameter<std::string>("calibration_file", "");
+        debug_motion_ = declare_parameter<bool>("debug_motion", false);
         accel_bias_counts_ = declareFixedParameter<3>(
             "accel_bias_counts", {0.0, 0.0, 0.0});
         accel_matrix_ = declareFixedParameter<9>(
@@ -85,7 +84,6 @@ public:
 
         auto qos = rclcpp::SensorDataQoS();
         imu_pub_ = create_publisher<sensor_msgs::msg::Imu>("imu/data_raw", qos);
-        temp_pub_ = create_publisher<sensor_msgs::msg::Temperature>("imu/temperature", qos);
 
         file_ = open_dev(bus, addr);
         if (file_ < 0 || i2c_smbus_write_byte_data(file_, 0x6B, 0x01) < 0)
@@ -152,9 +150,7 @@ private:
         const long period_ns = 1000000000L / rate_hz_;
         timespec next;
         clock_gettime(CLOCK_MONOTONIC, &next);
-        auto t_temp = Clock::now();
         std::array<double, 3> a{}, g{};
-        double temp = 0;
         bool recording = false;
         std::ofstream calibration_stream;
         std::filesystem::path calibration_path;
@@ -261,7 +257,6 @@ private:
                     a[i] = calibrated_acceleration;
                     g[i] = calibrated_angular_velocity;
                 }
-                temp = be16(buf + 6) / 326.8 + 25.0; // Temperature in deg C
                 sensor_msgs::msg::Imu msg;
                 msg.header.stamp = stamp;
                 msg.header.frame_id = "imu_link";
@@ -274,16 +269,14 @@ private:
                     msg.angular_velocity_covariance[i] = 0.002;
                 }
                 imu_pub_->publish(msg);
-
-                auto t = Clock::now();
-                if (t - t_temp >= ms(100))
-                { // temperature ~10 Hz
-                    t_temp = t;
-                    sensor_msgs::msg::Temperature tm;
-                    tm.header = msg.header;
-                    tm.temperature = temp;
-                    temp_pub_->publish(tm);
+                if (debug_motion_)
+                {
+                    RCLCPP_INFO_THROTTLE(
+                        get_logger(), *get_clock(), 1000,
+                        "IMU motion: accel=[%.3f %.3f %.3f] m/s^2 gyro=[%.5f %.5f %.5f] rad/s",
+                        a[0], a[1], a[2], g[0], g[1], g[2]);
                 }
+
             }
             else
             {
@@ -308,12 +301,12 @@ private:
     int file_{-1}, rate_hz_{400};
     std::string cal_dir_, calibration_file_;
     std::filesystem::path calibration_path_;
+    bool debug_motion_{false};
     std::array<double, 3> accel_bias_counts_{};
     std::array<double, 9> accel_matrix_{};
     std::array<double, 3> gyro_bias_counts_{};
     std::array<double, 9> gyro_matrix_{};
     rclcpp::Publisher<sensor_msgs::msg::Imu>::SharedPtr imu_pub_;
-    rclcpp::Publisher<sensor_msgs::msg::Temperature>::SharedPtr temp_pub_;
     OnSetParametersCallbackHandle::SharedPtr param_cb_;
     std::thread thread_;
 };

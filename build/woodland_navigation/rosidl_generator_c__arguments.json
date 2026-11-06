@@ -3,8 +3,7 @@
   "output_dir": "/home/xavier/P7/build/woodland_navigation/rosidl_generator_c/woodland_navigation",
   "template_dir": "/opt/ros/foxy/share/rosidl_generator_c/cmake/../resource",
   "idl_tuples": [
-    "/home/xavier/P7/build/woodland_navigation/rosidl_adapter/woodland_navigation:msg/FeatureKeypoints.idl",
-    "/home/xavier/P7/build/woodland_navigation/rosidl_adapter/woodland_navigation:msg/MotionEstimate.idl"
+    "/home/xavier/P7/build/woodland_navigation/rosidl_adapter/woodland_navigation:msg/FeatureKeypoints.idl"
   ],
   "ros_interface_dependencies": [
     "std_msgs:/opt/ros/foxy/share/std_msgs/msg/Bool.idl",
@@ -55,7 +54,6 @@
     "/opt/ros/foxy/share/rosidl_generator_c/cmake/../resource/msg__type_support.h.em",
     "/opt/ros/foxy/share/rosidl_generator_c/cmake/../resource/srv__type_support.h.em",
     "/home/xavier/P7/build/woodland_navigation/rosidl_adapter/woodland_navigation/msg/FeatureKeypoints.idl",
-    "/home/xavier/P7/build/woodland_navigation/rosidl_adapter/woodland_navigation/msg/MotionEstimate.idl",
     "/opt/ros/foxy/share/std_msgs/msg/Bool.idl",
     "/opt/ros/foxy/share/std_msgs/msg/Byte.idl",
     "/opt/ros/foxy/share/std_msgs/msg/ByteMultiArray.idl",

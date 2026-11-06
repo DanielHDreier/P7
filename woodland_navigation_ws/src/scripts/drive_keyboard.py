@@ -25,7 +25,7 @@ def parse_args():
     )
     parser.add_argument("--topic", default="/cmd_vel", help="Twist command topic")
     parser.add_argument(
-        "--speed", type=positive_float, default=0.2, help="forward/reverse speed in m/s"
+        "--speed", type=positive_float, default=0.4, help="forward/reverse speed in m/s"
     )
     parser.add_argument(
         "--turn-rate",

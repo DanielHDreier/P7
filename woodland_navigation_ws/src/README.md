@@ -19,14 +19,103 @@ nodes, depth conversion, and RViz together:
 cd ~/P7/woodland_navigation_ws
 colcon build
 source install/setup.bash
+ros2 pkg prefix woodland_navigation
 ros2 launch woodland_navigation online_navigation_rviz.launch.py
 ```
 
+The prefix command must print
+`/home/$USER/P7/woodland_navigation_ws/install`. If it prints
+`/home/$USER/P7/install`, source the workspace setup again from the same
+terminal; otherwise ROS may use an older installation that does not contain
+the complete navigation launch.
+
+The launch now starts the Arduino motor controller as well. Motor output is
+disabled by default; after uploading `Arduino/Motor_control.ino`, connect the
+Arduino and test with the wheels raised:
+
+```bash
+ros2 launch woodland_navigation online_navigation_rviz.launch.py \
+  serial_device:=/dev/ttyACM0 enable_motor:=true
+```
+
+The controller converts Nav2 `/cmd_vel` messages into the Arduino serial
+protocol and stops the motor when commands time out. Use the actual device path
+if the Arduino appears as `/dev/ttyACM1` or another port.
+
 No pre-made map is required. SLAM builds a map in `/map` while you drive. In
-RViz, use **2D Goal Pose** to choose destinations. SLAM starts its map at the
+RViz, select the **Nav2 Goal** tool, then click and drag on the map to choose a
+destination and its heading. SLAM starts its map at the
 robot's current location; drive slowly at first and send goals only where the
 live map has observed a route. This is goal-directed navigation, not
 autonomous frontier exploration.
+
+If RViz shows a green waypoint but no path appears, check the launch terminal
+for `Robot is out of bounds of the costmap!`. This can happen when the live map
+is still small and the robot is on its edge; Nav2 cannot plan from a start pose
+outside the map, even though SLAM is publishing `/map`. Cancel any queued
+waypoints, enable the motor, and manually map a larger area before requesting
+autonomous navigation:
+
+```bash
+ros2 launch woodland_navigation online_navigation_rviz.launch.py \
+  serial_device:=/dev/ttyACM0 enable_motor:=true
+```
+
+In another sourced terminal, use the keyboard driver at low speed to move the
+robot into clear space and turn so SLAM observes the surroundings:
+
+```bash
+ros2 run woodland_navigation drive_keyboard.py --speed 0.1 --turn-rate 0.3
+```
+
+Keep the robot supervised, make sure the area is clear, and use Space to stop
+or Q to quit. Once the global costmap no longer reports the robot out of bounds
+and RViz shows mapped free space around the robot, use **Nav2 Goal** or start
+the queued waypoint navigation.
+
+This launch uses `slam_toolbox` for live mapping and does not start AMCL.
+Therefore an RViz panel entry named **Localization** can remain inactive; that
+is not the localization method used here. Before sending a waypoint, wait for
+the Nav2 lifecycle nodes to become active and verify that SLAM has published a
+map and an odometry transform:
+
+```bash
+ros2 lifecycle get /planner_server --spin-time 10
+ros2 lifecycle get /controller_server --spin-time 10
+timeout 10 ros2 topic echo /map
+ros2 run tf2_ros tf2_echo odom base_link
+```
+
+The first two commands must report `active`. If `/map` has no message or the
+TF command cannot find `odom` to `base_link`, Nav2 cannot create a path and
+will not publish motor commands. Let the camera and IMU run until those checks
+pass, then choose a goal inside the mapped free space.
+
+The odometry filter publishes `/odometry/filtered`, and the Nav2 controller
+must subscribe to that same topic. Verify after launch with
+`ros2 node info /controller_server`; its Subscribers list should include
+`/odometry/filtered`. If it instead shows `/odom`, rebuild and relaunch so the
+controller uses the topic configured in `config/nav2_params.yaml`.
+
+You can also send a goal from another sourced terminal. Coordinates are in the
+`map` frame used by live SLAM:
+
+```bash
+ros2 run woodland_navigation navigate_to_pose.py 2.0 1.0 --yaw 1.57
+```
+
+For an odometry-only setup without a `map -> odom` transform, use
+`--frame odom` instead. The command waits for Nav2, reports the goal result, and
+returns a non-zero error if the goal is rejected or cannot be reached.
+
+If Nav2 rejects a goal, check its lifecycle state:
+
+```bash
+ros2 lifecycle get /bt_navigator
+```
+
+It must report `active`. If it is not active, restart the launch and inspect
+the Nav2 terminal output for the first lifecycle or parameter error.
 
 To optionally save the map for later use:
 
@@ -56,25 +145,40 @@ Nav2 movement also requires a working base velocity controller.
 ## Odometry filtering
 
 The sensor launch runs `kalman_fusion_node`, which combines the IMU yaw rate
-from `/imu/data_raw` with visual body-frame velocity from `/visual_odom` and
-publishes filtered odometry on `/odometry/filtered`. Choose `ekf`, `eskf`, or
-`inekf` with `filter_type` (`ikf` is an alias for `inekf`). The visual velocity
+from `/imu/data_raw` with visual body-frame velocity on `/visual_odom` and
+publishes filtered odometry on `/odometry/filtered`. Motion estimation
+converts the camera-frame motion into this odometry message directly; no
+separate visual-odometry adapter is needed. Choose `ekf`, `eskf`, or `inekf`
+with `filter_type` (`ikf` is an alias for `inekf`). The visual velocity
 variance, innovation gate, speed limit, stationary thresholds, and gyro-bias
 calibration can be tuned through the corresponding `sensors.launch.py`
 arguments. This planar filter does not estimate roll, pitch, vertical motion,
 or accelerometer bias.
 
+Motion diagnostics are enabled by default and print throttled one-second
+summaries for the calibrated IMU, visual odometry, and Kalman fusion output.
+Disable them with `debug_motion:=false` when running without a comparison
+console:
+
+```bash
+ros2 launch woodland_navigation online_navigation_rviz.launch.py \
+  debug_motion:=false
+```
+
 ## ROS message contracts
 
-The module-to-module interfaces are defined centrally in `src/msg/`:
+The custom feature interface is defined centrally in `src/msg/`; motion
+estimation publishes the standard odometry message consumed directly by the
+Kalman fusion node:
 
 | Topic | Message | Producer | Consumer |
 |---|---|---|---|
 | `/feature` | `woodland_navigation/msg/FeatureKeypoints` | ZED feature publisher | Motion estimation |
-| `/motion_estimate` | `woodland_navigation/msg/MotionEstimate` | Motion estimation | Visual odometry adapter |
+| `/visual_odom` | `nav_msgs/msg/Odometry` | Motion estimation | Kalman fusion |
 
-Both interfaces are generated by the package-level `CMakeLists.txt`. Standard
-sensor and odometry messages are used for the IMU and filter outputs.
+The custom feature interface is generated by the package-level
+`CMakeLists.txt`. Standard sensor and odometry messages are used for the IMU,
+motion-estimation, and filter outputs.
 
 ## Calibrating the IMU
 
@@ -83,6 +187,10 @@ Run the calibration launch on the robot with the IMU connected:
 ```bash
 ros2 launch woodland_navigation calibrate_imu.launch.py
 ```
+
+The interactive prompts open in a separate terminal window. Enter `n` and
+press Enter in that calibration window, not in the terminal running
+`ros2 launch`.
 
 Keep the IMU still for the initial 50 seconds, then follow the prompts to hold
 it in 36 clearly different orientations for four seconds each. Rotate around
@@ -97,6 +205,9 @@ The raw CSV is saved under `~/.ros/woodland_navigation/imu_calibration.csv`;
 override `recording_file` to change it. The fitter selects static intervals,
 fits the accelerometer matrix, estimates the initial three-axis gyro bias, and
 fits the gyro matrix from rotations between static orientations.
+
+The calibration launch disables user-local Python packages for the fitter so
+the system NumPy and SciPy versions remain compatible.
 
 ## Manual driving over SSH
 
@@ -136,9 +247,10 @@ process, so its keyboard input and stop-on-exit behavior work.
 
 ## Record a drive and replay it
 
-The ZED node publishes the grayscale left image on `/camera/image_raw`, depth
-on `/depth/image_rect_raw`, calibration on `/depth/camera_info`, and extracted
-features on `/feature`. Record every ROS topic (including IMU and motion
+The ZED node publishes depth on `/depth/image_rect_raw`, calibration on
+`/depth/camera_info`, and extracted features on `/feature`. The grayscale
+camera image and IMU temperature are not published because this pipeline has
+no consumers for them. Record the active ROS topics (including IMU and motion
 commands) from another sourced terminal:
 
 ```bash
@@ -160,3 +272,7 @@ original names:
 ```bash
 ros2 bag play /path/to/drive_<timestamp>
 ```
+cd /home/xavier/P7/woodland_navigation_ws
+source install/setup.bash
+ros2 launch woodland_navigation online_navigation_rviz.launch.py \
+  serial_device:=/dev/ttyACM0 enable_motor:=true

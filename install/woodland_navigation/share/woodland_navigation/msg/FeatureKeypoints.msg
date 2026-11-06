@@ -1,16 +1,1 @@
-std_msgs/Header header
-float32 fx
-float32 fy
-float32 cx
-float32 cy
-float32[] x
-float32[] y
-float32[] size
-float32[] angle
-float32[] response
-float32[] x_3d
-float32[] y_3d
-float32[] z_3d
-float32[] descriptors
-uint32 descriptor_rows
-uint32 descriptor_cols
+/home/xavier/P7/woodland_navigation_ws/src/msg/FeatureKeypoints.msg

@@ -1,0 +1,1 @@
+ament_cmake_symlink_install_targets("TARGET_FILES" "/home/xavier/P7/build/woodland_navigation/motion_estimation_node" "/home/xavier/P7/build/woodland_navigation/kalman_fusion_node" "/home/xavier/P7/build/woodland_navigation/arduino_base_controller" "TARGETS" "motion_estimation_node" "kalman_fusion_node" "arduino_base_controller" "DESTINATION" "lib/woodland_navigation")

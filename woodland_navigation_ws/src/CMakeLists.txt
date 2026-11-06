@@ -20,7 +20,6 @@ find_path(I2C_INCLUDE_DIR i2c/smbus.h)
 
 rosidl_generate_interfaces(${PROJECT_NAME}
     msg/FeatureKeypoints.msg
-    msg/MotionEstimate.msg
     DEPENDENCIES std_msgs
 )
 
@@ -83,19 +82,9 @@ add_executable(motion_estimation_node
 target_link_libraries(motion_estimation_node ${OpenCV_LIBS})
 ament_target_dependencies(motion_estimation_node
     rclcpp
-)
-rosidl_target_interfaces(motion_estimation_node
-    ${PROJECT_NAME} "rosidl_typesupport_cpp"
-)
-
-add_executable(visual_odom_adapter
-    modules/navigation/visual_odom_adapter.cpp
-)
-ament_target_dependencies(visual_odom_adapter
-    rclcpp
     nav_msgs
 )
-rosidl_target_interfaces(visual_odom_adapter
+rosidl_target_interfaces(motion_estimation_node
     ${PROJECT_NAME} "rosidl_typesupport_cpp"
 )
 
@@ -151,7 +140,6 @@ endif()
 # --- Installation Targets ---
 install(TARGETS
     motion_estimation_node
-    visual_odom_adapter
     kalman_fusion_node
     arduino_base_controller
     DESTINATION lib/${PROJECT_NAME}
@@ -169,6 +157,11 @@ install(PROGRAMS
     modules/imu/imu_calibraiton/imu_calibration.py
     DESTINATION lib/${PROJECT_NAME}
     RENAME imu_calibration.py
+)
+
+install(PROGRAMS
+    scripts/navigate_to_pose.py
+    DESTINATION lib/${PROJECT_NAME}
 )
 
 if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/launch")

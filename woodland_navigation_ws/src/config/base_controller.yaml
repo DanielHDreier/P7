@@ -4,6 +4,7 @@ arduino_base_controller:
     wheelbase_m: 0.30
     max_linear_speed: 0.5
     max_pwm: 50
+    min_start_pwm: 30
     max_steering_angle_deg: 30.0
     servo_center: 90
     servo_min: 60
@@ -12,4 +13,4 @@ arduino_base_controller:
     steering_sign: 1
     motor_sign: 1
     command_timeout_sec: 0.3
-    enable_motor: false
+    enable_motor: true

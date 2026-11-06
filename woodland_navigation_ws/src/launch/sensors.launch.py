@@ -16,6 +16,7 @@ def generate_launch_description():
     stationary_speed_threshold = LaunchConfiguration("stationary_speed_threshold")
     stationary_gyro_threshold = LaunchConfiguration("stationary_gyro_threshold")
     auto_calibrate_gyro_bias = LaunchConfiguration("auto_calibrate_gyro_bias")
+    debug_motion = LaunchConfiguration("debug_motion")
     forward_sign = LaunchConfiguration("forward_sign")
     lateral_sign = LaunchConfiguration("lateral_sign")
     camera_x = LaunchConfiguration("camera_x")
@@ -54,7 +55,12 @@ def generate_launch_description():
         DeclareLaunchArgument("gyro_bias_z", default_value="0.0"),
         DeclareLaunchArgument("stationary_speed_threshold", default_value="0.05"),
         DeclareLaunchArgument("stationary_gyro_threshold", default_value="0.06"),
-        DeclareLaunchArgument("auto_calibrate_gyro_bias", default_value="true"),
+        DeclareLaunchArgument("auto_calibrate_gyro_bias", default_value="false"),
+        DeclareLaunchArgument(
+            "debug_motion",
+            default_value="true",
+            description="Print throttled IMU, visual odometry, and fusion diagnostics",
+        ),
         DeclareLaunchArgument("camera_x", default_value="0.0"),
         DeclareLaunchArgument("camera_y", default_value="0.0"),
         DeclareLaunchArgument("camera_z", default_value="0.0"),
@@ -66,7 +72,7 @@ def generate_launch_description():
             executable="imu_node",
             name="imu_node",
             output="screen",
-            parameters=[imu_calibration_file],
+            parameters=[imu_calibration_file, {"debug_motion": debug_motion}],
         ),
         Node(
             package="woodland_navigation",
@@ -79,15 +85,10 @@ def generate_launch_description():
             executable="motion_estimation_node",
             name="motion_estimation",
             output="screen",
-        ),
-        Node(
-            package="woodland_navigation",
-            executable="visual_odom_adapter",
-            name="visual_odom_adapter",
-            output="screen",
             parameters=[{
                 "forward_sign": forward_sign,
                 "lateral_sign": lateral_sign,
+                "debug_motion": debug_motion,
             }],
         ),
         Node(
@@ -104,6 +105,7 @@ def generate_launch_description():
                 "stationary_speed_threshold": stationary_speed_threshold,
                 "stationary_gyro_threshold": stationary_gyro_threshold,
                 "auto_calibrate_gyro_bias": auto_calibrate_gyro_bias,
+                "debug_motion": debug_motion,
             }],
         ),
         Node(

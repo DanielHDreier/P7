@@ -1,0 +1,279 @@
+CMake Warning (deprecated) at CMakeLists.txt:1 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+This warning is for project developers.  Use -Wno-author or -Wno-deprecated
+to suppress it.
+
+-- Found ament_cmake: 0.9.12 (/opt/ros/foxy/share/ament_cmake/cmake)
+CMake Warning (policy) at /opt/ros/foxy/share/ament_cmake_core/cmake/core/python.cmake:22 (find_package):
+  Policy CMP0148 is not set: The FindPythonInterp and FindPythonLibs modules
+  are removed.  Run "cmake --help-policy CMP0148" for policy details.  Use
+  the cmake_policy command to set the policy and suppress this warning.
+Call Stack (most recent call first):
+  /opt/ros/foxy/share/ament_cmake_core/cmake/core/all.cmake:53 (include)
+  /opt/ros/foxy/share/ament_cmake_core/cmake/ament_cmake_core-extras.cmake:17 (include)
+  /opt/ros/foxy/share/ament_cmake_core/cmake/ament_cmake_coreConfig.cmake:41 (include)
+  /opt/ros/foxy/share/ament_cmake/cmake/ament_cmake_export_dependencies-extras.cmake:15 (find_package)
+  /opt/ros/foxy/share/ament_cmake/cmake/ament_cmakeConfig.cmake:41 (include)
+  CMakeLists.txt:9 (find_package)
+This warning is for project developers.  Use -Wno-author or -Wno-policy to
+suppress it.
+
+-- Found PythonInterp: /usr/bin/python3 (found suitable version "3.8.10", minimum required is "3")
+-- Using PYTHON_EXECUTABLE: /usr/bin/python3
+-- Override CMake install command with custom implementation using symlinks instead of copying resources
+-- Found rclcpp: 2.4.3 (/opt/ros/foxy/share/rclcpp/cmake)
+-- Using all available rosidl_typesupport_c: rosidl_typesupport_fastrtps_c;rosidl_typesupport_introspection_c
+-- Found rosidl_adapter: 1.3.1 (/opt/ros/foxy/share/rosidl_adapter/cmake)
+-- Using all available rosidl_typesupport_cpp: rosidl_typesupport_fastrtps_cpp;rosidl_typesupport_introspection_cpp
+-- Found rmw_implementation_cmake: 1.0.4 (/opt/ros/foxy/share/rmw_implementation_cmake/cmake)
+-- Using RMW implementation 'rmw_fastrtps_cpp' as default
+-- Found rosidl_default_generators: 1.0.1 (/opt/ros/foxy/share/rosidl_default_generators/cmake)
+-- Found sensor_msgs: 2.0.5 (/opt/ros/foxy/share/sensor_msgs/cmake)
+-- Found nav_msgs: 2.0.5 (/opt/ros/foxy/share/nav_msgs/cmake)
+-- Found tf2_ros: 0.13.14 (/opt/ros/foxy/share/tf2_ros/cmake)
+CMake Warning (policy) at /opt/ros/foxy/share/rosidl_adapter/cmake/rosidl_adapt_interfaces.cmake:40 (find_package):
+  Policy CMP0148 is not set: The FindPythonInterp and FindPythonLibs modules
+  are removed.  Run "cmake --help-policy CMP0148" for policy details.  Use
+  the cmake_policy command to set the policy and suppress this warning.
+Call Stack (most recent call first):
+  /opt/ros/foxy/share/rosidl_cmake/cmake/rosidl_generate_interfaces.cmake:130 (rosidl_adapt_interfaces)
+  CMakeLists.txt:21 (rosidl_generate_interfaces)
+This warning is for project developers.  Use -Wno-author or -Wno-policy to
+suppress it.
+
+-- Found PythonInterp: /usr/bin/python3 (found version "3.8.10")
+-- Found ament_cmake_ros: 0.9.2 (/opt/ros/foxy/share/ament_cmake_ros/cmake)
+-- Using all available rosidl_typesupport_c: rosidl_typesupport_fastrtps_c;rosidl_typesupport_introspection_c
+-- Using all available rosidl_typesupport_cpp: rosidl_typesupport_fastrtps_cpp;rosidl_typesupport_introspection_cpp
+CMake Warning (policy) at /opt/ros/foxy/share/rosidl_generator_py/cmake/rosidl_generator_py_generate_interfaces.cmake:20 (find_package):
+  Policy CMP0148 is not set: The FindPythonInterp and FindPythonLibs modules
+  are removed.  Run "cmake --help-policy CMP0148" for policy details.  Use
+  the cmake_policy command to set the policy and suppress this warning.
+Call Stack (most recent call first):
+  /opt/ros/foxy/share/ament_cmake_core/cmake/core/ament_execute_extensions.cmake:48 (include)
+  /opt/ros/foxy/share/rosidl_cmake/cmake/rosidl_generate_interfaces.cmake:286 (ament_execute_extensions)
+  CMakeLists.txt:21 (rosidl_generate_interfaces)
+This warning is for project developers.  Use -Wno-author or -Wno-policy to
+suppress it.
+
+-- Found PythonInterp: /usr/bin/python3 (found suitable version "3.8.10", minimum required is "3.5")
+-- Found python_cmake_module: 0.8.1 (/opt/ros/foxy/share/python_cmake_module/cmake)
+CMake Warning (policy) at /opt/ros/foxy/share/python_cmake_module/cmake/Modules/FindPythonExtra.cmake:45 (find_package):
+  Policy CMP0148 is not set: The FindPythonInterp and FindPythonLibs modules
+  are removed.  Run "cmake --help-policy CMP0148" for policy details.  Use
+  the cmake_policy command to set the policy and suppress this warning.
+Call Stack (most recent call first):
+  /opt/ros/foxy/share/rosidl_generator_py/cmake/rosidl_generator_py_generate_interfaces.cmake:23 (find_package)
+  /opt/ros/foxy/share/ament_cmake_core/cmake/core/ament_execute_extensions.cmake:48 (include)
+  /opt/ros/foxy/share/rosidl_cmake/cmake/rosidl_generate_interfaces.cmake:286 (ament_execute_extensions)
+  CMakeLists.txt:21 (rosidl_generate_interfaces)
+This warning is for project developers.  Use -Wno-author or -Wno-policy to
+suppress it.
+
+CMake Warning (policy) at /opt/ros/foxy/share/python_cmake_module/cmake/Modules/FindPythonExtra.cmake:133 (find_package):
+  Policy CMP0148 is not set: The FindPythonInterp and FindPythonLibs modules
+  are removed.  Run "cmake --help-policy CMP0148" for policy details.  Use
+  the cmake_policy command to set the policy and suppress this warning.
+Call Stack (most recent call first):
+  /opt/ros/foxy/share/rosidl_generator_py/cmake/rosidl_generator_py_generate_interfaces.cmake:23 (find_package)
+  /opt/ros/foxy/share/ament_cmake_core/cmake/core/ament_execute_extensions.cmake:48 (include)
+  /opt/ros/foxy/share/rosidl_cmake/cmake/rosidl_generate_interfaces.cmake:286 (ament_execute_extensions)
+  CMakeLists.txt:21 (rosidl_generate_interfaces)
+This warning is for project developers.  Use -Wno-author or -Wno-policy to
+suppress it.
+
+-- Using PYTHON_EXECUTABLE: /usr/bin/python3
+-- Using PYTHON_INCLUDE_DIRS: /usr/include/python3.8
+-- Using PYTHON_LIBRARIES: /usr/lib/aarch64-linux-gnu/libpython3.8.so
+-- Configuring done (6.6s)
+-- Generating done (0.5s)
+-- Build files have been written to: /home/xavier/P7/build/woodland_navigation
+[  2%] Generating C code for ROS interfaces
+[  4%] Generating C++ code for ROS interfaces
+[  9%] Built target kalman_fusion_node
+[ 13%] Built target imu_calibration_node
+[ 16%] Building C object CMakeFiles/woodland_navigation__rosidl_generator_c.dir/rosidl_generator_c/woodland_navigation/msg/detail/feature_keypoints__functions.c.o
+[ 16%] Built target woodland_navigation__cpp
+[ 18%] Linking C shared library libwoodland_navigation__rosidl_generator_c.so
+[ 18%] Built target woodland_navigation__rosidl_generator_c
+[ 20%] Generating C++ introspection for ROS interfaces
+[ 23%] Building CXX object CMakeFiles/woodland_navigation__rosidl_typesupport_introspection_cpp.dir/rosidl_typesupport_introspection_cpp/woodland_navigation/msg/detail/feature_keypoints__type_support.cpp.o
+[ 25%] Linking CXX shared library libwoodland_navigation__rosidl_typesupport_introspection_cpp.so
+[ 25%] Built target woodland_navigation__rosidl_typesupport_introspection_cpp
+[ 27%] Generating C type support dispatch for ROS interfaces
+[ 30%] Building CXX object CMakeFiles/woodland_navigation__rosidl_typesupport_c.dir/rosidl_typesupport_c/woodland_navigation/msg/feature_keypoints__type_support.cpp.o
+[ 32%] Linking CXX shared library libwoodland_navigation__rosidl_typesupport_c.so
+[ 32%] Built target woodland_navigation__rosidl_typesupport_c
+[ 34%] Generating C introspection for ROS interfaces
+[ 37%] Building C object CMakeFiles/woodland_navigation__rosidl_typesupport_introspection_c.dir/rosidl_typesupport_introspection_c/woodland_navigation/msg/detail/feature_keypoints__type_support.c.o
+[ 39%] Linking C shared library libwoodland_navigation__rosidl_typesupport_introspection_c.so
+[ 39%] Built target woodland_navigation__rosidl_typesupport_introspection_c
+[ 41%] Generating C++ type support for eProsima Fast-RTPS
+[ 44%] Building CXX object CMakeFiles/woodland_navigation__rosidl_typesupport_fastrtps_cpp.dir/rosidl_typesupport_fastrtps_cpp/woodland_navigation/msg/detail/dds_fastrtps/feature_keypoints__type_support.cpp.o
+[ 46%] Linking CXX shared library libwoodland_navigation__rosidl_typesupport_fastrtps_cpp.so
+[ 46%] Built target woodland_navigation__rosidl_typesupport_fastrtps_cpp
+[ 48%] Generating C++ type support dispatch for ROS interfaces
+[ 51%] Building CXX object CMakeFiles/woodland_navigation__rosidl_typesupport_cpp.dir/rosidl_typesupport_cpp/woodland_navigation/msg/feature_keypoints__type_support.cpp.o
+[ 53%] Linking CXX shared library libwoodland_navigation__rosidl_typesupport_cpp.so
+[ 53%] Built target woodland_navigation__rosidl_typesupport_cpp
+[ 55%] Generating C type support for eProsima Fast-RTPS
+[ 58%] Building CXX object CMakeFiles/woodland_navigation__rosidl_typesupport_fastrtps_c.dir/rosidl_typesupport_fastrtps_c/woodland_navigation/msg/detail/feature_keypoints__type_support_c.cpp.o
+[ 60%] Linking CXX shared library libwoodland_navigation__rosidl_typesupport_fastrtps_c.so
+[ 60%] Built target woodland_navigation__rosidl_typesupport_fastrtps_c
+[ 65%] Built target imu_node
+[ 65%] Built target woodland_navigation
+[ 67%] Building CXX object CMakeFiles/arduino_base_controller.dir/modules/navigation/arduino_base_controller.cpp.o
+[ 69%] Linking CXX executable arduino_base_controller
+[ 69%] Built target arduino_base_controller
+[ 72%] Generating Python code for ROS interfaces
+[ 74%] Building CXX object CMakeFiles/motion_estimation_node.dir/modules/motion_estimation/motion_estimation.cpp.o
+[ 76%] Building CXX object CMakeFiles/zed_sdk.dir/modules/feature_extraction/feature_extracion_sdk.cpp.o
+[ 76%] Built target woodland_navigation__py
+[ 79%] Building C object CMakeFiles/woodland_navigation__python.dir/rosidl_generator_py/woodland_navigation/msg/_feature_keypoints_s.c.o
+[ 81%] Linking C shared library rosidl_generator_py/woodland_navigation/libwoodland_navigation__python.so
+[ 81%] Built target woodland_navigation__python
+[ 83%] Building C object CMakeFiles/woodland_navigation__rosidl_typesupport_fastrtps_c__pyext.dir/rosidl_generator_py/woodland_navigation/_woodland_navigation_s.ep.rosidl_typesupport_fastrtps_c.c.o
+[ 86%] Building C object CMakeFiles/woodland_navigation__rosidl_typesupport_introspection_c__pyext.dir/rosidl_generator_py/woodland_navigation/_woodland_navigation_s.ep.rosidl_typesupport_introspection_c.c.o
+[ 88%] Linking CXX shared library rosidl_generator_py/woodland_navigation/woodland_navigation_s__rosidl_typesupport_fastrtps_c.cpython-38-aarch64-linux-gnu.so
+[ 90%] Linking C shared library rosidl_generator_py/woodland_navigation/woodland_navigation_s__rosidl_typesupport_introspection_c.cpython-38-aarch64-linux-gnu.so
+[ 90%] Built target woodland_navigation__rosidl_typesupport_introspection_c__pyext
+[ 90%] Built target woodland_navigation__rosidl_typesupport_fastrtps_c__pyext
+[ 93%] Building C object CMakeFiles/woodland_navigation__rosidl_typesupport_c__pyext.dir/rosidl_generator_py/woodland_navigation/_woodland_navigation_s.ep.rosidl_typesupport_c.c.o
+[ 95%] Linking C shared library rosidl_generator_py/woodland_navigation/woodland_navigation_s__rosidl_typesupport_c.cpython-38-aarch64-linux-gnu.so
+[ 95%] Built target woodland_navigation__rosidl_typesupport_c__pyext
+[ 97%] Linking CXX executable motion_estimation_node
+[ 97%] Built target motion_estimation_node
+[100%] Linking CXX executable zed_sdk
+[100%] Built target zed_sdk
+-- Install configuration: ""
+-- Execute custom install script
+-- Symlinking: /home/xavier/P7/install/woodland_navigation/share/ament_index/resource_index/rosidl_interfaces/woodland_navigation
+-- Symlinking: /home/xavier/P7/install/woodland_navigation/include/woodland_navigation/msg/detail/feature_keypoints__functions.h
+-- Symlinking: /home/xavier/P7/install/woodland_navigation/include/woodland_navigation/msg/detail/feature_keypoints__struct.h
+-- Symlinking: /home/xavier/P7/install/woodland_navigation/include/woodland_navigation/msg/detail/feature_keypoints__type_support.h
+-- Symlinking: /home/xavier/P7/install/woodland_navigation/include/woodland_navigation/msg/detail/motion_estimate__functions.h
+-- Symlinking: /home/xavier/P7/install/woodland_navigation/include/woodland_navigation/msg/detail/motion_estimate__struct.h
+-- Symlinking: /home/xavier/P7/install/woodland_navigation/include/woodland_navigation/msg/detail/motion_estimate__type_support.h
+-- Symlinking: /home/xavier/P7/install/woodland_navigation/include/woodland_navigation/msg/feature_keypoints.h
+-- Symlinking: /home/xavier/P7/install/woodland_navigation/include/woodland_navigation/msg/motion_estimate.h
+-- Symlinking: /home/xavier/P7/install/woodland_navigation/include/woodland_navigation/msg/rosidl_generator_c__visibility_control.h
+-- Symlinking: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/environment/library_path.sh
+-- Symlinking: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/environment/library_path.dsv
+-- Symlinking: /home/xavier/P7/install/woodland_navigation/include/woodland_navigation/msg/detail/feature_keypoints__rosidl_typesupport_fastrtps_c.h
+-- Symlinking: /home/xavier/P7/install/woodland_navigation/include/woodland_navigation/msg/detail/motion_estimate__rosidl_typesupport_fastrtps_c.h
+-- Symlinking: /home/xavier/P7/install/woodland_navigation/include/woodland_navigation/msg/rosidl_typesupport_fastrtps_c__visibility_control.h
+-- Symlinking: /home/xavier/P7/install/woodland_navigation/lib/libwoodland_navigation__rosidl_typesupport_fastrtps_c.so
+-- Symlinking: /home/xavier/P7/install/woodland_navigation/include/woodland_navigation/msg/detail/feature_keypoints__rosidl_typesupport_fastrtps_cpp.hpp
+-- Symlinking: /home/xavier/P7/install/woodland_navigation/include/woodland_navigation/msg/detail/motion_estimate__rosidl_typesupport_fastrtps_cpp.hpp
+-- Symlinking: /home/xavier/P7/install/woodland_navigation/include/woodland_navigation/msg/rosidl_typesupport_fastrtps_cpp__visibility_control.h
+-- Symlinking: /home/xavier/P7/install/woodland_navigation/lib/libwoodland_navigation__rosidl_typesupport_fastrtps_cpp.so
+-- Symlinking: /home/xavier/P7/install/woodland_navigation/include/woodland_navigation/msg/detail/feature_keypoints__rosidl_typesupport_introspection_c.h
+-- Symlinking: /home/xavier/P7/install/woodland_navigation/include/woodland_navigation/msg/detail/motion_estimate__rosidl_typesupport_introspection_c.h
+-- Symlinking: /home/xavier/P7/install/woodland_navigation/include/woodland_navigation/msg/rosidl_typesupport_introspection_c__visibility_control.h
+-- Symlinking: /home/xavier/P7/install/woodland_navigation/include/woodland_navigation/msg/detail/feature_keypoints__builder.hpp
+-- Symlinking: /home/xavier/P7/install/woodland_navigation/include/woodland_navigation/msg/detail/feature_keypoints__struct.hpp
+-- Symlinking: /home/xavier/P7/install/woodland_navigation/include/woodland_navigation/msg/detail/feature_keypoints__traits.hpp
+-- Symlinking: /home/xavier/P7/install/woodland_navigation/include/woodland_navigation/msg/detail/feature_keypoints__type_support.hpp
+-- Symlinking: /home/xavier/P7/install/woodland_navigation/include/woodland_navigation/msg/detail/motion_estimate__builder.hpp
+-- Symlinking: /home/xavier/P7/install/woodland_navigation/include/woodland_navigation/msg/detail/motion_estimate__struct.hpp
+-- Symlinking: /home/xavier/P7/install/woodland_navigation/include/woodland_navigation/msg/detail/motion_estimate__traits.hpp
+-- Symlinking: /home/xavier/P7/install/woodland_navigation/include/woodland_navigation/msg/detail/motion_estimate__type_support.hpp
+-- Symlinking: /home/xavier/P7/install/woodland_navigation/include/woodland_navigation/msg/feature_keypoints.hpp
+-- Symlinking: /home/xavier/P7/install/woodland_navigation/include/woodland_navigation/msg/motion_estimate.hpp
+-- Symlinking: /home/xavier/P7/install/woodland_navigation/include/woodland_navigation/msg/rosidl_generator_cpp__visibility_control.hpp
+-- Symlinking: /home/xavier/P7/install/woodland_navigation/include/woodland_navigation/msg/detail/feature_keypoints__rosidl_typesupport_introspection_cpp.hpp
+-- Symlinking: /home/xavier/P7/install/woodland_navigation/include/woodland_navigation/msg/detail/motion_estimate__rosidl_typesupport_introspection_cpp.hpp
+-- Symlinking: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/environment/pythonpath.sh
+-- Symlinking: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/environment/pythonpath.dsv
+-- Symlinking: /home/xavier/P7/install/woodland_navigation/lib/python3.8/site-packages/woodland_navigation/__init__.py
+-- Symlinking: /home/xavier/P7/install/woodland_navigation/lib/python3.8/site-packages/woodland_navigation/msg/__init__.py
+-- Symlinking: /home/xavier/P7/install/woodland_navigation/lib/python3.8/site-packages/woodland_navigation/msg/_feature_keypoints.py
+-- Symlinking: /home/xavier/P7/install/woodland_navigation/lib/python3.8/site-packages/woodland_navigation/msg/_motion_estimate.py
+-- Symlinking: /home/xavier/P7/install/woodland_navigation/lib/python3.8/site-packages/woodland_navigation/woodland_navigation_s__rosidl_typesupport_fastrtps_c.cpython-38-aarch64-linux-gnu.so
+-- Symlinking: /home/xavier/P7/install/woodland_navigation/lib/python3.8/site-packages/woodland_navigation/woodland_navigation_s__rosidl_typesupport_introspection_c.cpython-38-aarch64-linux-gnu.so
+-- Symlinking: /home/xavier/P7/install/woodland_navigation/lib/python3.8/site-packages/woodland_navigation/woodland_navigation_s__rosidl_typesupport_c.cpython-38-aarch64-linux-gnu.so
+-- Symlinking: /home/xavier/P7/install/woodland_navigation/lib/libwoodland_navigation__python.so
+-- Symlinking: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/msg/FeatureKeypoints.idl
+-- Symlinking: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/msg/FeatureKeypoints.msg
+-- Symlinking: /home/xavier/P7/install/woodland_navigation/lib/woodland_navigation/zed_sdk
+-- Symlinking: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/images/Bush_And_Tree.jpg
+-- Symlinking: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/images/Bushes.jpg
+-- Symlinking: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/images/Ramp_Depression.jpg
+-- Symlinking: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/images/Stair_Levels.jpg
+-- Symlinking: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/images/Trees.jpg
+-- Symlinking: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/images/Tunnel.jpg
+-- Symlinking: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/images/annotated_features.png
+-- Symlinking: /home/xavier/P7/install/woodland_navigation/lib/woodland_navigation/motion_estimation_node
+-- Symlinking: /home/xavier/P7/install/woodland_navigation/lib/woodland_navigation/kalman_fusion_node
+-- Symlinking: /home/xavier/P7/install/woodland_navigation/lib/woodland_navigation/arduino_base_controller
+-- Symlinking: /home/xavier/P7/install/woodland_navigation/lib/woodland_navigation/imu_node
+-- Symlinking: /home/xavier/P7/install/woodland_navigation/lib/woodland_navigation/imu_calibration_node
+-- Symlinking: /home/xavier/P7/install/woodland_navigation/lib/woodland_navigation/navigate_to_pose.py
+-- Up-to-date symlink: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/launch/__pycache__/base_controller.launch.cpython-38.pyc
+-- Up-to-date symlink: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/launch/__pycache__/mapping.launch.cpython-38.pyc
+-- Up-to-date symlink: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/launch/__pycache__/navigation.launch.cpython-38.pyc
+-- Up-to-date symlink: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/launch/__pycache__/online_navigation_rviz.launch.cpython-38.pyc
+-- Up-to-date symlink: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/launch/__pycache__/sensors.launch.cpython-38.pyc
+-- Symlinking: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/launch/base_controller.launch.py
+-- Symlinking: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/launch/calibrate_imu.launch.py
+-- Symlinking: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/launch/mapping.launch.py
+-- Symlinking: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/launch/navigation.launch.py
+-- Symlinking: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/launch/online_navigation_rviz.launch.py
+-- Symlinking: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/launch/sensors.launch.py
+-- Symlinking: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/config/base_controller.yaml
+-- Symlinking: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/config/ekf.yaml
+-- Symlinking: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/config/imu_calibration.yaml
+-- Symlinking: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/config/nav2_params.yaml
+-- Symlinking: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/config/slam_params.yaml
+-- Symlinking: /home/xavier/P7/install/woodland_navigation/lib/woodland_navigation/drive_keyboard.py
+-- Symlinking: /home/xavier/P7/install/woodland_navigation/lib/woodland_navigation/record_drive.sh
+-- Symlinking: /home/xavier/P7/install/woodland_navigation/share/ament_index/resource_index/package_run_dependencies/woodland_navigation
+-- Symlinking: /home/xavier/P7/install/woodland_navigation/share/ament_index/resource_index/parent_prefix_path/woodland_navigation
+-- Symlinking: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/environment/ament_prefix_path.sh
+-- Symlinking: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/environment/ament_prefix_path.dsv
+-- Symlinking: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/environment/path.sh
+-- Symlinking: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/environment/path.dsv
+-- Symlinking: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/local_setup.bash
+-- Symlinking: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/local_setup.sh
+-- Symlinking: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/local_setup.zsh
+-- Symlinking: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/local_setup.dsv
+-- Symlinking: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/package.dsv
+-- Symlinking: /home/xavier/P7/install/woodland_navigation/share/ament_index/resource_index/packages/woodland_navigation
+-- Symlinking: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/cmake/rosidl_cmake-extras.cmake
+-- Symlinking: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/cmake/ament_cmake_export_dependencies-extras.cmake
+-- Symlinking: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/cmake/ament_cmake_export_libraries-extras.cmake
+-- Symlinking: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/cmake/ament_cmake_export_targets-extras.cmake
+-- Symlinking: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/cmake/ament_cmake_export_include_directories-extras.cmake
+-- Symlinking: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/cmake/rosidl_cmake_export_typesupport_libraries-extras.cmake
+-- Symlinking: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/cmake/rosidl_cmake_export_typesupport_targets-extras.cmake
+-- Symlinking: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/cmake/woodland_navigationConfig.cmake
+-- Symlinking: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/cmake/woodland_navigationConfig-version.cmake
+-- Symlinking: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/package.xml
+-- Installing: /home/xavier/P7/install/woodland_navigation/lib/libwoodland_navigation__rosidl_generator_c.so
+-- Set non-toolchain portion of runtime path of "/home/xavier/P7/install/woodland_navigation/lib/libwoodland_navigation__rosidl_generator_c.so" to ""
+-- Installing: /home/xavier/P7/install/woodland_navigation/lib/libwoodland_navigation__rosidl_typesupport_introspection_c.so
+-- Set non-toolchain portion of runtime path of "/home/xavier/P7/install/woodland_navigation/lib/libwoodland_navigation__rosidl_typesupport_introspection_c.so" to ""
+-- Installing: /home/xavier/P7/install/woodland_navigation/lib/libwoodland_navigation__rosidl_typesupport_c.so
+-- Set non-toolchain portion of runtime path of "/home/xavier/P7/install/woodland_navigation/lib/libwoodland_navigation__rosidl_typesupport_c.so" to ""
+-- Installing: /home/xavier/P7/install/woodland_navigation/lib/libwoodland_navigation__rosidl_typesupport_introspection_cpp.so
+-- Set non-toolchain portion of runtime path of "/home/xavier/P7/install/woodland_navigation/lib/libwoodland_navigation__rosidl_typesupport_introspection_cpp.so" to ""
+-- Installing: /home/xavier/P7/install/woodland_navigation/lib/libwoodland_navigation__rosidl_typesupport_cpp.so
+-- Set non-toolchain portion of runtime path of "/home/xavier/P7/install/woodland_navigation/lib/libwoodland_navigation__rosidl_typesupport_cpp.so" to ""
+Compiling '/home/xavier/P7/install/woodland_navigation/lib/python3.8/site-packages/woodland_navigation/__init__.py'...
+-- Installing: /home/xavier/P7/install/woodland_navigation/lib/woodland_navigation/imu_calibration.py
+-- Up-to-date: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/cmake/woodland_navigation__rosidl_generator_cExport.cmake
+-- Up-to-date: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/cmake/woodland_navigation__rosidl_generator_cExport-noconfig.cmake
+-- Up-to-date: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/cmake/woodland_navigation__rosidl_typesupport_introspection_cExport.cmake
+-- Up-to-date: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/cmake/woodland_navigation__rosidl_typesupport_introspection_cExport-noconfig.cmake
+-- Up-to-date: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/cmake/woodland_navigation__rosidl_typesupport_cExport.cmake
+-- Up-to-date: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/cmake/woodland_navigation__rosidl_typesupport_cExport-noconfig.cmake
+-- Up-to-date: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/cmake/woodland_navigation__rosidl_generator_cppExport.cmake
+-- Up-to-date: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/cmake/woodland_navigation__rosidl_typesupport_introspection_cppExport.cmake
+-- Up-to-date: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/cmake/woodland_navigation__rosidl_typesupport_introspection_cppExport-noconfig.cmake
+-- Up-to-date: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/cmake/woodland_navigation__rosidl_typesupport_cppExport.cmake
+-- Up-to-date: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/cmake/woodland_navigation__rosidl_typesupport_cppExport-noconfig.cmake

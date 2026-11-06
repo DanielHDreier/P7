@@ -2,18 +2,19 @@
 
 #include <algorithm>
 #include <cmath>
+#include <stdexcept>
 #include <opencv2/calib3d.hpp>
 #include <opencv2/core.hpp>
 #include <opencv2/features2d.hpp>
+#include "nav_msgs/msg/odometry.hpp"
 #include <rclcpp/rclcpp.hpp>
 
 #include "woodland_navigation/msg/feature_keypoints.hpp"
-#include "woodland_navigation/msg/motion_estimate.hpp"
 
 namespace
 {
 using FeatureMsg = woodland_navigation::msg::FeatureKeypoints;
-using MotionMsg = woodland_navigation::msg::MotionEstimate;
+using OdometryMsg = nav_msgs::msg::Odometry;
 
 class MotionEstimationNode final : public rclcpp::Node
 {
@@ -21,9 +22,22 @@ public:
     MotionEstimationNode()
         : Node("motion_estimation")
     {
-        publisher_ = create_publisher<MotionMsg>("motion_estimate", 10);
+        forward_sign_ = declare_parameter<double>("forward_sign", -1.0);
+        lateral_sign_ = declare_parameter<double>("lateral_sign", 1.0);
+        pose_covariance_ = declare_parameter<double>("pose_covariance", 1.0);
+        twist_covariance_ = declare_parameter<double>("twist_covariance", 0.1);
+        debug_motion_ = declare_parameter<bool>("debug_motion", false);
+        if (!(pose_covariance_ > 0.0) || !(twist_covariance_ > 0.0) ||
+            !std::isfinite(forward_sign_) || !std::isfinite(lateral_sign_) ||
+            !std::isfinite(pose_covariance_) || !std::isfinite(twist_covariance_))
+        {
+            throw std::invalid_argument(
+                "motion-estimation signs must be finite and covariances must be positive");
+        }
+
+        publisher_ = create_publisher<OdometryMsg>("/visual_odom", 10);
         subscription_ = create_subscription<FeatureMsg>(
-            "feature",
+            "/feature",
             10,
             std::bind(&MotionEstimationNode::featureCallback, this, std::placeholders::_1));
     }
@@ -66,27 +80,56 @@ private:
         const FeatureMsg &source,
         const MotionEstimation::MotionOutput &estimate)
     {
-        MotionMsg message;
-        message.header = source.header;
-        message.dx = estimate.dx;
-        message.dy = estimate.dy;
-        message.dz = estimate.dz;
-        message.vx = estimate.vx;
-        message.vy = estimate.vy;
-        message.vz = estimate.vz;
-        message.t_start = estimate.t_start;
-        message.t_end = estimate.t_end;
-        message.inlier_count = static_cast<uint32_t>(estimate.inlier_count);
-        message.valid = estimate.valid;
-        std::copy(
-            estimate.covariance.begin(),
-            estimate.covariance.end(),
-            message.covariance.begin());
-        publisher_->publish(message);
+        if (!estimate.valid || !std::isfinite(estimate.dx) ||
+            !std::isfinite(estimate.dz) || !std::isfinite(estimate.vx) ||
+            !std::isfinite(estimate.vz))
+        {
+            return;
+        }
+
+        x_ += forward_sign_ * estimate.dz;
+        y_ += lateral_sign_ * estimate.dx;
+
+        OdometryMsg odometry;
+        odometry.header = source.header;
+        odometry.header.frame_id = "odom";
+        odometry.child_frame_id = "base_link";
+        odometry.pose.pose.position.x = x_;
+        odometry.pose.pose.position.y = y_;
+        odometry.pose.pose.orientation.w = 1.0;
+        odometry.twist.twist.linear.x = forward_sign_ * estimate.vz;
+        odometry.twist.twist.linear.y = lateral_sign_ * estimate.vx;
+
+        for (int i = 0; i < 6; ++i)
+        {
+            odometry.pose.covariance[i * 6 + i] = pose_covariance_;
+            odometry.twist.covariance[i * 6 + i] = twist_covariance_;
+        }
+        odometry.pose.covariance[35] = 100.0;
+        odometry.twist.covariance[35] = 100.0;
+        publisher_->publish(odometry);
+
+        if (debug_motion_)
+        {
+            RCLCPP_INFO_THROTTLE(
+                get_logger(), *get_clock(), 1000,
+                "Visual odometry: camera_v=[%.3f %.3f %.3f] m/s base_v=[%.3f %.3f] m/s pose=[%.3f %.3f] inliers=%zu",
+                estimate.vx, estimate.vy, estimate.vz,
+                odometry.twist.twist.linear.x, odometry.twist.twist.linear.y,
+                odometry.pose.pose.position.x, odometry.pose.pose.position.y,
+                estimate.inlier_count);
+        }
     }
 
     FeatureMsg::SharedPtr previous_;
-    rclcpp::Publisher<MotionMsg>::SharedPtr publisher_;
+    double forward_sign_{-1.0};
+    double lateral_sign_{1.0};
+    double pose_covariance_{1.0};
+    double twist_covariance_{0.1};
+    bool debug_motion_{false};
+    double x_{0.0};
+    double y_{0.0};
+    rclcpp::Publisher<OdometryMsg>::SharedPtr publisher_;
     rclcpp::Subscription<FeatureMsg>::SharedPtr subscription_;
 };
 }

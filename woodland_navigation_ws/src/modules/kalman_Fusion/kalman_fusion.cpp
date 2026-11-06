@@ -70,11 +70,11 @@ public:
         covariance_.setZero();
         if (type_ == FilterType::InvariantEkf)
         {
-            covariance_.diagonal() << 0.25, 0.5, 0.5, 0.25, 0.25, 0.01;
+            covariance_.diagonal() << 1e-4, 0.5, 0.5, 0.25, 0.25, 1e-6;
         }
         else
         {
-            covariance_.diagonal() << 0.25, 0.25, 0.5, 0.5, 0.5, 0.01;
+            covariance_.diagonal() << 0.25, 0.25, 1e-4, 0.5, 0.5, 1e-6;
         }
     }
 
@@ -90,10 +90,12 @@ public:
             return;
         }
 
-        const double yaw_rate = measured_yaw_rate - gyro_bias_;
+        const double yaw_rate = measured_yaw_rate;
         const double delta_yaw = yaw_rate * dt;
         const Matrix2d old_rotation = rotation(yaw_);
         position_ += velocity_ * dt;
+        const Vector2d old_velocity = velocity_;
+        velocity_ = rotation(delta_yaw) * old_velocity;
         yaw_ = std::remainder(yaw_ + delta_yaw, 2.0 * kPi);
 
         Matrix6d transition = Matrix6d::Identity();
@@ -113,6 +115,9 @@ public:
             transition(0, 3) = dt;
             transition(1, 4) = dt;
             transition(2, 5) = -dt;
+            transition.block<2, 2>(3, 3) = rotation(delta_yaw);
+            transition.block<2, 1>(3, 5) =
+                rotation(delta_yaw) * Vector2d(old_velocity.y(), -old_velocity.x()) * dt;
         }
 
         Matrix6d process_noise = Matrix6d::Zero();
@@ -274,6 +279,7 @@ public:
     {
         const std::string filter_name =
             declare_parameter<std::string>("filter_type", "ekf");
+        filter_name_ = filter_name;
         const double velocity_variance =
             declare_parameter<double>("visual_velocity_variance", 0.03);
         const double innovation_gate =
@@ -287,8 +293,9 @@ public:
         const double stationary_gyro_threshold =
             declare_parameter<double>("stationary_gyro_threshold", 0.06);
         auto_calibrate_gyro_bias_ =
-            declare_parameter<bool>("auto_calibrate_gyro_bias", true);
+            declare_parameter<bool>("auto_calibrate_gyro_bias", false);
         publish_tf_ = declare_parameter<bool>("publish_tf", true);
+        debug_motion_ = declare_parameter<bool>("debug_motion", false);
 
         FilterType filter_type;
         if (filter_name == "ekf")
@@ -406,6 +413,14 @@ private:
         }
 
         const double yaw_rate = currentYawRate(now());
+        if (debug_motion_)
+        {
+            RCLCPP_INFO_THROTTLE(
+                get_logger(), *get_clock(), 1000,
+                "Fusion input: visual_v=[%.3f %.3f] m/s imu_yaw_rate=%.5f rad/s bias=%.5f",
+                filtered_velocity.x(), filtered_velocity.y(), yaw_rate_,
+                filter_->gyroBias());
+        }
         const bool stationary =
             velocity_window_.size() == kVelocityWindowSize &&
             filtered_velocity.norm() <= stationary_speed_threshold_ &&
@@ -530,6 +545,16 @@ private:
         odometry.twist.covariance[21] = 1e6;
         odometry.twist.covariance[28] = 1e6;
         odometry_publisher_->publish(odometry);
+        if (debug_motion_)
+        {
+            RCLCPP_INFO_THROTTLE(
+                get_logger(), *get_clock(), 1000,
+                "Fusion output (%s): pose=[%.3f %.3f %.3f] velocity=[%.3f %.3f] yaw_rate=%.5f",
+                filter_name_.c_str(), odometry.pose.pose.position.x,
+                odometry.pose.pose.position.y, filter_->yaw(),
+                odometry.twist.twist.linear.x, odometry.twist.twist.linear.y,
+                odometry.twist.twist.angular.z);
+        }
 
         if (transform_broadcaster_)
         {
@@ -563,6 +588,8 @@ private:
     double stationary_speed_threshold_{0.05};
     double stationary_gyro_threshold_{0.06};
     bool auto_calibrate_gyro_bias_{true};
+    bool debug_motion_{false};
+    std::string filter_name_{"ekf"};
     bool gyro_bias_calibrated_{false};
     static constexpr std::size_t kVelocityWindowSize = 9;
     static constexpr std::size_t kGyroWindowSize = 200;

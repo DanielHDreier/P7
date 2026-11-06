@@ -27,6 +27,8 @@ def generate_launch_description():
         executable="imu_calibration_node",
         name="imu_calibration_client",
         output="screen",
+        emulate_tty=True,
+        prefix="gnome-terminal --wait --",
     )
     fitter = Node(
         package="woodland_navigation",
@@ -34,6 +36,7 @@ def generate_launch_description():
         name="imu_calibration_fitter",
         arguments=[recording_file, "--output", calibration_file],
         output="screen",
+        additional_env={"PYTHONNOUSERSITE": "1"},
     )
 
     def fit_after_collection(event, _context):

@@ -5,7 +5,7 @@ set(woodland_navigation_BUILD_DEPENDS "rclcpp" "rosidl_default_generators" "rosi
 set(woodland_navigation_BUILDTOOL_DEPENDS "ament_cmake")
 set(woodland_navigation_BUILD_EXPORT_DEPENDS "rclcpp" "rosidl_default_generators" "rosidl_default_runtime" "std_msgs" "sensor_msgs" "nav_msgs" "geometry_msgs" "tf2_ros")
 set(woodland_navigation_BUILDTOOL_EXPORT_DEPENDS )
-set(woodland_navigation_EXEC_DEPENDS "robot_localization" "nav2_bringup" "pointcloud_to_laserscan" "slam_toolbox" "rclcpp" "rosidl_default_generators" "rosidl_default_runtime" "std_msgs" "sensor_msgs" "nav_msgs" "geometry_msgs" "tf2_ros")
+set(woodland_navigation_EXEC_DEPENDS "rclpy" "action_msgs" "nav2_msgs" "python3-numpy" "python3-scipy" "robot_localization" "nav2_bringup" "depthimage_to_laserscan" "slam_toolbox" "rclcpp" "rosidl_default_generators" "rosidl_default_runtime" "std_msgs" "sensor_msgs" "nav_msgs" "geometry_msgs" "tf2_ros")
 set(woodland_navigation_TEST_DEPENDS )
 set(woodland_navigation_GROUP_DEPENDS )
 set(woodland_navigation_MEMBER_OF_GROUPS "rosidl_interface_packages")

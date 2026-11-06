@@ -1,0 +1,1107 @@
+[0.000000] (-) TimerEvent: {}
+[0.001016] (-) JobUnselected: {'identifier': 'rc_nav'}
+[0.001604] (woodland_navigation) JobQueued: {'identifier': 'woodland_navigation', 'dependencies': OrderedDict()}
+[0.002112] (woodland_navigation) JobStarted: {'identifier': 'woodland_navigation'}
+[0.045526] (woodland_navigation) JobProgress: {'identifier': 'woodland_navigation', 'progress': 'cmake'}
+[0.050762] (woodland_navigation) JobProgress: {'identifier': 'woodland_navigation', 'progress': 'build'}
+[0.054774] (woodland_navigation) Command: {'cmd': ['/home/xavier/.local/bin/cmake', '--build', '/home/xavier/P7/build/woodland_navigation', '--', '-j8', '-l8'], 'cwd': '/home/xavier/P7/build/woodland_navigation', 'env': OrderedDict([('LESSOPEN', '| /usr/bin/lesspipe %s'), ('AUTO_LOCAL_ROUTING', 'false'), ('RUBBER_DUCK_AGENT', 'true'), ('COPILOT_EXP_COPILOT_CLI_EXECUTION_SUBAGENT', 'false'), ('AI_AGENT', 'github_copilot_vscode_agent'), ('USER', 'xavier'), ('SSH_CLIENT', '192.168.0.103 45572 22'), ('XDG_SESSION_TYPE', 'tty'), ('GIT_ASKPASS', ''), ('SHLVL', '1'), ('LD_LIBRARY_PATH', '/opt/ros/foxy/opt/yaml_cpp_vendor/lib:/opt/ros/foxy/opt/rviz_ogre_vendor/lib:/opt/ros/foxy/lib/aarch64-linux-gnu:/opt/ros/foxy/lib:/usr/local/cuda-11.4/lib64:'), ('MOTD_SHOWN', 'pam'), ('HOME', '/home/xavier'), ('GIT_CONFIG_COUNT', '3'), ('COPILOT_CLI_RUN_AS_NODE', '1'), ('ROS_PYTHON_VERSION', '3'), ('COPILOT_CLI', '1'), ('SSH_ASKPASS', ''), ('ANTHROPIC_ADVISOR', 'false'), ('VISUAL', 'nano'), ('DBUS_SESSION_BUS_ADDRESS', 'unix:path=/run/user/1000/bus'), ('COPILOT_HOME', '/home/xavier/.copilot'), ('GIT_OPTIONAL_LOCKS', '0'), ('GCM_INTERACTIVE', 'Never'), ('ROS_DISTRO', 'foxy'), ('LOGNAME', 'xavier'), ('_', '/usr/bin/colcon'), ('ROS_VERSION', '2'), ('SKILL_CHAR_BUDGET', '30000'), ('XDG_SESSION_CLASS', 'user'), ('XDG_SESSION_ID', '4'), ('WINML_LOCAL_MODELS', 'false'), ('ROS_LOCALHOST_ONLY', '0'), ('GIT_CONFIG_VALUE_0', 'explicit'), ('PATH', '/home/xavier/.local/bin:/opt/ros/foxy/bin:/usr/local/cuda-11.4/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin:/home/xavier/.vscode-server/cli/servers/Stable-c4453f8ea430795f941c1b2ff6c9321135a74a02/server/node_modules/@vscode/ripgrep-universal/bin/linux-arm64:/home/xavier/.vscode-server/cli/servers/Stable-c4453f8ea430795f941c1b2ff6c9321135a74a02/server/node_modules/@github/copilot-sdk-linux-arm64/ripgrep/bin/linux-arm64'), ('GIT_CONFIG_VALUE_1', 'never'), ('CLAUDE_CODE_DISABLE_PRECOMPACT_SKIP', '1'), ('GIT_CONFIG_VALUE_2', ''), ('XDG_RUNTIME_DIR', '/run/user/1000'), ('LANG', 'en_AG'), ('LS_COLORS', ''), ('AMENT_PREFIX_PATH', '/opt/ros/foxy'), ('COPILOT_AGENT_SESSION_ID', '19f8a4b3-2136-4082-9452-63ee8c84d0bb'), ('SHELL', '/bin/bash'), ('COPILOT_RUNTIME_PROCESS_FILE_LOGGING', '1'), ('GIT_TERMINAL_PROMPT', '0'), ('GIT_CONFIG_KEY_0', 'safe.bareRepository'), ('LESSCLOSE', '/usr/bin/lesspipe %s %s'), ('GIT_CONFIG_KEY_1', 'credential.interactive'), ('GIT_CONFIG_KEY_2', 'core.fsmonitor'), ('COPILOT_MCP_APPS', 'true'), ('PWD', '/home/xavier/P7/build/woodland_navigation'), ('AUTO_APPROVAL', 'true'), ('LC_ALL', 'en_US.UTF-8'), ('SSH_CONNECTION', '192.168.0.103 45572 192.168.0.101 22'), ('XDG_DATA_DIRS', '/usr/local/share:/usr/share:/var/lib/snapd/desktop'), ('COPILOT_ENABLE_BUILTIN_GITHUB_MCP', 'true'), ('PYTHONPATH', '/opt/ros/foxy/lib/python3.8/site-packages'), ('COPILOT_EXP_COPILOT_CLI_EXECUTION_SUBAGENT_MODEL', 'gpt-5.6-luna'), ('COLCON', '1'), ('COPILOT_CLI_ENABLED_FEATURE_FLAGS', 'SHELL_SPAWN_BACKEND,DYNAMIC_AUTO_TIERS'), ('EDITOR', 'nano'), ('CMAKE_PREFIX_PATH', '/opt/ros/foxy')]), 'shell': False}
+[0.098256] (-) TimerEvent: {}
+[0.198728] (-) TimerEvent: {}
+[0.299259] (-) TimerEvent: {}
+[0.363724] (woodland_navigation) StderrLine: {'line': b'CMake Warning (deprecated) at CMakeLists.txt:1 (cmake_minimum_required):\n'}
+[0.364803] (woodland_navigation) StderrLine: {'line': b'  Compatibility with CMake < 3.10 will be removed from a future version of\n'}
+[0.365352] (woodland_navigation) StderrLine: {'line': b'  CMake.\n'}
+[0.365831] (woodland_navigation) StderrLine: {'line': b'\n'}
+[0.366211] (woodland_navigation) StderrLine: {'line': b'  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax\n'}
+[0.366656] (woodland_navigation) StderrLine: {'line': b'  to tell CMake that the project requires at least <min> but has been updated\n'}
+[0.367018] (woodland_navigation) StderrLine: {'line': b'  to work with policies introduced by <max> or earlier.\n'}
+[0.367449] (woodland_navigation) StderrLine: {'line': b'This warning is for project developers.  Use -Wno-author or -Wno-deprecated\n'}
+[0.367821] (woodland_navigation) StderrLine: {'line': b'to suppress it.\n'}
+[0.368197] (woodland_navigation) StderrLine: {'line': b'\n'}
+[0.399480] (-) TimerEvent: {}
+[0.413806] (woodland_navigation) StdoutLine: {'line': b'-- Found ament_cmake: 0.9.12 (/opt/ros/foxy/share/ament_cmake/cmake)\n'}
+[0.427545] (woodland_navigation) StderrLine: {'line': b'CMake Warning (policy) at /opt/ros/foxy/share/ament_cmake_core/cmake/core/python.cmake:22 (find_package):\n'}
+[0.428618] (woodland_navigation) StderrLine: {'line': b'  Policy CMP0148 is not set: The FindPythonInterp and FindPythonLibs modules\n'}
+[0.429232] (woodland_navigation) StderrLine: {'line': b'  are removed.  Run "cmake --help-policy CMP0148" for policy details.  Use\n'}
+[0.429632] (woodland_navigation) StderrLine: {'line': b'  the cmake_policy command to set the policy and suppress this warning.\n'}
+[0.429979] (woodland_navigation) StderrLine: {'line': b'Call Stack (most recent call first):\n'}
+[0.430327] (woodland_navigation) StderrLine: {'line': b'  /opt/ros/foxy/share/ament_cmake_core/cmake/core/all.cmake:53 (include)\n'}
+[0.430642] (woodland_navigation) StderrLine: {'line': b'  /opt/ros/foxy/share/ament_cmake_core/cmake/ament_cmake_core-extras.cmake:17 (include)\n'}
+[0.430976] (woodland_navigation) StderrLine: {'line': b'  /opt/ros/foxy/share/ament_cmake_core/cmake/ament_cmake_coreConfig.cmake:41 (include)\n'}
+[0.431292] (woodland_navigation) StderrLine: {'line': b'  /opt/ros/foxy/share/ament_cmake/cmake/ament_cmake_export_dependencies-extras.cmake:15 (find_package)\n'}
+[0.431611] (woodland_navigation) StderrLine: {'line': b'  /opt/ros/foxy/share/ament_cmake/cmake/ament_cmakeConfig.cmake:41 (include)\n'}
+[0.432834] (woodland_navigation) StderrLine: {'line': b'  CMakeLists.txt:9 (find_package)\n'}
+[0.433274] (woodland_navigation) StderrLine: {'line': b'This warning is for project developers.  Use -Wno-author or -Wno-policy to\n'}
+[0.433647] (woodland_navigation) StderrLine: {'line': b'suppress it.\n'}
+[0.434121] (woodland_navigation) StderrLine: {'line': b'\n'}
+[0.499676] (-) TimerEvent: {}
+[0.553500] (woodland_navigation) StdoutLine: {'line': b'-- Found PythonInterp: /usr/bin/python3 (found suitable version "3.8.10", minimum required is "3")\n'}
+[0.554532] (woodland_navigation) StdoutLine: {'line': b'-- Using PYTHON_EXECUTABLE: /usr/bin/python3\n'}
+[0.599854] (-) TimerEvent: {}
+[0.700439] (-) TimerEvent: {}
+[0.801070] (-) TimerEvent: {}
+[0.901520] (-) TimerEvent: {}
+[1.001965] (-) TimerEvent: {}
+[1.102429] (-) TimerEvent: {}
+[1.202911] (-) TimerEvent: {}
+[1.303405] (-) TimerEvent: {}
+[1.315610] (woodland_navigation) StdoutLine: {'line': b'-- Override CMake install command with custom implementation using symlinks instead of copying resources\n'}
+[1.403742] (-) TimerEvent: {}
+[1.405009] (woodland_navigation) StdoutLine: {'line': b'-- Found rclcpp: 2.4.3 (/opt/ros/foxy/share/rclcpp/cmake)\n'}
+[1.503950] (-) TimerEvent: {}
+[1.604436] (-) TimerEvent: {}
+[1.610292] (woodland_navigation) StdoutLine: {'line': b'-- Using all available rosidl_typesupport_c: rosidl_typesupport_fastrtps_c;rosidl_typesupport_introspection_c\n'}
+[1.634090] (woodland_navigation) StdoutLine: {'line': b'-- Found rosidl_adapter: 1.3.1 (/opt/ros/foxy/share/rosidl_adapter/cmake)\n'}
+[1.704641] (-) TimerEvent: {}
+[1.805170] (-) TimerEvent: {}
+[1.905748] (-) TimerEvent: {}
+[2.006223] (-) TimerEvent: {}
+[2.106735] (-) TimerEvent: {}
+[2.207289] (-) TimerEvent: {}
+[2.269295] (woodland_navigation) StdoutLine: {'line': b'-- Using all available rosidl_typesupport_cpp: rosidl_typesupport_fastrtps_cpp;rosidl_typesupport_introspection_cpp\n'}
+[2.307527] (-) TimerEvent: {}
+[2.408822] (-) TimerEvent: {}
+[2.509316] (-) TimerEvent: {}
+[2.517879] (woodland_navigation) StdoutLine: {'line': b'-- Found rmw_implementation_cmake: 1.0.4 (/opt/ros/foxy/share/rmw_implementation_cmake/cmake)\n'}
+[2.528182] (woodland_navigation) StdoutLine: {'line': b"-- Using RMW implementation 'rmw_fastrtps_cpp' as default\n"}
+[2.609521] (-) TimerEvent: {}
+[2.710024] (-) TimerEvent: {}
+[2.810469] (-) TimerEvent: {}
+[2.911057] (-) TimerEvent: {}
+[3.011618] (-) TimerEvent: {}
+[3.090475] (woodland_navigation) StdoutLine: {'line': b'-- Found rosidl_default_generators: 1.0.1 (/opt/ros/foxy/share/rosidl_default_generators/cmake)\n'}
+[3.111753] (-) TimerEvent: {}
+[3.133769] (woodland_navigation) StdoutLine: {'line': b'-- Found sensor_msgs: 2.0.5 (/opt/ros/foxy/share/sensor_msgs/cmake)\n'}
+[3.211982] (-) TimerEvent: {}
+[3.312439] (-) TimerEvent: {}
+[3.413040] (-) TimerEvent: {}
+[3.490443] (woodland_navigation) StdoutLine: {'line': b'-- Found nav_msgs: 2.0.5 (/opt/ros/foxy/share/nav_msgs/cmake)\n'}
+[3.513231] (-) TimerEvent: {}
+[3.613686] (-) TimerEvent: {}
+[3.714741] (woodland_navigation) StdoutLine: {'line': b'-- Found tf2_ros: 0.13.14 (/opt/ros/foxy/share/tf2_ros/cmake)\n'}
+[3.715382] (-) TimerEvent: {}
+[3.815685] (-) TimerEvent: {}
+[3.916188] (-) TimerEvent: {}
+[4.016722] (-) TimerEvent: {}
+[4.117319] (-) TimerEvent: {}
+[4.217831] (-) TimerEvent: {}
+[4.318313] (-) TimerEvent: {}
+[4.418876] (-) TimerEvent: {}
+[4.519491] (-) TimerEvent: {}
+[4.620003] (-) TimerEvent: {}
+[4.673889] (woodland_navigation) StderrLine: {'line': b'CMake Warning (policy) at /opt/ros/foxy/share/rosidl_adapter/cmake/rosidl_adapt_interfaces.cmake:40 (find_package):\n'}
+[4.674657] (woodland_navigation) StderrLine: {'line': b'  Policy CMP0148 is not set: The FindPythonInterp and FindPythonLibs modules\n'}
+[4.675096] (woodland_navigation) StderrLine: {'line': b'  are removed.  Run "cmake --help-policy CMP0148" for policy details.  Use\n'}
+[4.675607] (woodland_navigation) StderrLine: {'line': b'  the cmake_policy command to set the policy and suppress this warning.\n'}
+[4.675930] (woodland_navigation) StderrLine: {'line': b'Call Stack (most recent call first):\n'}
+[4.676286] (woodland_navigation) StderrLine: {'line': b'  /opt/ros/foxy/share/rosidl_cmake/cmake/rosidl_generate_interfaces.cmake:130 (rosidl_adapt_interfaces)\n'}
+[4.676601] (woodland_navigation) StderrLine: {'line': b'  CMakeLists.txt:21 (rosidl_generate_interfaces)\n'}
+[4.676978] (woodland_navigation) StderrLine: {'line': b'This warning is for project developers.  Use -Wno-author or -Wno-policy to\n'}
+[4.677304] (woodland_navigation) StderrLine: {'line': b'suppress it.\n'}
+[4.677630] (woodland_navigation) StderrLine: {'line': b'\n'}
+[4.720165] (-) TimerEvent: {}
+[4.774883] (woodland_navigation) StdoutLine: {'line': b'-- Found PythonInterp: /usr/bin/python3 (found version "3.8.10")\n'}
+[4.820338] (-) TimerEvent: {}
+[4.920853] (-) TimerEvent: {}
+[5.021304] (-) TimerEvent: {}
+[5.122199] (-) TimerEvent: {}
+[5.222613] (-) TimerEvent: {}
+[5.323071] (-) TimerEvent: {}
+[5.423649] (-) TimerEvent: {}
+[5.444490] (woodland_navigation) StdoutLine: {'line': b'-- Found ament_cmake_ros: 0.9.2 (/opt/ros/foxy/share/ament_cmake_ros/cmake)\n'}
+[5.523847] (-) TimerEvent: {}
+[5.624323] (-) TimerEvent: {}
+[5.724912] (-) TimerEvent: {}
+[5.825396] (-) TimerEvent: {}
+[5.925993] (-) TimerEvent: {}
+[6.026491] (-) TimerEvent: {}
+[6.126968] (-) TimerEvent: {}
+[6.210139] (woodland_navigation) StdoutLine: {'line': b'-- Using all available rosidl_typesupport_c: rosidl_typesupport_fastrtps_c;rosidl_typesupport_introspection_c\n'}
+[6.227203] (-) TimerEvent: {}
+[6.327778] (-) TimerEvent: {}
+[6.428300] (-) TimerEvent: {}
+[6.451243] (woodland_navigation) StdoutLine: {'line': b'-- Using all available rosidl_typesupport_cpp: rosidl_typesupport_fastrtps_cpp;rosidl_typesupport_introspection_cpp\n'}
+[6.464562] (woodland_navigation) StderrLine: {'line': b'CMake Warning (policy) at /opt/ros/foxy/share/rosidl_generator_py/cmake/rosidl_generator_py_generate_interfaces.cmake:20 (find_package):\n'}
+[6.465578] (woodland_navigation) StderrLine: {'line': b'  Policy CMP0148 is not set: The FindPythonInterp and FindPythonLibs modules\n'}
+[6.466008] (woodland_navigation) StderrLine: {'line': b'  are removed.  Run "cmake --help-policy CMP0148" for policy details.  Use\n'}
+[6.467548] (woodland_navigation) StderrLine: {'line': b'  the cmake_policy command to set the policy and suppress this warning.\n'}
+[6.467937] (woodland_navigation) StderrLine: {'line': b'Call Stack (most recent call first):\n'}
+[6.468260] (woodland_navigation) StderrLine: {'line': b'  /opt/ros/foxy/share/ament_cmake_core/cmake/core/ament_execute_extensions.cmake:48 (include)\n'}
+[6.468603] (woodland_navigation) StderrLine: {'line': b'  /opt/ros/foxy/share/rosidl_cmake/cmake/rosidl_generate_interfaces.cmake:286 (ament_execute_extensions)\n'}
+[6.469909] (woodland_navigation) StderrLine: {'line': b'  CMakeLists.txt:21 (rosidl_generate_interfaces)\n'}
+[6.470380] (woodland_navigation) StderrLine: {'line': b'This warning is for project developers.  Use -Wno-author or -Wno-policy to\n'}
+[6.470712] (woodland_navigation) StderrLine: {'line': b'suppress it.\n'}
+[6.471039] (woodland_navigation) StderrLine: {'line': b'\n'}
+[6.528863] (-) TimerEvent: {}
+[6.561783] (woodland_navigation) StdoutLine: {'line': b'-- Found PythonInterp: /usr/bin/python3 (found suitable version "3.8.10", minimum required is "3.5")\n'}
+[6.567407] (woodland_navigation) StdoutLine: {'line': b'-- Found python_cmake_module: 0.8.1 (/opt/ros/foxy/share/python_cmake_module/cmake)\n'}
+[6.574065] (woodland_navigation) StderrLine: {'line': b'CMake Warning (policy) at /opt/ros/foxy/share/python_cmake_module/cmake/Modules/FindPythonExtra.cmake:45 (find_package):\n'}
+[6.575972] (woodland_navigation) StderrLine: {'line': b'  Policy CMP0148 is not set: The FindPythonInterp and FindPythonLibs modules\n'}
+[6.579384] (woodland_navigation) StderrLine: {'line': b'  are removed.  Run "cmake --help-policy CMP0148" for policy details.  Use\n'}
+[6.580258] (woodland_navigation) StderrLine: {'line': b'  the cmake_policy command to set the policy and suppress this warning.\n'}
+[6.582017] (woodland_navigation) StderrLine: {'line': b'Call Stack (most recent call first):\n'}
+[6.585454] (woodland_navigation) StderrLine: {'line': b'  /opt/ros/foxy/share/rosidl_generator_py/cmake/rosidl_generator_py_generate_interfaces.cmake:23 (find_package)\n'}
+[6.586922] (woodland_navigation) StderrLine: {'line': b'  /opt/ros/foxy/share/ament_cmake_core/cmake/core/ament_execute_extensions.cmake:48 (include)\n'}
+[6.587962] (woodland_navigation) StderrLine: {'line': b'  /opt/ros/foxy/share/rosidl_cmake/cmake/rosidl_generate_interfaces.cmake:286 (ament_execute_extensions)\n'}
+[6.589146] (woodland_navigation) StderrLine: {'line': b'  CMakeLists.txt:21 (rosidl_generate_interfaces)\n'}
+[6.589716] (woodland_navigation) StderrLine: {'line': b'This warning is for project developers.  Use -Wno-author or -Wno-policy to\n'}
+[6.590507] (woodland_navigation) StderrLine: {'line': b'suppress it.\n'}
+[6.590845] (woodland_navigation) StderrLine: {'line': b'\n'}
+[6.628943] (-) TimerEvent: {}
+[6.673500] (woodland_navigation) StderrLine: {'line': b'CMake Warning (policy) at /opt/ros/foxy/share/python_cmake_module/cmake/Modules/FindPythonExtra.cmake:133 (find_package):\n'}
+[6.674253] (woodland_navigation) StderrLine: {'line': b'  Policy CMP0148 is not set: The FindPythonInterp and FindPythonLibs modules\n'}
+[6.674772] (woodland_navigation) StderrLine: {'line': b'  are removed.  Run "cmake --help-policy CMP0148" for policy details.  Use\n'}
+[6.675157] (woodland_navigation) StderrLine: {'line': b'  the cmake_policy command to set the policy and suppress this warning.\n'}
+[6.675542] (woodland_navigation) StderrLine: {'line': b'Call Stack (most recent call first):\n'}
+[6.676030] (woodland_navigation) StderrLine: {'line': b'  /opt/ros/foxy/share/rosidl_generator_py/cmake/rosidl_generator_py_generate_interfaces.cmake:23 (find_package)\n'}
+[6.676376] (woodland_navigation) StderrLine: {'line': b'  /opt/ros/foxy/share/ament_cmake_core/cmake/core/ament_execute_extensions.cmake:48 (include)\n'}
+[6.676945] (woodland_navigation) StderrLine: {'line': b'  /opt/ros/foxy/share/rosidl_cmake/cmake/rosidl_generate_interfaces.cmake:286 (ament_execute_extensions)\n'}
+[6.677305] (woodland_navigation) StderrLine: {'line': b'  CMakeLists.txt:21 (rosidl_generate_interfaces)\n'}
+[6.677605] (woodland_navigation) StderrLine: {'line': b'This warning is for project developers.  Use -Wno-author or -Wno-policy to\n'}
+[6.678892] (woodland_navigation) StderrLine: {'line': b'suppress it.\n'}
+[6.679287] (woodland_navigation) StderrLine: {'line': b'\n'}
+[6.690856] (woodland_navigation) StdoutLine: {'line': b'-- Using PYTHON_EXECUTABLE: /usr/bin/python3\n'}
+[6.691560] (woodland_navigation) StdoutLine: {'line': b'-- Using PYTHON_INCLUDE_DIRS: /usr/include/python3.8\n'}
+[6.691975] (woodland_navigation) StdoutLine: {'line': b'-- Using PYTHON_LIBRARIES: /usr/lib/aarch64-linux-gnu/libpython3.8.so\n'}
+[6.729125] (-) TimerEvent: {}
+[6.829586] (-) TimerEvent: {}
+[6.930081] (-) TimerEvent: {}
+[6.967381] (woodland_navigation) StdoutLine: {'line': b'-- Configuring done (6.6s)\n'}
+[7.030323] (-) TimerEvent: {}
+[7.130919] (-) TimerEvent: {}
+[7.231540] (-) TimerEvent: {}
+[7.332040] (-) TimerEvent: {}
+[7.432591] (-) TimerEvent: {}
+[7.471471] (woodland_navigation) StdoutLine: {'line': b'-- Generating done (0.5s)\n'}
+[7.532843] (-) TimerEvent: {}
+[7.633301] (-) TimerEvent: {}
+[7.733758] (-) TimerEvent: {}
+[7.758316] (woodland_navigation) StdoutLine: {'line': b'-- Build files have been written to: /home/xavier/P7/build/woodland_navigation\n'}
+[7.833966] (-) TimerEvent: {}
+[7.847151] (woodland_navigation) StdoutLine: {'line': b'[  2%] Generating C code for ROS interfaces\n'}
+[7.873273] (woodland_navigation) StdoutLine: {'line': b'[  4%] Generating C++ code for ROS interfaces\n'}
+[7.934133] (-) TimerEvent: {}
+[8.034571] (-) TimerEvent: {}
+[8.057278] (woodland_navigation) StdoutLine: {'line': b'[  9%] Built target kalman_fusion_node\n'}
+[8.134763] (-) TimerEvent: {}
+[8.235222] (-) TimerEvent: {}
+[8.305641] (woodland_navigation) StdoutLine: {'line': b'[ 13%] Built target imu_calibration_node\n'}
+[8.335395] (-) TimerEvent: {}
+[8.435901] (-) TimerEvent: {}
+[8.536436] (-) TimerEvent: {}
+[8.637033] (-) TimerEvent: {}
+[8.737871] (-) TimerEvent: {}
+[8.838355] (-) TimerEvent: {}
+[8.938782] (-) TimerEvent: {}
+[9.039260] (-) TimerEvent: {}
+[9.126294] (woodland_navigation) StdoutLine: {'line': b'[ 16%] Building C object CMakeFiles/woodland_navigation__rosidl_generator_c.dir/rosidl_generator_c/woodland_navigation/msg/detail/feature_keypoints__functions.c.o\n'}
+[9.127065] (woodland_navigation) StdoutLine: {'line': b'[ 16%] Built target woodland_navigation__cpp\n'}
+[9.140513] (-) TimerEvent: {}
+[9.241075] (-) TimerEvent: {}
+[9.341599] (-) TimerEvent: {}
+[9.442115] (-) TimerEvent: {}
+[9.497152] (woodland_navigation) StdoutLine: {'line': b'[ 18%] Linking C shared library libwoodland_navigation__rosidl_generator_c.so\n'}
+[9.542341] (-) TimerEvent: {}
+[9.642881] (-) TimerEvent: {}
+[9.657948] (woodland_navigation) StdoutLine: {'line': b'[ 18%] Built target woodland_navigation__rosidl_generator_c\n'}
+[9.682657] (woodland_navigation) StdoutLine: {'line': b'[ 20%] Generating C++ introspection for ROS interfaces\n'}
+[9.743043] (-) TimerEvent: {}
+[9.843463] (-) TimerEvent: {}
+[9.943892] (-) TimerEvent: {}
+[10.044459] (-) TimerEvent: {}
+[10.144911] (-) TimerEvent: {}
+[10.245360] (-) TimerEvent: {}
+[10.346074] (-) TimerEvent: {}
+[10.446581] (-) TimerEvent: {}
+[10.547137] (-) TimerEvent: {}
+[10.647555] (-) TimerEvent: {}
+[10.748030] (-) TimerEvent: {}
+[10.848542] (-) TimerEvent: {}
+[10.860614] (woodland_navigation) StdoutLine: {'line': b'[ 23%] Building CXX object CMakeFiles/woodland_navigation__rosidl_typesupport_introspection_cpp.dir/rosidl_typesupport_introspection_cpp/woodland_navigation/msg/detail/feature_keypoints__type_support.cpp.o\n'}
+[10.948814] (-) TimerEvent: {}
+[11.049390] (-) TimerEvent: {}
+[11.149943] (-) TimerEvent: {}
+[11.250432] (-) TimerEvent: {}
+[11.350975] (-) TimerEvent: {}
+[11.451471] (-) TimerEvent: {}
+[11.556001] (-) TimerEvent: {}
+[11.656516] (-) TimerEvent: {}
+[11.757116] (-) TimerEvent: {}
+[11.857634] (-) TimerEvent: {}
+[11.958469] (-) TimerEvent: {}
+[12.058990] (-) TimerEvent: {}
+[12.159535] (-) TimerEvent: {}
+[12.260064] (-) TimerEvent: {}
+[12.360705] (-) TimerEvent: {}
+[12.461340] (-) TimerEvent: {}
+[12.561934] (-) TimerEvent: {}
+[12.662429] (-) TimerEvent: {}
+[12.762959] (-) TimerEvent: {}
+[12.769215] (woodland_navigation) StdoutLine: {'line': b'[ 25%] Linking CXX shared library libwoodland_navigation__rosidl_typesupport_introspection_cpp.so\n'}
+[12.863183] (-) TimerEvent: {}
+[12.963768] (-) TimerEvent: {}
+[13.035890] (woodland_navigation) StdoutLine: {'line': b'[ 25%] Built target woodland_navigation__rosidl_typesupport_introspection_cpp\n'}
+[13.059523] (woodland_navigation) StdoutLine: {'line': b'[ 27%] Generating C type support dispatch for ROS interfaces\n'}
+[13.064110] (-) TimerEvent: {}
+[13.165107] (-) TimerEvent: {}
+[13.265589] (-) TimerEvent: {}
+[13.366100] (-) TimerEvent: {}
+[13.466650] (-) TimerEvent: {}
+[13.567115] (-) TimerEvent: {}
+[13.667548] (-) TimerEvent: {}
+[13.768231] (-) TimerEvent: {}
+[13.868647] (-) TimerEvent: {}
+[13.969279] (-) TimerEvent: {}
+[14.024666] (woodland_navigation) StdoutLine: {'line': b'[ 30%] Building CXX object CMakeFiles/woodland_navigation__rosidl_typesupport_c.dir/rosidl_typesupport_c/woodland_navigation/msg/feature_keypoints__type_support.cpp.o\n'}
+[14.069441] (-) TimerEvent: {}
+[14.170271] (-) TimerEvent: {}
+[14.185922] (woodland_navigation) StdoutLine: {'line': b'[ 32%] Linking CXX shared library libwoodland_navigation__rosidl_typesupport_c.so\n'}
+[14.271033] (-) TimerEvent: {}
+[14.357966] (woodland_navigation) StdoutLine: {'line': b'[ 32%] Built target woodland_navigation__rosidl_typesupport_c\n'}
+[14.371330] (-) TimerEvent: {}
+[14.383119] (woodland_navigation) StdoutLine: {'line': b'[ 34%] Generating C introspection for ROS interfaces\n'}
+[14.471473] (-) TimerEvent: {}
+[14.571883] (-) TimerEvent: {}
+[14.672297] (-) TimerEvent: {}
+[14.772727] (-) TimerEvent: {}
+[14.873202] (-) TimerEvent: {}
+[14.973687] (-) TimerEvent: {}
+[15.074167] (-) TimerEvent: {}
+[15.174708] (-) TimerEvent: {}
+[15.275158] (-) TimerEvent: {}
+[15.375574] (-) TimerEvent: {}
+[15.476019] (-) TimerEvent: {}
+[15.566918] (woodland_navigation) StdoutLine: {'line': b'[ 37%] Building C object CMakeFiles/woodland_navigation__rosidl_typesupport_introspection_c.dir/rosidl_typesupport_introspection_c/woodland_navigation/msg/detail/feature_keypoints__type_support.c.o\n'}
+[15.576241] (-) TimerEvent: {}
+[15.676709] (-) TimerEvent: {}
+[15.752710] (woodland_navigation) StdoutLine: {'line': b'[ 39%] Linking C shared library libwoodland_navigation__rosidl_typesupport_introspection_c.so\n'}
+[15.776975] (-) TimerEvent: {}
+[15.877495] (-) TimerEvent: {}
+[15.880453] (woodland_navigation) StdoutLine: {'line': b'[ 39%] Built target woodland_navigation__rosidl_typesupport_introspection_c\n'}
+[15.908383] (woodland_navigation) StdoutLine: {'line': b'[ 41%] Generating C++ type support for eProsima Fast-RTPS\n'}
+[15.977683] (-) TimerEvent: {}
+[16.079224] (-) TimerEvent: {}
+[16.179674] (-) TimerEvent: {}
+[16.280170] (-) TimerEvent: {}
+[16.380630] (-) TimerEvent: {}
+[16.481123] (-) TimerEvent: {}
+[16.581858] (-) TimerEvent: {}
+[16.682475] (-) TimerEvent: {}
+[16.782932] (-) TimerEvent: {}
+[16.883582] (-) TimerEvent: {}
+[16.930275] (woodland_navigation) StdoutLine: {'line': b'[ 44%] Building CXX object CMakeFiles/woodland_navigation__rosidl_typesupport_fastrtps_cpp.dir/rosidl_typesupport_fastrtps_cpp/woodland_navigation/msg/detail/dds_fastrtps/feature_keypoints__type_support.cpp.o\n'}
+[16.983794] (-) TimerEvent: {}
+[17.084342] (-) TimerEvent: {}
+[17.184953] (-) TimerEvent: {}
+[17.285451] (-) TimerEvent: {}
+[17.385964] (-) TimerEvent: {}
+[17.486430] (-) TimerEvent: {}
+[17.586943] (-) TimerEvent: {}
+[17.687450] (-) TimerEvent: {}
+[17.788086] (-) TimerEvent: {}
+[17.888618] (-) TimerEvent: {}
+[17.989143] (-) TimerEvent: {}
+[18.089582] (-) TimerEvent: {}
+[18.190061] (-) TimerEvent: {}
+[18.290506] (-) TimerEvent: {}
+[18.390950] (-) TimerEvent: {}
+[18.491441] (-) TimerEvent: {}
+[18.591974] (-) TimerEvent: {}
+[18.692415] (-) TimerEvent: {}
+[18.792916] (-) TimerEvent: {}
+[18.893355] (-) TimerEvent: {}
+[18.993823] (-) TimerEvent: {}
+[19.094270] (-) TimerEvent: {}
+[19.194676] (-) TimerEvent: {}
+[19.240898] (woodland_navigation) StdoutLine: {'line': b'[ 46%] Linking CXX shared library libwoodland_navigation__rosidl_typesupport_fastrtps_cpp.so\n'}
+[19.295174] (-) TimerEvent: {}
+[19.395687] (-) TimerEvent: {}
+[19.496386] (-) TimerEvent: {}
+[19.566881] (woodland_navigation) StdoutLine: {'line': b'[ 46%] Built target woodland_navigation__rosidl_typesupport_fastrtps_cpp\n'}
+[19.597922] (woodland_navigation) StdoutLine: {'line': b'[ 48%] Generating C++ type support dispatch for ROS interfaces\n'}
+[19.599244] (-) TimerEvent: {}
+[19.699958] (-) TimerEvent: {}
+[19.800458] (-) TimerEvent: {}
+[19.901012] (-) TimerEvent: {}
+[20.001561] (-) TimerEvent: {}
+[20.101978] (-) TimerEvent: {}
+[20.202499] (-) TimerEvent: {}
+[20.302946] (-) TimerEvent: {}
+[20.403377] (-) TimerEvent: {}
+[20.504051] (-) TimerEvent: {}
+[20.536853] (woodland_navigation) StdoutLine: {'line': b'[ 51%] Building CXX object CMakeFiles/woodland_navigation__rosidl_typesupport_cpp.dir/rosidl_typesupport_cpp/woodland_navigation/msg/feature_keypoints__type_support.cpp.o\n'}
+[20.604207] (-) TimerEvent: {}
+[20.704670] (-) TimerEvent: {}
+[20.805174] (-) TimerEvent: {}
+[20.906974] (-) TimerEvent: {}
+[21.007435] (-) TimerEvent: {}
+[21.108298] (-) TimerEvent: {}
+[21.208889] (-) TimerEvent: {}
+[21.309355] (-) TimerEvent: {}
+[21.409845] (-) TimerEvent: {}
+[21.510337] (-) TimerEvent: {}
+[21.610775] (-) TimerEvent: {}
+[21.711402] (-) TimerEvent: {}
+[21.811870] (-) TimerEvent: {}
+[21.912330] (-) TimerEvent: {}
+[21.964085] (woodland_navigation) StdoutLine: {'line': b'[ 53%] Linking CXX shared library libwoodland_navigation__rosidl_typesupport_cpp.so\n'}
+[22.012546] (-) TimerEvent: {}
+[22.104024] (woodland_navigation) StdoutLine: {'line': b'[ 53%] Built target woodland_navigation__rosidl_typesupport_cpp\n'}
+[22.112791] (-) TimerEvent: {}
+[22.131610] (woodland_navigation) StdoutLine: {'line': b'[ 55%] Generating C type support for eProsima Fast-RTPS\n'}
+[22.212878] (-) TimerEvent: {}
+[22.313253] (-) TimerEvent: {}
+[22.413714] (-) TimerEvent: {}
+[22.514143] (-) TimerEvent: {}
+[22.614619] (-) TimerEvent: {}
+[22.715026] (-) TimerEvent: {}
+[22.815494] (-) TimerEvent: {}
+[22.915935] (-) TimerEvent: {}
+[23.016416] (-) TimerEvent: {}
+[23.116992] (-) TimerEvent: {}
+[23.176635] (woodland_navigation) StdoutLine: {'line': b'[ 58%] Building CXX object CMakeFiles/woodland_navigation__rosidl_typesupport_fastrtps_c.dir/rosidl_typesupport_fastrtps_c/woodland_navigation/msg/detail/feature_keypoints__type_support_c.cpp.o\n'}
+[23.217213] (-) TimerEvent: {}
+[23.317703] (-) TimerEvent: {}
+[23.418184] (-) TimerEvent: {}
+[23.518717] (-) TimerEvent: {}
+[23.619205] (-) TimerEvent: {}
+[23.719736] (-) TimerEvent: {}
+[23.820289] (-) TimerEvent: {}
+[23.920871] (-) TimerEvent: {}
+[24.021366] (-) TimerEvent: {}
+[24.121857] (-) TimerEvent: {}
+[24.222486] (-) TimerEvent: {}
+[24.323011] (-) TimerEvent: {}
+[24.423474] (-) TimerEvent: {}
+[24.523943] (-) TimerEvent: {}
+[24.624407] (-) TimerEvent: {}
+[24.724948] (-) TimerEvent: {}
+[24.825468] (-) TimerEvent: {}
+[24.850870] (woodland_navigation) StdoutLine: {'line': b'[ 60%] Linking CXX shared library libwoodland_navigation__rosidl_typesupport_fastrtps_c.so\n'}
+[24.927229] (-) TimerEvent: {}
+[25.027727] (-) TimerEvent: {}
+[25.128223] (-) TimerEvent: {}
+[25.192713] (woodland_navigation) StdoutLine: {'line': b'[ 60%] Built target woodland_navigation__rosidl_typesupport_fastrtps_c\n'}
+[25.228450] (-) TimerEvent: {}
+[25.328954] (-) TimerEvent: {}
+[25.333991] (woodland_navigation) StdoutLine: {'line': b'[ 65%] Built target imu_node\n'}
+[25.383097] (woodland_navigation) StdoutLine: {'line': b'[ 65%] Built target woodland_navigation\n'}
+[25.429228] (-) TimerEvent: {}
+[25.517795] (woodland_navigation) StdoutLine: {'line': b'[ 67%] Building CXX object CMakeFiles/arduino_base_controller.dir/modules/navigation/arduino_base_controller.cpp.o\n'}
+[25.529522] (-) TimerEvent: {}
+[25.630075] (-) TimerEvent: {}
+[25.730567] (-) TimerEvent: {}
+[25.831082] (-) TimerEvent: {}
+[25.931649] (-) TimerEvent: {}
+[26.032176] (-) TimerEvent: {}
+[26.132684] (-) TimerEvent: {}
+[26.233201] (-) TimerEvent: {}
+[26.333683] (-) TimerEvent: {}
+[26.434170] (-) TimerEvent: {}
+[26.534680] (-) TimerEvent: {}
+[26.635161] (-) TimerEvent: {}
+[26.735680] (-) TimerEvent: {}
+[26.836171] (-) TimerEvent: {}
+[26.936645] (-) TimerEvent: {}
+[27.037164] (-) TimerEvent: {}
+[27.137713] (-) TimerEvent: {}
+[27.238295] (-) TimerEvent: {}
+[27.338880] (-) TimerEvent: {}
+[27.441097] (-) TimerEvent: {}
+[27.541599] (-) TimerEvent: {}
+[27.642099] (-) TimerEvent: {}
+[27.742570] (-) TimerEvent: {}
+[27.843367] (-) TimerEvent: {}
+[27.943784] (-) TimerEvent: {}
+[28.044547] (-) TimerEvent: {}
+[28.145138] (-) TimerEvent: {}
+[28.246113] (-) TimerEvent: {}
+[28.346582] (-) TimerEvent: {}
+[28.447047] (-) TimerEvent: {}
+[28.547503] (-) TimerEvent: {}
+[28.648020] (-) TimerEvent: {}
+[28.748519] (-) TimerEvent: {}
+[28.849047] (-) TimerEvent: {}
+[28.949516] (-) TimerEvent: {}
+[29.050054] (-) TimerEvent: {}
+[29.150551] (-) TimerEvent: {}
+[29.251033] (-) TimerEvent: {}
+[29.351782] (-) TimerEvent: {}
+[29.452448] (-) TimerEvent: {}
+[29.552976] (-) TimerEvent: {}
+[29.653489] (-) TimerEvent: {}
+[29.753979] (-) TimerEvent: {}
+[29.854445] (-) TimerEvent: {}
+[29.954871] (-) TimerEvent: {}
+[30.055354] (-) TimerEvent: {}
+[30.155813] (-) TimerEvent: {}
+[30.256280] (-) TimerEvent: {}
+[30.356799] (-) TimerEvent: {}
+[30.457268] (-) TimerEvent: {}
+[30.557735] (-) TimerEvent: {}
+[30.658197] (-) TimerEvent: {}
+[30.758775] (-) TimerEvent: {}
+[30.859256] (-) TimerEvent: {}
+[30.959656] (-) TimerEvent: {}
+[31.060098] (-) TimerEvent: {}
+[31.160596] (-) TimerEvent: {}
+[31.261084] (-) TimerEvent: {}
+[31.362002] (-) TimerEvent: {}
+[31.462451] (-) TimerEvent: {}
+[31.562920] (-) TimerEvent: {}
+[31.663433] (-) TimerEvent: {}
+[31.763940] (-) TimerEvent: {}
+[31.864433] (-) TimerEvent: {}
+[31.965038] (-) TimerEvent: {}
+[32.065542] (-) TimerEvent: {}
+[32.166011] (-) TimerEvent: {}
+[32.266487] (-) TimerEvent: {}
+[32.366952] (-) TimerEvent: {}
+[32.467392] (-) TimerEvent: {}
+[32.567810] (-) TimerEvent: {}
+[32.668300] (-) TimerEvent: {}
+[32.768860] (-) TimerEvent: {}
+[32.869348] (-) TimerEvent: {}
+[32.969820] (-) TimerEvent: {}
+[33.070316] (-) TimerEvent: {}
+[33.170809] (-) TimerEvent: {}
+[33.271352] (-) TimerEvent: {}
+[33.371837] (-) TimerEvent: {}
+[33.472381] (-) TimerEvent: {}
+[33.573137] (-) TimerEvent: {}
+[33.673628] (-) TimerEvent: {}
+[33.774143] (-) TimerEvent: {}
+[33.874704] (-) TimerEvent: {}
+[33.975236] (-) TimerEvent: {}
+[34.075714] (-) TimerEvent: {}
+[34.176113] (-) TimerEvent: {}
+[34.276554] (-) TimerEvent: {}
+[34.377901] (-) TimerEvent: {}
+[34.478373] (-) TimerEvent: {}
+[34.578891] (-) TimerEvent: {}
+[34.679337] (-) TimerEvent: {}
+[34.779768] (-) TimerEvent: {}
+[34.880228] (-) TimerEvent: {}
+[34.980706] (-) TimerEvent: {}
+[35.081206] (-) TimerEvent: {}
+[35.181640] (-) TimerEvent: {}
+[35.282108] (-) TimerEvent: {}
+[35.382550] (-) TimerEvent: {}
+[35.482987] (-) TimerEvent: {}
+[35.583461] (-) TimerEvent: {}
+[35.683954] (-) TimerEvent: {}
+[35.784379] (-) TimerEvent: {}
+[35.884909] (-) TimerEvent: {}
+[35.985421] (-) TimerEvent: {}
+[36.085864] (-) TimerEvent: {}
+[36.186368] (-) TimerEvent: {}
+[36.286820] (-) TimerEvent: {}
+[36.387417] (-) TimerEvent: {}
+[36.487870] (-) TimerEvent: {}
+[36.588329] (-) TimerEvent: {}
+[36.688883] (-) TimerEvent: {}
+[36.789342] (-) TimerEvent: {}
+[36.889780] (-) TimerEvent: {}
+[36.990186] (-) TimerEvent: {}
+[37.090651] (-) TimerEvent: {}
+[37.191288] (-) TimerEvent: {}
+[37.291725] (-) TimerEvent: {}
+[37.392199] (-) TimerEvent: {}
+[37.492624] (-) TimerEvent: {}
+[37.593117] (-) TimerEvent: {}
+[37.693627] (-) TimerEvent: {}
+[37.794886] (-) TimerEvent: {}
+[37.895412] (-) TimerEvent: {}
+[37.995954] (-) TimerEvent: {}
+[38.096543] (-) TimerEvent: {}
+[38.197136] (-) TimerEvent: {}
+[38.297596] (-) TimerEvent: {}
+[38.398144] (-) TimerEvent: {}
+[38.498623] (-) TimerEvent: {}
+[38.599169] (-) TimerEvent: {}
+[38.699671] (-) TimerEvent: {}
+[38.800242] (-) TimerEvent: {}
+[38.900832] (-) TimerEvent: {}
+[39.001316] (-) TimerEvent: {}
+[39.101772] (-) TimerEvent: {}
+[39.202241] (-) TimerEvent: {}
+[39.302784] (-) TimerEvent: {}
+[39.403259] (-) TimerEvent: {}
+[39.503749] (-) TimerEvent: {}
+[39.604199] (-) TimerEvent: {}
+[39.704641] (-) TimerEvent: {}
+[39.805110] (-) TimerEvent: {}
+[39.905561] (-) TimerEvent: {}
+[40.005999] (-) TimerEvent: {}
+[40.106481] (-) TimerEvent: {}
+[40.206974] (-) TimerEvent: {}
+[40.307446] (-) TimerEvent: {}
+[40.408019] (-) TimerEvent: {}
+[40.508530] (-) TimerEvent: {}
+[40.609042] (-) TimerEvent: {}
+[40.709514] (-) TimerEvent: {}
+[40.810029] (-) TimerEvent: {}
+[40.910486] (-) TimerEvent: {}
+[41.010940] (-) TimerEvent: {}
+[41.111415] (-) TimerEvent: {}
+[41.211825] (-) TimerEvent: {}
+[41.312319] (-) TimerEvent: {}
+[41.412870] (-) TimerEvent: {}
+[41.513336] (-) TimerEvent: {}
+[41.613818] (-) TimerEvent: {}
+[41.714232] (-) TimerEvent: {}
+[41.814707] (-) TimerEvent: {}
+[41.915182] (-) TimerEvent: {}
+[42.015688] (-) TimerEvent: {}
+[42.116188] (-) TimerEvent: {}
+[42.216699] (-) TimerEvent: {}
+[42.317213] (-) TimerEvent: {}
+[42.417705] (-) TimerEvent: {}
+[42.518235] (-) TimerEvent: {}
+[42.618695] (-) TimerEvent: {}
+[42.719161] (-) TimerEvent: {}
+[42.819769] (-) TimerEvent: {}
+[42.920242] (-) TimerEvent: {}
+[43.020859] (-) TimerEvent: {}
+[43.121409] (-) TimerEvent: {}
+[43.221883] (-) TimerEvent: {}
+[43.322301] (-) TimerEvent: {}
+[43.422832] (-) TimerEvent: {}
+[43.524311] (-) TimerEvent: {}
+[43.625459] (-) TimerEvent: {}
+[43.726042] (-) TimerEvent: {}
+[43.826493] (-) TimerEvent: {}
+[43.926967] (-) TimerEvent: {}
+[44.027478] (-) TimerEvent: {}
+[44.127971] (-) TimerEvent: {}
+[44.228453] (-) TimerEvent: {}
+[44.328947] (-) TimerEvent: {}
+[44.429486] (-) TimerEvent: {}
+[44.529985] (-) TimerEvent: {}
+[44.630498] (-) TimerEvent: {}
+[44.730984] (-) TimerEvent: {}
+[44.831494] (-) TimerEvent: {}
+[44.931963] (-) TimerEvent: {}
+[45.032434] (-) TimerEvent: {}
+[45.133006] (-) TimerEvent: {}
+[45.233457] (-) TimerEvent: {}
+[45.334056] (-) TimerEvent: {}
+[45.434564] (-) TimerEvent: {}
+[45.535099] (-) TimerEvent: {}
+[45.635628] (-) TimerEvent: {}
+[45.736086] (-) TimerEvent: {}
+[45.836568] (-) TimerEvent: {}
+[45.937137] (-) TimerEvent: {}
+[46.037771] (-) TimerEvent: {}
+[46.138252] (-) TimerEvent: {}
+[46.187281] (woodland_navigation) StdoutLine: {'line': b'[ 69%] Linking CXX executable arduino_base_controller\n'}
+[46.238475] (-) TimerEvent: {}
+[46.338921] (-) TimerEvent: {}
+[46.439636] (-) TimerEvent: {}
+[46.540066] (-) TimerEvent: {}
+[46.640551] (-) TimerEvent: {}
+[46.741141] (-) TimerEvent: {}
+[46.841642] (-) TimerEvent: {}
+[46.942187] (-) TimerEvent: {}
+[47.042686] (-) TimerEvent: {}
+[47.143161] (-) TimerEvent: {}
+[47.181694] (woodland_navigation) StdoutLine: {'line': b'[ 69%] Built target arduino_base_controller\n'}
+[47.243377] (-) TimerEvent: {}
+[47.270644] (woodland_navigation) StdoutLine: {'line': b'[ 72%] Generating Python code for ROS interfaces\n'}
+[47.343548] (-) TimerEvent: {}
+[47.349378] (woodland_navigation) StdoutLine: {'line': b'[ 74%] Building CXX object CMakeFiles/motion_estimation_node.dir/modules/motion_estimation/motion_estimation.cpp.o\n'}
+[47.361447] (woodland_navigation) StdoutLine: {'line': b'[ 76%] Building CXX object CMakeFiles/zed_sdk.dir/modules/feature_extraction/feature_extracion_sdk.cpp.o\n'}
+[47.443735] (-) TimerEvent: {}
+[47.544194] (-) TimerEvent: {}
+[47.644625] (-) TimerEvent: {}
+[47.745209] (-) TimerEvent: {}
+[47.845647] (-) TimerEvent: {}
+[47.946350] (-) TimerEvent: {}
+[48.046839] (-) TimerEvent: {}
+[48.147238] (-) TimerEvent: {}
+[48.247730] (-) TimerEvent: {}
+[48.348236] (-) TimerEvent: {}
+[48.448635] (-) TimerEvent: {}
+[48.549160] (-) TimerEvent: {}
+[48.649951] (-) TimerEvent: {}
+[48.750406] (-) TimerEvent: {}
+[48.850885] (-) TimerEvent: {}
+[48.951408] (-) TimerEvent: {}
+[49.051792] (-) TimerEvent: {}
+[49.152308] (-) TimerEvent: {}
+[49.252870] (-) TimerEvent: {}
+[49.263005] (woodland_navigation) StdoutLine: {'line': b'[ 76%] Built target woodland_navigation__py\n'}
+[49.353270] (-) TimerEvent: {}
+[49.447929] (woodland_navigation) StdoutLine: {'line': b'[ 79%] Building C object CMakeFiles/woodland_navigation__python.dir/rosidl_generator_py/woodland_navigation/msg/_feature_keypoints_s.c.o\n'}
+[49.453486] (-) TimerEvent: {}
+[49.553951] (-) TimerEvent: {}
+[49.655782] (-) TimerEvent: {}
+[49.756262] (-) TimerEvent: {}
+[49.856832] (-) TimerEvent: {}
+[49.957328] (-) TimerEvent: {}
+[50.058451] (-) TimerEvent: {}
+[50.159031] (-) TimerEvent: {}
+[50.259521] (-) TimerEvent: {}
+[50.360037] (-) TimerEvent: {}
+[50.442588] (woodland_navigation) StdoutLine: {'line': b'[ 81%] Linking C shared library rosidl_generator_py/woodland_navigation/libwoodland_navigation__python.so\n'}
+[50.460228] (-) TimerEvent: {}
+[50.560660] (-) TimerEvent: {}
+[50.619364] (woodland_navigation) StdoutLine: {'line': b'[ 81%] Built target woodland_navigation__python\n'}
+[50.661054] (-) TimerEvent: {}
+[50.731024] (woodland_navigation) StdoutLine: {'line': b'[ 83%] Building C object CMakeFiles/woodland_navigation__rosidl_typesupport_fastrtps_c__pyext.dir/rosidl_generator_py/woodland_navigation/_woodland_navigation_s.ep.rosidl_typesupport_fastrtps_c.c.o\n'}
+[50.761237] (-) TimerEvent: {}
+[50.788469] (woodland_navigation) StdoutLine: {'line': b'[ 86%] Building C object CMakeFiles/woodland_navigation__rosidl_typesupport_introspection_c__pyext.dir/rosidl_generator_py/woodland_navigation/_woodland_navigation_s.ep.rosidl_typesupport_introspection_c.c.o\n'}
+[50.861415] (-) TimerEvent: {}
+[50.961950] (-) TimerEvent: {}
+[51.062421] (-) TimerEvent: {}
+[51.163080] (-) TimerEvent: {}
+[51.263570] (-) TimerEvent: {}
+[51.273046] (woodland_navigation) StdoutLine: {'line': b'[ 88%] Linking CXX shared library rosidl_generator_py/woodland_navigation/woodland_navigation_s__rosidl_typesupport_fastrtps_c.cpython-38-aarch64-linux-gnu.so\n'}
+[51.306858] (woodland_navigation) StdoutLine: {'line': b'[ 90%] Linking C shared library rosidl_generator_py/woodland_navigation/woodland_navigation_s__rosidl_typesupport_introspection_c.cpython-38-aarch64-linux-gnu.so\n'}
+[51.363754] (-) TimerEvent: {}
+[51.464829] (-) TimerEvent: {}
+[51.492131] (woodland_navigation) StdoutLine: {'line': b'[ 90%] Built target woodland_navigation__rosidl_typesupport_introspection_c__pyext\n'}
+[51.562134] (woodland_navigation) StdoutLine: {'line': b'[ 90%] Built target woodland_navigation__rosidl_typesupport_fastrtps_c__pyext\n'}
+[51.565015] (-) TimerEvent: {}
+[51.609121] (woodland_navigation) StdoutLine: {'line': b'[ 93%] Building C object CMakeFiles/woodland_navigation__rosidl_typesupport_c__pyext.dir/rosidl_generator_py/woodland_navigation/_woodland_navigation_s.ep.rosidl_typesupport_c.c.o\n'}
+[51.665200] (-) TimerEvent: {}
+[51.765701] (-) TimerEvent: {}
+[51.866411] (-) TimerEvent: {}
+[51.968387] (-) TimerEvent: {}
+[52.020037] (woodland_navigation) StdoutLine: {'line': b'[ 95%] Linking C shared library rosidl_generator_py/woodland_navigation/woodland_navigation_s__rosidl_typesupport_c.cpython-38-aarch64-linux-gnu.so\n'}
+[52.068605] (-) TimerEvent: {}
+[52.169260] (-) TimerEvent: {}
+[52.170967] (woodland_navigation) StdoutLine: {'line': b'[ 95%] Built target woodland_navigation__rosidl_typesupport_c__pyext\n'}
+[52.269442] (-) TimerEvent: {}
+[52.369906] (-) TimerEvent: {}
+[52.470397] (-) TimerEvent: {}
+[52.571011] (-) TimerEvent: {}
+[52.671548] (-) TimerEvent: {}
+[52.772043] (-) TimerEvent: {}
+[52.872534] (-) TimerEvent: {}
+[52.973051] (-) TimerEvent: {}
+[53.073568] (-) TimerEvent: {}
+[53.174047] (-) TimerEvent: {}
+[53.274550] (-) TimerEvent: {}
+[53.375538] (-) TimerEvent: {}
+[53.476108] (-) TimerEvent: {}
+[53.577104] (-) TimerEvent: {}
+[53.677795] (-) TimerEvent: {}
+[53.778265] (-) TimerEvent: {}
+[53.878743] (-) TimerEvent: {}
+[53.979201] (-) TimerEvent: {}
+[54.079669] (-) TimerEvent: {}
+[54.180181] (-) TimerEvent: {}
+[54.280655] (-) TimerEvent: {}
+[54.381211] (-) TimerEvent: {}
+[54.482202] (-) TimerEvent: {}
+[54.582649] (-) TimerEvent: {}
+[54.683106] (-) TimerEvent: {}
+[54.783552] (-) TimerEvent: {}
+[54.884093] (-) TimerEvent: {}
+[54.984603] (-) TimerEvent: {}
+[55.085176] (-) TimerEvent: {}
+[55.185696] (-) TimerEvent: {}
+[55.286563] (-) TimerEvent: {}
+[55.387049] (-) TimerEvent: {}
+[55.487539] (-) TimerEvent: {}
+[55.588316] (-) TimerEvent: {}
+[55.688833] (-) TimerEvent: {}
+[55.789256] (-) TimerEvent: {}
+[55.889739] (-) TimerEvent: {}
+[55.990189] (-) TimerEvent: {}
+[56.090736] (-) TimerEvent: {}
+[56.191300] (-) TimerEvent: {}
+[56.291764] (-) TimerEvent: {}
+[56.392226] (-) TimerEvent: {}
+[56.493018] (-) TimerEvent: {}
+[56.593473] (-) TimerEvent: {}
+[56.694270] (-) TimerEvent: {}
+[56.795040] (-) TimerEvent: {}
+[56.895611] (-) TimerEvent: {}
+[56.996492] (-) TimerEvent: {}
+[57.097191] (-) TimerEvent: {}
+[57.197703] (-) TimerEvent: {}
+[57.298332] (-) TimerEvent: {}
+[57.398790] (-) TimerEvent: {}
+[57.499353] (-) TimerEvent: {}
+[57.599838] (-) TimerEvent: {}
+[57.700330] (-) TimerEvent: {}
+[57.800881] (-) TimerEvent: {}
+[57.901372] (-) TimerEvent: {}
+[58.001897] (-) TimerEvent: {}
+[58.102372] (-) TimerEvent: {}
+[58.202884] (-) TimerEvent: {}
+[58.303365] (-) TimerEvent: {}
+[58.403938] (-) TimerEvent: {}
+[58.504385] (-) TimerEvent: {}
+[58.604955] (-) TimerEvent: {}
+[58.705417] (-) TimerEvent: {}
+[58.805880] (-) TimerEvent: {}
+[58.906458] (-) TimerEvent: {}
+[59.006905] (-) TimerEvent: {}
+[59.107377] (-) TimerEvent: {}
+[59.207826] (-) TimerEvent: {}
+[59.308333] (-) TimerEvent: {}
+[59.408968] (-) TimerEvent: {}
+[59.509658] (-) TimerEvent: {}
+[59.610136] (-) TimerEvent: {}
+[59.711181] (-) TimerEvent: {}
+[59.811700] (-) TimerEvent: {}
+[59.913289] (-) TimerEvent: {}
+[60.013737] (-) TimerEvent: {}
+[60.114228] (-) TimerEvent: {}
+[60.214686] (-) TimerEvent: {}
+[60.315141] (-) TimerEvent: {}
+[60.415720] (-) TimerEvent: {}
+[60.516086] (-) TimerEvent: {}
+[60.616728] (-) TimerEvent: {}
+[60.717251] (-) TimerEvent: {}
+[60.817687] (-) TimerEvent: {}
+[60.918403] (-) TimerEvent: {}
+[61.018858] (-) TimerEvent: {}
+[61.119285] (-) TimerEvent: {}
+[61.219748] (-) TimerEvent: {}
+[61.320202] (-) TimerEvent: {}
+[61.420726] (-) TimerEvent: {}
+[61.521357] (-) TimerEvent: {}
+[61.621823] (-) TimerEvent: {}
+[61.722244] (-) TimerEvent: {}
+[61.822773] (-) TimerEvent: {}
+[61.923563] (-) TimerEvent: {}
+[62.024103] (-) TimerEvent: {}
+[62.124620] (-) TimerEvent: {}
+[62.225136] (-) TimerEvent: {}
+[62.325744] (-) TimerEvent: {}
+[62.427674] (-) TimerEvent: {}
+[62.528315] (-) TimerEvent: {}
+[62.629309] (-) TimerEvent: {}
+[62.729862] (-) TimerEvent: {}
+[62.830668] (-) TimerEvent: {}
+[62.931301] (-) TimerEvent: {}
+[63.031814] (-) TimerEvent: {}
+[63.132359] (-) TimerEvent: {}
+[63.233179] (-) TimerEvent: {}
+[63.333623] (-) TimerEvent: {}
+[63.434135] (-) TimerEvent: {}
+[63.534575] (-) TimerEvent: {}
+[63.635029] (-) TimerEvent: {}
+[63.735549] (-) TimerEvent: {}
+[63.836011] (-) TimerEvent: {}
+[63.936460] (-) TimerEvent: {}
+[64.036926] (-) TimerEvent: {}
+[64.137346] (-) TimerEvent: {}
+[64.237836] (-) TimerEvent: {}
+[64.338382] (-) TimerEvent: {}
+[64.438887] (-) TimerEvent: {}
+[64.539391] (-) TimerEvent: {}
+[64.639839] (-) TimerEvent: {}
+[64.740282] (-) TimerEvent: {}
+[64.841063] (-) TimerEvent: {}
+[64.941714] (-) TimerEvent: {}
+[65.042320] (-) TimerEvent: {}
+[65.142861] (-) TimerEvent: {}
+[65.243792] (-) TimerEvent: {}
+[65.344296] (-) TimerEvent: {}
+[65.444875] (-) TimerEvent: {}
+[65.545346] (-) TimerEvent: {}
+[65.645890] (-) TimerEvent: {}
+[65.746370] (-) TimerEvent: {}
+[65.846975] (-) TimerEvent: {}
+[65.947493] (-) TimerEvent: {}
+[66.047992] (-) TimerEvent: {}
+[66.148480] (-) TimerEvent: {}
+[66.249028] (-) TimerEvent: {}
+[66.349569] (-) TimerEvent: {}
+[66.450047] (-) TimerEvent: {}
+[66.550487] (-) TimerEvent: {}
+[66.650960] (-) TimerEvent: {}
+[66.751433] (-) TimerEvent: {}
+[66.851927] (-) TimerEvent: {}
+[66.952410] (-) TimerEvent: {}
+[67.052868] (-) TimerEvent: {}
+[67.153831] (-) TimerEvent: {}
+[67.254274] (-) TimerEvent: {}
+[67.355260] (-) TimerEvent: {}
+[67.455718] (-) TimerEvent: {}
+[67.556180] (-) TimerEvent: {}
+[67.656643] (-) TimerEvent: {}
+[67.757132] (-) TimerEvent: {}
+[67.857756] (-) TimerEvent: {}
+[67.958302] (-) TimerEvent: {}
+[68.058812] (-) TimerEvent: {}
+[68.159315] (-) TimerEvent: {}
+[68.259812] (-) TimerEvent: {}
+[68.360542] (-) TimerEvent: {}
+[68.461059] (-) TimerEvent: {}
+[68.561617] (-) TimerEvent: {}
+[68.662165] (-) TimerEvent: {}
+[68.762628] (-) TimerEvent: {}
+[68.863114] (-) TimerEvent: {}
+[68.963599] (-) TimerEvent: {}
+[69.064081] (-) TimerEvent: {}
+[69.164866] (-) TimerEvent: {}
+[69.265410] (-) TimerEvent: {}
+[69.366027] (-) TimerEvent: {}
+[69.467046] (-) TimerEvent: {}
+[69.567682] (-) TimerEvent: {}
+[69.668192] (-) TimerEvent: {}
+[69.768662] (-) TimerEvent: {}
+[69.869294] (-) TimerEvent: {}
+[69.969753] (-) TimerEvent: {}
+[70.070205] (-) TimerEvent: {}
+[70.170645] (-) TimerEvent: {}
+[70.271785] (-) TimerEvent: {}
+[70.372211] (-) TimerEvent: {}
+[70.473144] (-) TimerEvent: {}
+[70.574320] (-) TimerEvent: {}
+[70.675567] (-) TimerEvent: {}
+[70.776077] (-) TimerEvent: {}
+[70.876542] (-) TimerEvent: {}
+[70.977077] (-) TimerEvent: {}
+[71.078030] (-) TimerEvent: {}
+[71.178461] (-) TimerEvent: {}
+[71.278900] (-) TimerEvent: {}
+[71.379398] (-) TimerEvent: {}
+[71.479789] (-) TimerEvent: {}
+[71.580273] (-) TimerEvent: {}
+[71.680820] (-) TimerEvent: {}
+[71.781315] (-) TimerEvent: {}
+[71.881750] (-) TimerEvent: {}
+[71.982204] (-) TimerEvent: {}
+[72.082668] (-) TimerEvent: {}
+[72.183129] (-) TimerEvent: {}
+[72.283571] (-) TimerEvent: {}
+[72.384039] (-) TimerEvent: {}
+[72.484546] (-) TimerEvent: {}
+[72.585049] (-) TimerEvent: {}
+[72.685489] (-) TimerEvent: {}
+[72.785998] (-) TimerEvent: {}
+[72.886509] (-) TimerEvent: {}
+[72.986975] (-) TimerEvent: {}
+[73.087654] (-) TimerEvent: {}
+[73.188113] (-) TimerEvent: {}
+[73.288591] (-) TimerEvent: {}
+[73.389159] (-) TimerEvent: {}
+[73.489686] (-) TimerEvent: {}
+[73.590154] (-) TimerEvent: {}
+[73.690645] (-) TimerEvent: {}
+[73.737390] (woodland_navigation) StdoutLine: {'line': b'[ 97%] Linking CXX executable motion_estimation_node\n'}
+[73.790880] (-) TimerEvent: {}
+[73.891304] (-) TimerEvent: {}
+[73.991786] (-) TimerEvent: {}
+[74.092948] (-) TimerEvent: {}
+[74.193564] (-) TimerEvent: {}
+[74.294026] (-) TimerEvent: {}
+[74.394503] (-) TimerEvent: {}
+[74.494968] (-) TimerEvent: {}
+[74.595449] (-) TimerEvent: {}
+[74.696024] (-) TimerEvent: {}
+[74.796506] (-) TimerEvent: {}
+[74.897220] (-) TimerEvent: {}
+[74.997714] (-) TimerEvent: {}
+[75.022275] (woodland_navigation) StdoutLine: {'line': b'[ 97%] Built target motion_estimation_node\n'}
+[75.098048] (-) TimerEvent: {}
+[75.198504] (-) TimerEvent: {}
+[75.299022] (-) TimerEvent: {}
+[75.399524] (-) TimerEvent: {}
+[75.500082] (-) TimerEvent: {}
+[75.600556] (-) TimerEvent: {}
+[75.701068] (-) TimerEvent: {}
+[75.801562] (-) TimerEvent: {}
+[75.902270] (-) TimerEvent: {}
+[76.002805] (-) TimerEvent: {}
+[76.103330] (-) TimerEvent: {}
+[76.203847] (-) TimerEvent: {}
+[76.304359] (-) TimerEvent: {}
+[76.405250] (-) TimerEvent: {}
+[76.505672] (-) TimerEvent: {}
+[76.606141] (-) TimerEvent: {}
+[76.706681] (-) TimerEvent: {}
+[76.807212] (-) TimerEvent: {}
+[76.908184] (-) TimerEvent: {}
+[76.918912] (woodland_navigation) StdoutLine: {'line': b'[100%] Linking CXX executable zed_sdk\n'}
+[77.008358] (-) TimerEvent: {}
+[77.108931] (-) TimerEvent: {}
+[77.209675] (-) TimerEvent: {}
+[77.310178] (-) TimerEvent: {}
+[77.410748] (-) TimerEvent: {}
+[77.511227] (-) TimerEvent: {}
+[77.611715] (-) TimerEvent: {}
+[77.712287] (-) TimerEvent: {}
+[77.812725] (-) TimerEvent: {}
+[77.913282] (-) TimerEvent: {}
+[78.013746] (-) TimerEvent: {}
+[78.114159] (-) TimerEvent: {}
+[78.214669] (-) TimerEvent: {}
+[78.315132] (-) TimerEvent: {}
+[78.349300] (woodland_navigation) StdoutLine: {'line': b'[100%] Built target zed_sdk\n'}
+[78.376992] (woodland_navigation) CommandEnded: {'returncode': 0}
+[78.383685] (woodland_navigation) JobProgress: {'identifier': 'woodland_navigation', 'progress': 'install'}
+[78.415888] (-) TimerEvent: {}
+[78.516659] (-) TimerEvent: {}
+[78.617152] (-) TimerEvent: {}
+[78.663751] (woodland_navigation) Command: {'cmd': ['/home/xavier/.local/bin/cmake', '--install', '/home/xavier/P7/build/woodland_navigation'], 'cwd': '/home/xavier/P7/build/woodland_navigation', 'env': OrderedDict([('LESSOPEN', '| /usr/bin/lesspipe %s'), ('AUTO_LOCAL_ROUTING', 'false'), ('RUBBER_DUCK_AGENT', 'true'), ('COPILOT_EXP_COPILOT_CLI_EXECUTION_SUBAGENT', 'false'), ('AI_AGENT', 'github_copilot_vscode_agent'), ('USER', 'xavier'), ('SSH_CLIENT', '192.168.0.103 45572 22'), ('XDG_SESSION_TYPE', 'tty'), ('GIT_ASKPASS', ''), ('SHLVL', '1'), ('LD_LIBRARY_PATH', '/opt/ros/foxy/opt/yaml_cpp_vendor/lib:/opt/ros/foxy/opt/rviz_ogre_vendor/lib:/opt/ros/foxy/lib/aarch64-linux-gnu:/opt/ros/foxy/lib:/usr/local/cuda-11.4/lib64:'), ('MOTD_SHOWN', 'pam'), ('HOME', '/home/xavier'), ('GIT_CONFIG_COUNT', '3'), ('COPILOT_CLI_RUN_AS_NODE', '1'), ('ROS_PYTHON_VERSION', '3'), ('COPILOT_CLI', '1'), ('SSH_ASKPASS', ''), ('ANTHROPIC_ADVISOR', 'false'), ('VISUAL', 'nano'), ('DBUS_SESSION_BUS_ADDRESS', 'unix:path=/run/user/1000/bus'), ('COPILOT_HOME', '/home/xavier/.copilot'), ('GIT_OPTIONAL_LOCKS', '0'), ('GCM_INTERACTIVE', 'Never'), ('ROS_DISTRO', 'foxy'), ('LOGNAME', 'xavier'), ('_', '/usr/bin/colcon'), ('ROS_VERSION', '2'), ('SKILL_CHAR_BUDGET', '30000'), ('XDG_SESSION_CLASS', 'user'), ('XDG_SESSION_ID', '4'), ('WINML_LOCAL_MODELS', 'false'), ('ROS_LOCALHOST_ONLY', '0'), ('GIT_CONFIG_VALUE_0', 'explicit'), ('PATH', '/home/xavier/.local/bin:/opt/ros/foxy/bin:/usr/local/cuda-11.4/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin:/home/xavier/.vscode-server/cli/servers/Stable-c4453f8ea430795f941c1b2ff6c9321135a74a02/server/node_modules/@vscode/ripgrep-universal/bin/linux-arm64:/home/xavier/.vscode-server/cli/servers/Stable-c4453f8ea430795f941c1b2ff6c9321135a74a02/server/node_modules/@github/copilot-sdk-linux-arm64/ripgrep/bin/linux-arm64'), ('GIT_CONFIG_VALUE_1', 'never'), ('CLAUDE_CODE_DISABLE_PRECOMPACT_SKIP', '1'), ('GIT_CONFIG_VALUE_2', ''), ('XDG_RUNTIME_DIR', '/run/user/1000'), ('LANG', 'en_AG'), ('LS_COLORS', ''), ('AMENT_PREFIX_PATH', '/opt/ros/foxy'), ('COPILOT_AGENT_SESSION_ID', '19f8a4b3-2136-4082-9452-63ee8c84d0bb'), ('SHELL', '/bin/bash'), ('COPILOT_RUNTIME_PROCESS_FILE_LOGGING', '1'), ('GIT_TERMINAL_PROMPT', '0'), ('GIT_CONFIG_KEY_0', 'safe.bareRepository'), ('LESSCLOSE', '/usr/bin/lesspipe %s %s'), ('GIT_CONFIG_KEY_1', 'credential.interactive'), ('GIT_CONFIG_KEY_2', 'core.fsmonitor'), ('COPILOT_MCP_APPS', 'true'), ('PWD', '/home/xavier/P7/build/woodland_navigation'), ('AUTO_APPROVAL', 'true'), ('LC_ALL', 'en_US.UTF-8'), ('SSH_CONNECTION', '192.168.0.103 45572 192.168.0.101 22'), ('XDG_DATA_DIRS', '/usr/local/share:/usr/share:/var/lib/snapd/desktop'), ('COPILOT_ENABLE_BUILTIN_GITHUB_MCP', 'true'), ('PYTHONPATH', '/opt/ros/foxy/lib/python3.8/site-packages'), ('COPILOT_EXP_COPILOT_CLI_EXECUTION_SUBAGENT_MODEL', 'gpt-5.6-luna'), ('COLCON', '1'), ('COPILOT_CLI_ENABLED_FEATURE_FLAGS', 'SHELL_SPAWN_BACKEND,DYNAMIC_AUTO_TIERS'), ('EDITOR', 'nano'), ('CMAKE_PREFIX_PATH', '/opt/ros/foxy')]), 'shell': False}
+[78.717581] (-) TimerEvent: {}
+[78.818056] (-) TimerEvent: {}
+[78.918534] (-) TimerEvent: {}
+[79.001163] (woodland_navigation) StdoutLine: {'line': b'-- Install configuration: ""\n'}
+[79.005559] (woodland_navigation) StdoutLine: {'line': b'-- Execute custom install script\n'}
+[79.006820] (woodland_navigation) StdoutLine: {'line': b'-- Symlinking: /home/xavier/P7/install/woodland_navigation/share/ament_index/resource_index/rosidl_interfaces/woodland_navigation\n'}
+[79.018697] (-) TimerEvent: {}
+[79.024248] (woodland_navigation) StdoutLine: {'line': b'-- Symlinking: /home/xavier/P7/install/woodland_navigation/include/woodland_navigation/msg/detail/feature_keypoints__functions.h\n'}
+[79.046490] (woodland_navigation) StdoutLine: {'line': b'-- Symlinking: /home/xavier/P7/install/woodland_navigation/include/woodland_navigation/msg/detail/feature_keypoints__struct.h\n'}
+[79.069319] (woodland_navigation) StdoutLine: {'line': b'-- Symlinking: /home/xavier/P7/install/woodland_navigation/include/woodland_navigation/msg/detail/feature_keypoints__type_support.h\n'}
+[79.091841] (woodland_navigation) StdoutLine: {'line': b'-- Symlinking: /home/xavier/P7/install/woodland_navigation/include/woodland_navigation/msg/detail/motion_estimate__functions.h\n'}
+[79.113551] (woodland_navigation) StdoutLine: {'line': b'-- Symlinking: /home/xavier/P7/install/woodland_navigation/include/woodland_navigation/msg/detail/motion_estimate__struct.h\n'}
+[79.118926] (-) TimerEvent: {}
+[79.134501] (woodland_navigation) StdoutLine: {'line': b'-- Symlinking: /home/xavier/P7/install/woodland_navigation/include/woodland_navigation/msg/detail/motion_estimate__type_support.h\n'}
+[79.157232] (woodland_navigation) StdoutLine: {'line': b'-- Symlinking: /home/xavier/P7/install/woodland_navigation/include/woodland_navigation/msg/feature_keypoints.h\n'}
+[79.178359] (woodland_navigation) StdoutLine: {'line': b'-- Symlinking: /home/xavier/P7/install/woodland_navigation/include/woodland_navigation/msg/motion_estimate.h\n'}
+[79.199256] (woodland_navigation) StdoutLine: {'line': b'-- Symlinking: /home/xavier/P7/install/woodland_navigation/include/woodland_navigation/msg/rosidl_generator_c__visibility_control.h\n'}
+[79.219088] (-) TimerEvent: {}
+[79.220621] (woodland_navigation) StdoutLine: {'line': b'-- Symlinking: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/environment/library_path.sh\n'}
+[79.241161] (woodland_navigation) StdoutLine: {'line': b'-- Symlinking: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/environment/library_path.dsv\n'}
+[79.263957] (woodland_navigation) StdoutLine: {'line': b'-- Symlinking: /home/xavier/P7/install/woodland_navigation/include/woodland_navigation/msg/detail/feature_keypoints__rosidl_typesupport_fastrtps_c.h\n'}
+[79.286544] (woodland_navigation) StdoutLine: {'line': b'-- Symlinking: /home/xavier/P7/install/woodland_navigation/include/woodland_navigation/msg/detail/motion_estimate__rosidl_typesupport_fastrtps_c.h\n'}
+[79.317290] (woodland_navigation) StdoutLine: {'line': b'-- Symlinking: /home/xavier/P7/install/woodland_navigation/include/woodland_navigation/msg/rosidl_typesupport_fastrtps_c__visibility_control.h\n'}
+[79.319332] (-) TimerEvent: {}
+[79.342973] (woodland_navigation) StdoutLine: {'line': b'-- Symlinking: /home/xavier/P7/install/woodland_navigation/lib/libwoodland_navigation__rosidl_typesupport_fastrtps_c.so\n'}
+[79.373074] (woodland_navigation) StdoutLine: {'line': b'-- Symlinking: /home/xavier/P7/install/woodland_navigation/include/woodland_navigation/msg/detail/feature_keypoints__rosidl_typesupport_fastrtps_cpp.hpp\n'}
+[79.403817] (woodland_navigation) StdoutLine: {'line': b'-- Symlinking: /home/xavier/P7/install/woodland_navigation/include/woodland_navigation/msg/detail/motion_estimate__rosidl_typesupport_fastrtps_cpp.hpp\n'}
+[79.419529] (-) TimerEvent: {}
+[79.429656] (woodland_navigation) StdoutLine: {'line': b'-- Symlinking: /home/xavier/P7/install/woodland_navigation/include/woodland_navigation/msg/rosidl_typesupport_fastrtps_cpp__visibility_control.h\n'}
+[79.465775] (woodland_navigation) StdoutLine: {'line': b'-- Symlinking: /home/xavier/P7/install/woodland_navigation/lib/libwoodland_navigation__rosidl_typesupport_fastrtps_cpp.so\n'}
+[79.504531] (woodland_navigation) StdoutLine: {'line': b'-- Symlinking: /home/xavier/P7/install/woodland_navigation/include/woodland_navigation/msg/detail/feature_keypoints__rosidl_typesupport_introspection_c.h\n'}
+[79.519762] (-) TimerEvent: {}
+[79.529576] (woodland_navigation) StdoutLine: {'line': b'-- Symlinking: /home/xavier/P7/install/woodland_navigation/include/woodland_navigation/msg/detail/motion_estimate__rosidl_typesupport_introspection_c.h\n'}
+[79.551588] (woodland_navigation) StdoutLine: {'line': b'-- Symlinking: /home/xavier/P7/install/woodland_navigation/include/woodland_navigation/msg/rosidl_typesupport_introspection_c__visibility_control.h\n'}
+[79.574747] (woodland_navigation) StdoutLine: {'line': b'-- Symlinking: /home/xavier/P7/install/woodland_navigation/include/woodland_navigation/msg/detail/feature_keypoints__builder.hpp\n'}
+[79.600384] (woodland_navigation) StdoutLine: {'line': b'-- Symlinking: /home/xavier/P7/install/woodland_navigation/include/woodland_navigation/msg/detail/feature_keypoints__struct.hpp\n'}
+[79.619948] (-) TimerEvent: {}
+[79.621939] (woodland_navigation) StdoutLine: {'line': b'-- Symlinking: /home/xavier/P7/install/woodland_navigation/include/woodland_navigation/msg/detail/feature_keypoints__traits.hpp\n'}
+[79.641821] (woodland_navigation) StdoutLine: {'line': b'-- Symlinking: /home/xavier/P7/install/woodland_navigation/include/woodland_navigation/msg/detail/feature_keypoints__type_support.hpp\n'}
+[79.664980] (woodland_navigation) StdoutLine: {'line': b'-- Symlinking: /home/xavier/P7/install/woodland_navigation/include/woodland_navigation/msg/detail/motion_estimate__builder.hpp\n'}
+[79.703907] (woodland_navigation) StdoutLine: {'line': b'-- Symlinking: /home/xavier/P7/install/woodland_navigation/include/woodland_navigation/msg/detail/motion_estimate__struct.hpp\n'}
+[79.720156] (-) TimerEvent: {}
+[79.725764] (woodland_navigation) StdoutLine: {'line': b'-- Symlinking: /home/xavier/P7/install/woodland_navigation/include/woodland_navigation/msg/detail/motion_estimate__traits.hpp\n'}
+[79.753699] (woodland_navigation) StdoutLine: {'line': b'-- Symlinking: /home/xavier/P7/install/woodland_navigation/include/woodland_navigation/msg/detail/motion_estimate__type_support.hpp\n'}
+[79.775009] (woodland_navigation) StdoutLine: {'line': b'-- Symlinking: /home/xavier/P7/install/woodland_navigation/include/woodland_navigation/msg/feature_keypoints.hpp\n'}
+[79.798769] (woodland_navigation) StdoutLine: {'line': b'-- Symlinking: /home/xavier/P7/install/woodland_navigation/include/woodland_navigation/msg/motion_estimate.hpp\n'}
+[79.817055] (woodland_navigation) StdoutLine: {'line': b'-- Symlinking: /home/xavier/P7/install/woodland_navigation/include/woodland_navigation/msg/rosidl_generator_cpp__visibility_control.hpp\n'}
+[79.820645] (-) TimerEvent: {}
+[79.838558] (woodland_navigation) StdoutLine: {'line': b'-- Symlinking: /home/xavier/P7/install/woodland_navigation/include/woodland_navigation/msg/detail/feature_keypoints__rosidl_typesupport_introspection_cpp.hpp\n'}
+[79.858164] (woodland_navigation) StdoutLine: {'line': b'-- Symlinking: /home/xavier/P7/install/woodland_navigation/include/woodland_navigation/msg/detail/motion_estimate__rosidl_typesupport_introspection_cpp.hpp\n'}
+[79.880407] (woodland_navigation) StdoutLine: {'line': b'-- Symlinking: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/environment/pythonpath.sh\n'}
+[79.900449] (woodland_navigation) StdoutLine: {'line': b'-- Symlinking: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/environment/pythonpath.dsv\n'}
+[79.921778] (woodland_navigation) StdoutLine: {'line': b'-- Symlinking: /home/xavier/P7/install/woodland_navigation/lib/python3.8/site-packages/woodland_navigation/__init__.py\n'}
+[79.922463] (-) TimerEvent: {}
+[79.946545] (woodland_navigation) StdoutLine: {'line': b'-- Symlinking: /home/xavier/P7/install/woodland_navigation/lib/python3.8/site-packages/woodland_navigation/msg/__init__.py\n'}
+[79.965027] (woodland_navigation) StdoutLine: {'line': b'-- Symlinking: /home/xavier/P7/install/woodland_navigation/lib/python3.8/site-packages/woodland_navigation/msg/_feature_keypoints.py\n'}
+[79.984264] (woodland_navigation) StdoutLine: {'line': b'-- Symlinking: /home/xavier/P7/install/woodland_navigation/lib/python3.8/site-packages/woodland_navigation/msg/_motion_estimate.py\n'}
+[80.009131] (woodland_navigation) StdoutLine: {'line': b'-- Symlinking: /home/xavier/P7/install/woodland_navigation/lib/python3.8/site-packages/woodland_navigation/woodland_navigation_s__rosidl_typesupport_fastrtps_c.cpython-38-aarch64-linux-gnu.so\n'}
+[80.022751] (-) TimerEvent: {}
+[80.027631] (woodland_navigation) StdoutLine: {'line': b'-- Symlinking: /home/xavier/P7/install/woodland_navigation/lib/python3.8/site-packages/woodland_navigation/woodland_navigation_s__rosidl_typesupport_introspection_c.cpython-38-aarch64-linux-gnu.so\n'}
+[80.051504] (woodland_navigation) StdoutLine: {'line': b'-- Symlinking: /home/xavier/P7/install/woodland_navigation/lib/python3.8/site-packages/woodland_navigation/woodland_navigation_s__rosidl_typesupport_c.cpython-38-aarch64-linux-gnu.so\n'}
+[80.074391] (woodland_navigation) StdoutLine: {'line': b'-- Symlinking: /home/xavier/P7/install/woodland_navigation/lib/libwoodland_navigation__python.so\n'}
+[80.093350] (woodland_navigation) StdoutLine: {'line': b'-- Symlinking: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/msg/FeatureKeypoints.idl\n'}
+[80.115301] (woodland_navigation) StdoutLine: {'line': b'-- Symlinking: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/msg/FeatureKeypoints.msg\n'}
+[80.122950] (-) TimerEvent: {}
+[80.136599] (woodland_navigation) StdoutLine: {'line': b'-- Symlinking: /home/xavier/P7/install/woodland_navigation/lib/woodland_navigation/zed_sdk\n'}
+[80.156592] (woodland_navigation) StdoutLine: {'line': b'-- Symlinking: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/images/Bush_And_Tree.jpg\n'}
+[80.190704] (woodland_navigation) StdoutLine: {'line': b'-- Symlinking: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/images/Bushes.jpg\n'}
+[80.211004] (woodland_navigation) StdoutLine: {'line': b'-- Symlinking: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/images/Ramp_Depression.jpg\n'}
+[80.223170] (-) TimerEvent: {}
+[80.229171] (woodland_navigation) StdoutLine: {'line': b'-- Symlinking: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/images/Stair_Levels.jpg\n'}
+[80.249118] (woodland_navigation) StdoutLine: {'line': b'-- Symlinking: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/images/Trees.jpg\n'}
+[80.272362] (woodland_navigation) StdoutLine: {'line': b'-- Symlinking: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/images/Tunnel.jpg\n'}
+[80.289633] (woodland_navigation) StdoutLine: {'line': b'-- Symlinking: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/images/annotated_features.png\n'}
+[80.309008] (woodland_navigation) StdoutLine: {'line': b'-- Symlinking: /home/xavier/P7/install/woodland_navigation/lib/woodland_navigation/motion_estimation_node\n'}
+[80.323396] (-) TimerEvent: {}
+[80.332957] (woodland_navigation) StdoutLine: {'line': b'-- Symlinking: /home/xavier/P7/install/woodland_navigation/lib/woodland_navigation/kalman_fusion_node\n'}
+[80.349487] (woodland_navigation) StdoutLine: {'line': b'-- Symlinking: /home/xavier/P7/install/woodland_navigation/lib/woodland_navigation/arduino_base_controller\n'}
+[80.368634] (woodland_navigation) StdoutLine: {'line': b'-- Symlinking: /home/xavier/P7/install/woodland_navigation/lib/woodland_navigation/imu_node\n'}
+[80.391155] (woodland_navigation) StdoutLine: {'line': b'-- Symlinking: /home/xavier/P7/install/woodland_navigation/lib/woodland_navigation/imu_calibration_node\n'}
+[80.410171] (woodland_navigation) StdoutLine: {'line': b'-- Symlinking: /home/xavier/P7/install/woodland_navigation/lib/woodland_navigation/navigate_to_pose.py\n'}
+[80.423613] (-) TimerEvent: {}
+[80.431715] (woodland_navigation) StdoutLine: {'line': b'-- Up-to-date symlink: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/launch/__pycache__/base_controller.launch.cpython-38.pyc\n'}
+[80.437223] (woodland_navigation) StdoutLine: {'line': b'-- Up-to-date symlink: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/launch/__pycache__/mapping.launch.cpython-38.pyc\n'}
+[80.437975] (woodland_navigation) StdoutLine: {'line': b'-- Up-to-date symlink: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/launch/__pycache__/navigation.launch.cpython-38.pyc\n'}
+[80.438459] (woodland_navigation) StdoutLine: {'line': b'-- Up-to-date symlink: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/launch/__pycache__/online_navigation_rviz.launch.cpython-38.pyc\n'}
+[80.438818] (woodland_navigation) StdoutLine: {'line': b'-- Up-to-date symlink: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/launch/__pycache__/sensors.launch.cpython-38.pyc\n'}
+[80.439207] (woodland_navigation) StdoutLine: {'line': b'-- Symlinking: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/launch/base_controller.launch.py\n'}
+[80.462734] (woodland_navigation) StdoutLine: {'line': b'-- Symlinking: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/launch/calibrate_imu.launch.py\n'}
+[80.478566] (woodland_navigation) StdoutLine: {'line': b'-- Symlinking: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/launch/mapping.launch.py\n'}
+[80.498966] (woodland_navigation) StdoutLine: {'line': b'-- Symlinking: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/launch/navigation.launch.py\n'}
+[80.517539] (woodland_navigation) StdoutLine: {'line': b'-- Symlinking: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/launch/online_navigation_rviz.launch.py\n'}
+[80.523830] (-) TimerEvent: {}
+[80.535725] (woodland_navigation) StdoutLine: {'line': b'-- Symlinking: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/launch/sensors.launch.py\n'}
+[80.554824] (woodland_navigation) StdoutLine: {'line': b'-- Symlinking: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/config/base_controller.yaml\n'}
+[80.573344] (woodland_navigation) StdoutLine: {'line': b'-- Symlinking: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/config/ekf.yaml\n'}
+[80.598198] (woodland_navigation) StdoutLine: {'line': b'-- Symlinking: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/config/imu_calibration.yaml\n'}
+[80.616021] (woodland_navigation) StdoutLine: {'line': b'-- Symlinking: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/config/nav2_params.yaml\n'}
+[80.624120] (-) TimerEvent: {}
+[80.633429] (woodland_navigation) StdoutLine: {'line': b'-- Symlinking: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/config/slam_params.yaml\n'}
+[80.655892] (woodland_navigation) StdoutLine: {'line': b'-- Symlinking: /home/xavier/P7/install/woodland_navigation/lib/woodland_navigation/drive_keyboard.py\n'}
+[80.678049] (woodland_navigation) StdoutLine: {'line': b'-- Symlinking: /home/xavier/P7/install/woodland_navigation/lib/woodland_navigation/record_drive.sh\n'}
+[80.702343] (woodland_navigation) StdoutLine: {'line': b'-- Symlinking: /home/xavier/P7/install/woodland_navigation/share/ament_index/resource_index/package_run_dependencies/woodland_navigation\n'}
+[80.724312] (-) TimerEvent: {}
+[80.725404] (woodland_navigation) StdoutLine: {'line': b'-- Symlinking: /home/xavier/P7/install/woodland_navigation/share/ament_index/resource_index/parent_prefix_path/woodland_navigation\n'}
+[80.763408] (woodland_navigation) StdoutLine: {'line': b'-- Symlinking: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/environment/ament_prefix_path.sh\n'}
+[80.787564] (woodland_navigation) StdoutLine: {'line': b'-- Symlinking: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/environment/ament_prefix_path.dsv\n'}
+[80.824533] (-) TimerEvent: {}
+[80.830150] (woodland_navigation) StdoutLine: {'line': b'-- Symlinking: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/environment/path.sh\n'}
+[80.855308] (woodland_navigation) StdoutLine: {'line': b'-- Symlinking: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/environment/path.dsv\n'}
+[80.877530] (woodland_navigation) StdoutLine: {'line': b'-- Symlinking: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/local_setup.bash\n'}
+[80.902423] (woodland_navigation) StdoutLine: {'line': b'-- Symlinking: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/local_setup.sh\n'}
+[80.924799] (-) TimerEvent: {}
+[80.932438] (woodland_navigation) StdoutLine: {'line': b'-- Symlinking: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/local_setup.zsh\n'}
+[80.953230] (woodland_navigation) StdoutLine: {'line': b'-- Symlinking: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/local_setup.dsv\n'}
+[80.982878] (woodland_navigation) StdoutLine: {'line': b'-- Symlinking: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/package.dsv\n'}
+[81.020814] (woodland_navigation) StdoutLine: {'line': b'-- Symlinking: /home/xavier/P7/install/woodland_navigation/share/ament_index/resource_index/packages/woodland_navigation\n'}
+[81.025001] (-) TimerEvent: {}
+[81.058051] (woodland_navigation) StdoutLine: {'line': b'-- Symlinking: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/cmake/rosidl_cmake-extras.cmake\n'}
+[81.088981] (woodland_navigation) StdoutLine: {'line': b'-- Symlinking: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/cmake/ament_cmake_export_dependencies-extras.cmake\n'}
+[81.124928] (woodland_navigation) StdoutLine: {'line': b'-- Symlinking: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/cmake/ament_cmake_export_libraries-extras.cmake\n'}
+[81.125746] (-) TimerEvent: {}
+[81.166003] (woodland_navigation) StdoutLine: {'line': b'-- Symlinking: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/cmake/ament_cmake_export_targets-extras.cmake\n'}
+[81.225958] (-) TimerEvent: {}
+[81.244337] (woodland_navigation) StdoutLine: {'line': b'-- Symlinking: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/cmake/ament_cmake_export_include_directories-extras.cmake\n'}
+[81.302544] (woodland_navigation) StdoutLine: {'line': b'-- Symlinking: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/cmake/rosidl_cmake_export_typesupport_libraries-extras.cmake\n'}
+[81.326175] (-) TimerEvent: {}
+[81.377309] (woodland_navigation) StdoutLine: {'line': b'-- Symlinking: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/cmake/rosidl_cmake_export_typesupport_targets-extras.cmake\n'}
+[81.404065] (woodland_navigation) StdoutLine: {'line': b'-- Symlinking: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/cmake/woodland_navigationConfig.cmake\n'}
+[81.423687] (woodland_navigation) StdoutLine: {'line': b'-- Symlinking: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/cmake/woodland_navigationConfig-version.cmake\n'}
+[81.426535] (-) TimerEvent: {}
+[81.449037] (woodland_navigation) StdoutLine: {'line': b'-- Symlinking: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/package.xml\n'}
+[81.482884] (woodland_navigation) StdoutLine: {'line': b'-- Installing: /home/xavier/P7/install/woodland_navigation/lib/libwoodland_navigation__rosidl_generator_c.so\n'}
+[81.486826] (woodland_navigation) StdoutLine: {'line': b'-- Set non-toolchain portion of runtime path of "/home/xavier/P7/install/woodland_navigation/lib/libwoodland_navigation__rosidl_generator_c.so" to ""\n'}
+[81.491085] (woodland_navigation) StdoutLine: {'line': b'-- Installing: /home/xavier/P7/install/woodland_navigation/lib/libwoodland_navigation__rosidl_typesupport_introspection_c.so\n'}
+[81.497937] (woodland_navigation) StdoutLine: {'line': b'-- Set non-toolchain portion of runtime path of "/home/xavier/P7/install/woodland_navigation/lib/libwoodland_navigation__rosidl_typesupport_introspection_c.so" to ""\n'}
+[81.502639] (woodland_navigation) StdoutLine: {'line': b'-- Installing: /home/xavier/P7/install/woodland_navigation/lib/libwoodland_navigation__rosidl_typesupport_c.so\n'}
+[81.506074] (woodland_navigation) StdoutLine: {'line': b'-- Set non-toolchain portion of runtime path of "/home/xavier/P7/install/woodland_navigation/lib/libwoodland_navigation__rosidl_typesupport_c.so" to ""\n'}
+[81.517347] (woodland_navigation) StdoutLine: {'line': b'-- Installing: /home/xavier/P7/install/woodland_navigation/lib/libwoodland_navigation__rosidl_typesupport_introspection_cpp.so\n'}
+[81.525045] (woodland_navigation) StdoutLine: {'line': b'-- Set non-toolchain portion of runtime path of "/home/xavier/P7/install/woodland_navigation/lib/libwoodland_navigation__rosidl_typesupport_introspection_cpp.so" to ""\n'}
+[81.526666] (-) TimerEvent: {}
+[81.529458] (woodland_navigation) StdoutLine: {'line': b'-- Installing: /home/xavier/P7/install/woodland_navigation/lib/libwoodland_navigation__rosidl_typesupport_cpp.so\n'}
+[81.535636] (woodland_navigation) StdoutLine: {'line': b'-- Set non-toolchain portion of runtime path of "/home/xavier/P7/install/woodland_navigation/lib/libwoodland_navigation__rosidl_typesupport_cpp.so" to ""\n'}
+[81.627158] (-) TimerEvent: {}
+[81.727596] (-) TimerEvent: {}
+[81.820022] (woodland_navigation) StdoutLine: {'line': b"Compiling '/home/xavier/P7/install/woodland_navigation/lib/python3.8/site-packages/woodland_navigation/__init__.py'...\n"}
+[81.827876] (-) TimerEvent: {}
+[81.836144] (woodland_navigation) StdoutLine: {'line': b'-- Installing: /home/xavier/P7/install/woodland_navigation/lib/woodland_navigation/imu_calibration.py\n'}
+[81.838498] (woodland_navigation) StdoutLine: {'line': b'-- Up-to-date: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/cmake/woodland_navigation__rosidl_generator_cExport.cmake\n'}
+[81.839244] (woodland_navigation) StdoutLine: {'line': b'-- Up-to-date: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/cmake/woodland_navigation__rosidl_generator_cExport-noconfig.cmake\n'}
+[81.841772] (woodland_navigation) StdoutLine: {'line': b'-- Up-to-date: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/cmake/woodland_navigation__rosidl_typesupport_introspection_cExport.cmake\n'}
+[81.843223] (woodland_navigation) StdoutLine: {'line': b'-- Up-to-date: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/cmake/woodland_navigation__rosidl_typesupport_introspection_cExport-noconfig.cmake\n'}
+[81.844422] (woodland_navigation) StdoutLine: {'line': b'-- Up-to-date: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/cmake/woodland_navigation__rosidl_typesupport_cExport.cmake\n'}
+[81.845818] (woodland_navigation) StdoutLine: {'line': b'-- Up-to-date: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/cmake/woodland_navigation__rosidl_typesupport_cExport-noconfig.cmake\n'}
+[81.847850] (woodland_navigation) StdoutLine: {'line': b'-- Up-to-date: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/cmake/woodland_navigation__rosidl_generator_cppExport.cmake\n'}
+[81.850137] (woodland_navigation) StdoutLine: {'line': b'-- Up-to-date: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/cmake/woodland_navigation__rosidl_typesupport_introspection_cppExport.cmake\n'}
+[81.859815] (woodland_navigation) StdoutLine: {'line': b'-- Up-to-date: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/cmake/woodland_navigation__rosidl_typesupport_introspection_cppExport-noconfig.cmake\n'}
+[81.871552] (woodland_navigation) StdoutLine: {'line': b'-- Up-to-date: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/cmake/woodland_navigation__rosidl_typesupport_cppExport.cmake\n'}
+[81.874792] (woodland_navigation) StdoutLine: {'line': b'-- Up-to-date: /home/xavier/P7/install/woodland_navigation/share/woodland_navigation/cmake/woodland_navigation__rosidl_typesupport_cppExport-noconfig.cmake\n'}
+[81.878798] (woodland_navigation) CommandEnded: {'returncode': 0}
+[81.934576] (-) TimerEvent: {}
+[82.028621] (woodland_navigation) JobEnded: {'identifier': 'woodland_navigation', 'rc': 0}
+[82.034022] (-) EventReactorShutdown: {}
