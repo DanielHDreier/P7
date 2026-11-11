@@ -34,6 +34,18 @@ def parse_args():
         help="left/right angular velocity in rad/s",
     )
     parser.add_argument(
+        "--steering-rate-deg-s",
+        type=positive_float,
+        default=80.0,
+        help="steering angle change rate while stopped, in degrees per second",
+    )
+    parser.add_argument(
+        "--steering-deadman",
+        type=positive_float,
+        default=1.0,
+        help="center steering after this many seconds without A/D input",
+    )
+    parser.add_argument(
         "--deadman",
         type=positive_float,
         default=0.4,
@@ -52,7 +64,11 @@ def main():
     publisher = node.create_publisher(Twist, args.topic, 10)
     linear = 0.0
     angular = 0.0
+    stopped_steering_angle = 0.0
+    steering_direction = 0
     last_key_time = 0.0
+    last_steering_key_time = 0.0
+    last_update_time = time.monotonic()
     old_terminal = termios.tcgetattr(sys.stdin.fileno())
 
     def publish_command():
@@ -62,8 +78,8 @@ def main():
         publisher.publish(command)
 
     print(
-        "W/S: drive, A/D: steer, Space: stop, Q: quit "
-        "(stops automatically after key presses stop)"
+        "W/S: drive, hold A/D: smoothly steer, release: smoothly center, "
+        "Space: stop and center steering, Q: quit"
     )
     try:
         tty.setcbreak(sys.stdin.fileno())
@@ -76,22 +92,70 @@ def main():
                 if key == " ":
                     linear = 0.0
                     angular = 0.0
+                    stopped_steering_angle = 0.0
+                    steering_direction = 0
                     last_key_time = 0.0
+                    last_steering_key_time = 0.0
                 elif key in ("w", "s", "a", "d"):
                     last_key_time = time.monotonic()
                     if key == "w":
                         linear = args.speed
+                        angular = 0.0
+                        stopped_steering_angle = 0.0
+                        steering_direction = 0
+                        last_steering_key_time = 0.0
                     elif key == "s":
                         linear = -args.speed
+                        angular = 0.0
+                        stopped_steering_angle = 0.0
+                        steering_direction = 0
+                        last_steering_key_time = 0.0
                     elif key == "a":
-                        angular = args.turn_rate
+                        steering_direction = 1
+                        last_steering_key_time = time.monotonic()
+                        if linear != 0.0:
+                            angular = args.turn_rate
                     elif key == "d":
-                        angular = -args.turn_rate
+                        steering_direction = -1
+                        last_steering_key_time = time.monotonic()
+                        if linear != 0.0:
+                            angular = -args.turn_rate
 
-            if last_key_time and time.monotonic() - last_key_time > args.deadman:
+            now = time.monotonic()
+            delta_time = min(now - last_update_time, 0.1)
+            last_update_time = now
+
+            if last_key_time and now - last_key_time > args.deadman:
                 linear = 0.0
-                angular = 0.0
                 last_key_time = 0.0
+
+            if linear == 0.0:
+                steering_input_active = (
+                    last_steering_key_time != 0.0
+                    and now - last_steering_key_time <= args.steering_deadman
+                )
+                target_angle = (
+                    steering_direction * math.radians(30.0)
+                    if steering_input_active
+                    else 0.0
+                )
+                max_angle_change = math.radians(
+                    args.steering_rate_deg_s
+                ) * delta_time
+                angle_difference = target_angle - stopped_steering_angle
+                if abs(angle_difference) <= max_angle_change:
+                    stopped_steering_angle = target_angle
+                else:
+                    stopped_steering_angle += math.copysign(
+                        max_angle_change, angle_difference
+                    )
+                angular = stopped_steering_angle
+            else:
+                angular = (
+                    steering_direction * args.turn_rate
+                    if steering_direction
+                    else 0.0
+                )
 
             publish_command()
     except KeyboardInterrupt:

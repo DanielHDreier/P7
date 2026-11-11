@@ -75,16 +75,16 @@ controller_server:
       stateful: true
     FollowPath:
       plugin: "nav2_regulated_pure_pursuit_controller::RegulatedPurePursuitController"
-      desired_linear_vel: 0.5
-      max_linear_accel: 0.5
-      max_linear_decel: 0.5
+      desired_linear_vel: 5.0
+      max_linear_accel: 5.0
+      max_linear_decel: 5.0
       lookahead_dist: 0.6
       min_lookahead_dist: 0.3
       max_lookahead_dist: 0.9
       lookahead_time: 1.5
       transform_tolerance: 0.5      # CHANGED: was 0.1, causes TF extrapolation failures
       use_velocity_scaled_lookahead_dist: false
-      min_approach_linear_velocity: 0.05
+      min_approach_linear_velocity: 1.8        # raised so the motors still turn near the goal
       approach_velocity_scaling_dist: 0.6
       use_collision_detection: true
       max_allowed_time_to_collision: 1.0               # Foxy/Galactic name
@@ -92,11 +92,11 @@ controller_server:
       use_regulated_linear_velocity_scaling: true
       use_cost_regulated_linear_velocity_scaling: false
       regulated_linear_scaling_min_radius: 0.9
-      regulated_linear_scaling_min_speed: 0.25
-      use_rotate_to_heading: true
+      regulated_linear_scaling_min_speed: 0.8  # floor when slowing for curves or obstacles
+      use_rotate_to_heading: false  # Ackermann steering cannot rotate in place
       rotate_to_heading_min_angle: 0.785
       rotate_to_heading_angular_vel: 1.0
-      max_angular_accel: 1.0
+      max_angular_accel: 2.0
       allow_reversing: false        # CHANGED: cannot be true together with use_rotate_to_heading
 
 local_costmap:
@@ -107,27 +107,22 @@ local_costmap:
       robot_base_frame: base_link
       transform_tolerance: 0.5      # CHANGED
       rolling_window: true
+      track_unknown_space: true
       width: 8
       height: 8
       resolution: 0.05
       robot_radius: 0.35
       update_frequency: 10.0
       publish_frequency: 5.0
-      plugins: ["obstacle_layer", "inflation_layer"]
-      obstacle_layer:
-        plugin: "nav2_costmap_2d::ObstacleLayer"
+      plugins: ["depth_grid_layer", "inflation_layer"]
+      depth_grid_layer:
+        plugin: "nav2_costmap_2d::StaticLayer"
         enabled: true
-        observation_sources: depth_scan
-        depth_scan:
-          topic: /scan
-          sensor_frame: zed_depth_scan_frame   # CHANGED: explicit
-          data_type: "LaserScan"
-          marking: true
-          clearing: true
-          min_obstacle_height: -0.5   # CHANGED: tiny IMU roll/pitch made z slightly negative
-          max_obstacle_height: 2.0    # and the default 0.0 filter dropped the obstacles
-          obstacle_max_range: 8.0
-          raytrace_max_range: 10.0
+        map_topic: /depth_occupancy_grid
+        map_subscribe_transient_local: true
+        subscribe_to_updates: false
+        trinary_costmap: true
+        lethal_cost_threshold: 100
       inflation_layer:
         plugin: "nav2_costmap_2d::InflationLayer"
         cost_scaling_factor: 3.0
@@ -146,21 +141,15 @@ global_costmap:
       resolution: 0.05
       robot_radius: 0.35            # CHANGED: was missing, so planner used the 0.1 default
       track_unknown_space: true
-      plugins: ["obstacle_layer", "inflation_layer"]
-      obstacle_layer:
-        plugin: "nav2_costmap_2d::ObstacleLayer"
+      plugins: ["depth_grid_layer", "inflation_layer"]
+      depth_grid_layer:
+        plugin: "nav2_costmap_2d::StaticLayer"
         enabled: true
-        observation_sources: depth_scan
-        depth_scan:
-          topic: /scan
-          sensor_frame: zed_depth_scan_frame   # CHANGED
-          data_type: "LaserScan"
-          marking: true
-          clearing: true
-          min_obstacle_height: -0.5   # CHANGED
-          max_obstacle_height: 2.0    # CHANGED
-          obstacle_max_range: 8.0
-          raytrace_max_range: 10.0
+        map_topic: /depth_occupancy_grid
+        map_subscribe_transient_local: true
+        subscribe_to_updates: false
+        trinary_costmap: true
+        lethal_cost_threshold: 100
       inflation_layer:
         plugin: "nav2_costmap_2d::InflationLayer"
         cost_scaling_factor: 3.0

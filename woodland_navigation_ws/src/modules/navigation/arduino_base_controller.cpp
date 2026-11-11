@@ -163,6 +163,13 @@ private:
                 -max_steering_angle_deg_,
                 max_steering_angle_deg_);
         }
+        else
+        {
+            steering_angle_deg = std::clamp(
+                message->angular.z * 180.0 / M_PI,
+                -max_steering_angle_deg_,
+                max_steering_angle_deg_);
+        }
 
         const double servo_angle = servo_center_ +
             steering_sign_ * steering_angle_deg *

@@ -9,6 +9,9 @@ from launch_ros.substitutions import FindPackageShare
 def generate_launch_description():
     package_share = FindPackageShare("woodland_navigation")
     nav2_share = FindPackageShare("nav2_bringup")
+    nav2_params = PathJoinSubstitution([
+        package_share, "config", "nav2_params.yaml"
+    ])
 
     camera_arguments = {
         name: LaunchConfiguration(name)
@@ -87,6 +90,12 @@ def generate_launch_description():
             }],
         ),
         Node(
+            package="woodland_navigation",
+            executable="depth_occupancy_grid.py",
+            name="depth_occupancy_grid",
+            output="screen",
+        ),
+        Node(
             package="slam_toolbox",
             executable="async_slam_toolbox_node",
             name="slam_toolbox",
@@ -106,9 +115,7 @@ def generate_launch_description():
             launch_arguments={
                 "use_sim_time": "false",
                 "autostart": "true",
-                "params_file": PathJoinSubstitution([
-                    package_share, "config", "nav2_params.yaml"
-                ]),
+                "params_file": nav2_params,
                 "map_subscribe_transient_local": "true",
             }.items(),
         ),

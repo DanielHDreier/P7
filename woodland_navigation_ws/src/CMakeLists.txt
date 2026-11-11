@@ -161,6 +161,7 @@ install(PROGRAMS
 
 install(PROGRAMS
     scripts/navigate_to_pose.py
+    scripts/depth_occupancy_grid.py
     DESTINATION lib/${PROJECT_NAME}
 )
 

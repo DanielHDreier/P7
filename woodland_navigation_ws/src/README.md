@@ -9,8 +9,56 @@ sudo apt install ros-foxy-depthimage-to-laserscan
 ```
 
 The ZED node publishes its depth image on `/depth/image_rect_raw` and matching
-calibration on `/depth/camera_info`. The launch converts those to `/scan` for
-SLAM and Nav2; `/points` is not used by this mapping pipeline.
+calibration on `/depth/camera_info`. Nav2 obstacle avoidance uses the
+depth-derived occupancy grid; the launch also converts depth to `/scan` for
+SLAM. `/points` is not used by this mapping pipeline.
+
+## System architecture
+
+```mermaid
+flowchart LR
+    camera["ZED camera<br/>depth + CameraInfo"]
+    camera_tf["Camera-to-base TF"]
+    grid_node["Depth occupancy-grid node<br/>project, transform, filter, ray-trace"]
+    grid["/depth_occupancy_grid<br/>OccupancyGrid in base_link"]
+    costmaps["Nav2 local + global costmaps<br/>static + inflation layers"]
+    planner["Nav2 planner<br/>NavFn"]
+    controller["RPP controller"]
+    base["Arduino base controller"]
+    ugv["UGV motors"]
+
+    scan_converter["Depth to LaserScan"]
+    scan["/scan"]
+    slam["SLAM Toolbox"]
+    map["/map + map-to-odom TF"]
+    rviz["RViz goals / map"]
+
+    imu["IMU"]
+    features["ZED visual features"]
+    motion["Motion estimation"]
+    fusion["Odometry fusion"]
+    odom["/odometry/filtered<br/>+ odom-to-base TF"]
+
+    camera -->|"depth + calibration"| grid_node
+    camera_tf --> grid_node
+    grid_node --> grid --> costmaps --> planner --> controller
+    controller -->|"/cmd_vel"| base --> ugv
+
+    camera -->|"depth"| scan_converter --> scan --> slam
+    slam --> map
+    map --> rviz
+    map -->|"goal/map transforms"| planner
+    camera -->|"images"| features --> motion
+    imu --> fusion
+    motion -->|"visual odometry"| fusion
+    fusion --> odom
+    odom --> costmaps
+    odom --> controller
+```
+
+Nav2 uses the occupancy grid as its only obstacle source. `/scan` is kept for
+SLAM and AMCL localization, while filtered odometry and TF provide the robot
+pose used by navigation.
 
 Build and source the workspace. Start online SLAM, Nav2, the ZED/odometry
 nodes, depth conversion, and RViz together:
@@ -41,6 +89,9 @@ ros2 launch woodland_navigation online_navigation_rviz.launch.py \
 The controller converts Nav2 `/cmd_vel` messages into the Arduino serial
 protocol and stops the motor when commands time out. Use the actual device path
 if the Arduino appears as `/dev/ttyACM1` or another port.
+The RPP controller is configured not to rotate in place; this base must move
+forward or reverse to change its heading. Enable motor output explicitly when
+you are ready to test.
 
 No pre-made map is required. SLAM builds a map in `/map` while you drive. In
 RViz, select the **Nav2 Goal** tool, then click and drag on the map to choose a
@@ -90,6 +141,21 @@ The first two commands must report `active`. If `/map` has no message or the
 TF command cannot find `odom` to `base_link`, Nav2 cannot create a path and
 will not publish motor commands. Let the camera and IMU run until those checks
 pass, then choose a goal inside the mapped free space.
+
+### Depth occupancy-grid obstacle mapping
+
+The navigation launches start `depth_occupancy_grid.py`, which projects
+sampled depth pixels using camera calibration, transforms them into `base_link`,
+ray-traces observed space as free, and marks points between 0.10 m and 1.8 m
+above the base as occupied. It publishes the rolling 8 m by 8 m grid on
+`/depth_occupancy_grid`; the local and global Nav2 costmaps consume it through
+a static layer and keep unobserved cells unknown. The `/scan` conversion is
+retained for SLAM and AMCL only, not as a Nav2 obstacle source.
+
+This implementation uses a fixed base-frame height filter rather than
+terrain-plane fitting; tune the height limits for the camera mount and test
+carefully on uneven ground. For saved-map navigation, start
+`sensors.launch.py` separately before `navigation.launch.py`.
 
 The odometry filter publishes `/odometry/filtered`, and the Nav2 controller
 must subscribe to that same topic. Verify after launch with
@@ -239,11 +305,15 @@ source ~/P7/woodland_navigation_ws/install/setup.bash
 ros2 run woodland_navigation drive_keyboard.py
 ```
 
-Use **W/S** to drive forward/reverse, **A/D** to steer left/right, **Space** to
-stop, and **Q** to quit. The driver stops automatically if it stops receiving
-key presses. Use `--speed`, `--turn-rate`, and `--deadman` to adjust its
-conservative defaults. Run it in the SSH terminal itself, not as a background
-process, so its keyboard input and stop-on-exit behavior work.
+Use **W/S** to drive forward/reverse and hold **A/D** to smoothly steer left or
+right while stopped. The steering moves progressively toward its limit instead
+of jumping to a fixed angle, then smoothly returns to center one second after
+A/D input stops. While moving, A/D steers as before. Space stops and centers
+the steering, and Q quits. If key presses stop, forward/reverse motion stops
+after the shorter drive deadman interval. Use `--speed`, `--turn-rate`,
+`--steering-rate-deg-s`, `--steering-deadman`, and `--deadman` to adjust the
+defaults. Run it in the SSH terminal itself, not as a background process, so
+its keyboard input and stop-on-exit behavior work.
 
 ## Record a drive and replay it
 
