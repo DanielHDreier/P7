@@ -41,6 +41,7 @@ std::condition_variable cond;
 Frame shared;
 bool fresh = false;
 std::atomic<bool> running{true};
+std::atomic<bool> camera_lost{false};
 
 sensor_msgs::msg::Image makeDepthImage(
     const cv::Mat &depth,
@@ -76,6 +77,7 @@ void captureLoop(
     sl::Mat g, d;
     Frame f;
     auto next = Clock::now();
+    auto last_success = Clock::now();
     while (running && rclcpp::ok())
     {
         const auto err = zed.grab();
@@ -86,9 +88,24 @@ void captureLoop(
         }
         if (err != sl::ERROR_CODE::SUCCESS)
         {
+            RCLCPP_WARN_THROTTLE(node->get_logger(), *node->get_clock(), 1000,
+                                 "ZED grab failed: %s", sl::toString(err).c_str());
+            // Camera dropped off USB (or stopped delivering frames): exit so the
+            // launch file respawns the node and it re-opens the camera.
+            if (!playback && Clock::now() - last_success > 3s)
+            {
+                RCLCPP_ERROR(node->get_logger(),
+                             "No frames from ZED for 3 s (%s); exiting so the node restarts. "
+                             "Check `lsusb -t`: the ZED must be on the USB 3 bus (5000M).",
+                             sl::toString(err).c_str());
+                camera_lost = true;
+                running = false;
+                break;
+            }
             std::this_thread::sleep_for(5ms);
             continue;
         }
+        last_success = Clock::now();
 
         f.stamp_ns = node->now().nanoseconds();
         zed.retrieveImage(g, sl::VIEW::LEFT_GRAY, sl::MEM::CPU); // grayscale straight from the SDK
@@ -253,7 +270,7 @@ int main(int argc, char *argv[])
     int n = 0;
     std::size_t frames = 0;
     const auto t0 = Clock::now();
-    while (rclcpp::ok())
+    while (rclcpp::ok() && running)
     {
         rclcpp::spin_some(node);
         {
@@ -306,5 +323,5 @@ int main(int argc, char *argv[])
     sift.uninit(0);
     zed.close();
     rclcpp::shutdown();
-    return 0;
+    return camera_lost ? 2 : 0;
 }

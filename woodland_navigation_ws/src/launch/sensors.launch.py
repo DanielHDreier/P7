@@ -79,6 +79,9 @@ def generate_launch_description():
             executable="zed_sdk",
             name="feature_publisher",
             output="screen",
+            # Restart if the camera fails to open or drops off USB.
+            respawn=True,
+            respawn_delay=3.0,
         ),
         Node(
             package="woodland_navigation",
@@ -105,6 +108,9 @@ def generate_launch_description():
                 "stationary_speed_threshold": stationary_speed_threshold,
                 "stationary_gyro_threshold": stationary_gyro_threshold,
                 "auto_calibrate_gyro_bias": auto_calibrate_gyro_bias,
+                # Accelerometer integration drifted to -0.2 m/s while standing
+                # still, which made RPP cap its speed command at ~0.05 m/s.
+                "use_imu_acceleration": False,
                 "debug_motion": debug_motion,
             }],
         ),

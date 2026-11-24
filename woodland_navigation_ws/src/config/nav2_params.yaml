@@ -20,12 +20,13 @@ map_server:
 bt_navigator:
   ros__parameters:
     use_sim_time: false
-    global_frame: odom
+    global_frame: map
     robot_base_frame: base_link
     odom_topic: /odometry/filtered
     transform_tolerance: 0.5        # CHANGED: 0.1-0.3 is too tight on a loaded Xavier
     # CHANGED: Foxy/Galactic need this key to exist so the launch file can fill in
     # the real path. Humble and later ignore it.
+    # Overridden by the launch files with config/navigate_ackermann.xml (no Spin).
     default_bt_xml_filename: "navigate_w_replanning_and_recovery.xml"
     # Explicit list required on Foxy: the built-in default references a library
     # (nav2_change_goal_node_bt_node) that is not in the Foxy binary release.
@@ -70,35 +71,40 @@ controller_server:
       movement_time_allowance: 10.0
     goal_checker:
       plugin: "nav2_controller::SimpleGoalChecker"
-      xy_goal_tolerance: 0.25
-      yaw_goal_tolerance: 0.25
+      xy_goal_tolerance: 0.3        # was 0.25
+      yaw_goal_tolerance: 3.14       # ignore heading: Ackermann cannot turn in place to fix yaw
       stateful: true
     FollowPath:
       plugin: "nav2_regulated_pure_pursuit_controller::RegulatedPurePursuitController"
-      desired_linear_vel: 5.0
-      max_linear_accel: 5.0
-      max_linear_decel: 5.0
+      desired_linear_vel: 0.5        # = base_controller max_linear_speed; higher is clamped there
+      max_linear_accel: 0.5
+      max_linear_decel: 0.5
       lookahead_dist: 0.6
       min_lookahead_dist: 0.3
       max_lookahead_dist: 0.9
       lookahead_time: 1.5
       transform_tolerance: 0.5      # CHANGED: was 0.1, causes TF extrapolation failures
       use_velocity_scaled_lookahead_dist: false
-      min_approach_linear_velocity: 1.8        # raised so the motors still turn near the goal
+      min_approach_linear_velocity: 0.15       # min_start_pwm in the base controller keeps the motor turning
       approach_velocity_scaling_dist: 0.6
       use_collision_detection: true
       max_allowed_time_to_collision: 1.0               # Foxy/Galactic name
       max_allowed_time_to_collision_up_to_carrot: 1.0  # Humble name
       use_regulated_linear_velocity_scaling: true
       use_cost_regulated_linear_velocity_scaling: false
-      regulated_linear_scaling_min_radius: 0.9
-      regulated_linear_scaling_min_speed: 0.8  # floor when slowing for curves or obstacles
+      regulated_linear_scaling_min_radius: 1.5   # slow down below this; min turning radius is 0.49/tan(35deg) = 0.70 m
+      regulated_linear_scaling_min_speed: 0.15 # floor when slowing for curves; must be < desired_linear_vel
       use_rotate_to_heading: false  # Ackermann steering cannot rotate in place
       rotate_to_heading_min_angle: 0.785
-      rotate_to_heading_angular_vel: 1.0
+      rotate_to_heading_angular_vel: 0.5
       max_angular_accel: 2.0
       allow_reversing: false        # CHANGED: cannot be true together with use_rotate_to_heading
 
+# Obstacles come from depth_occupancy_grid.py as height-filtered PointCloud2s
+# (ground and floor are removed there). ObstacleLayer marks obstacles and
+# ray-traces free space, and keeps memory inside the costmap.
+#   /depth_obstacles : points that mark AND clear
+#   /depth_free      : ground points that only clear
 local_costmap:
   local_costmap:
     ros__parameters:
@@ -107,49 +113,100 @@ local_costmap:
       robot_base_frame: base_link
       transform_tolerance: 0.5      # CHANGED
       rolling_window: true
-      track_unknown_space: true
-      width: 8
-      height: 8
+      width: 6
+      height: 6
       resolution: 0.05
-      robot_radius: 0.35
+      # 0.70 m long x 0.40 m wide box, base_link at its centre (x forward)
+      footprint: "[[0.30, 0.20], [0.30, -0.20], [-0.40, -0.20], [-0.40, 0.20]]"
       update_frequency: 10.0
       publish_frequency: 5.0
-      plugins: ["depth_grid_layer", "inflation_layer"]
-      depth_grid_layer:
-        plugin: "nav2_costmap_2d::StaticLayer"
+      plugins: ["obstacle_layer", "inflation_layer"]
+      obstacle_layer:
+        plugin: "nav2_costmap_2d::ObstacleLayer"
         enabled: true
-        map_topic: /depth_occupancy_grid
-        map_subscribe_transient_local: true
-        subscribe_to_updates: false
-        trinary_costmap: true
-        lethal_cost_threshold: 100
+        observation_sources: depth_obstacles depth_free
+        depth_obstacles:
+          topic: /depth_obstacles
+          sensor_frame: base_link
+          data_type: "PointCloud2"
+          marking: true
+          clearing: true
+          min_obstacle_height: -1.0
+          max_obstacle_height: 2.5
+          obstacle_range: 7.5
+          raytrace_range: 8.0
+          observation_persistence: 0.0
+          expected_update_rate: 0.0
+        depth_free:
+          topic: /depth_free
+          sensor_frame: base_link
+          data_type: "PointCloud2"
+          marking: false
+          clearing: true
+          min_obstacle_height: -1.0
+          max_obstacle_height: 2.5
+          obstacle_range: 7.5
+          raytrace_range: 8.0
+          observation_persistence: 0.0
+          expected_update_rate: 0.0
       inflation_layer:
         plugin: "nav2_costmap_2d::InflationLayer"
         cost_scaling_factor: 3.0
-        inflation_radius: 0.55      # CHANGED: must be larger than robot_radius (0.35)
+        inflation_radius: 0.55      # half-diagonal of the 0.70 x 0.40 box is 0.40 m
 
+# Global costmap lives in the SLAM `map` frame: static_layer shows the growing
+# slam_toolbox map, obstacle_layer adds what the depth camera sees right now.
 global_costmap:
   global_costmap:
     ros__parameters:
       use_sim_time: false
-      global_frame: odom
+      global_frame: map
       robot_base_frame: base_link
       transform_tolerance: 0.5      # CHANGED
+      # Rolling window: the SLAM map starts tiny with the robot on its edge, so a
+      # map-sized costmap reports "Robot is out of bounds". StaticLayer still
+      # copies /map into this window.
       rolling_window: true
       width: 30
       height: 30
       resolution: 0.05
-      robot_radius: 0.35            # CHANGED: was missing, so planner used the 0.1 default
+      footprint: "[[0.35, 0.20], [0.35, -0.20], [-0.35, -0.20], [-0.35, 0.20]]"  # 0.70 x 0.40 m box
       track_unknown_space: true
-      plugins: ["depth_grid_layer", "inflation_layer"]
-      depth_grid_layer:
+      update_frequency: 2.0
+      publish_frequency: 1.0
+      plugins: ["static_layer", "obstacle_layer", "inflation_layer"]
+      static_layer:
         plugin: "nav2_costmap_2d::StaticLayer"
-        enabled: true
-        map_topic: /depth_occupancy_grid
         map_subscribe_transient_local: true
-        subscribe_to_updates: false
-        trinary_costmap: true
-        lethal_cost_threshold: 100
+        subscribe_to_updates: true
+      obstacle_layer:
+        plugin: "nav2_costmap_2d::ObstacleLayer"
+        enabled: true
+        observation_sources: depth_obstacles depth_free
+        depth_obstacles:
+          topic: /depth_obstacles
+          sensor_frame: base_link
+          data_type: "PointCloud2"
+          marking: true
+          clearing: true
+          min_obstacle_height: -1.0
+          max_obstacle_height: 2.5
+          obstacle_range: 7.5
+          raytrace_range: 8.0
+          observation_persistence: 0.0
+          expected_update_rate: 0.0
+        depth_free:
+          topic: /depth_free
+          sensor_frame: base_link
+          data_type: "PointCloud2"
+          marking: false
+          clearing: true
+          min_obstacle_height: -1.0
+          max_obstacle_height: 2.5
+          obstacle_range: 7.5
+          raytrace_range: 8.0
+          observation_persistence: 0.0
+          expected_update_rate: 0.0
       inflation_layer:
         plugin: "nav2_costmap_2d::InflationLayer"
         cost_scaling_factor: 3.0
@@ -160,11 +217,43 @@ planner_server:
     use_sim_time: false
     expected_planner_frequency: 5.0
     planner_plugins: ["GridBased"]
+    # Hybrid-A* (Smac, SE2): plans paths the car can actually drive, using a
+    # minimum turning radius, and collision-checks the box footprint at every
+    # heading. To go back to plain grid A*, use:
+    #   plugin: "nav2_navfn_planner/NavfnPlanner", use_astar: true
     GridBased:
-      plugin: "nav2_navfn_planner/NavfnPlanner"
+      plugin: "smac_planner/SmacPlanner"
       tolerance: 0.5
-      use_astar: false
-      allow_unknown: true
+      allow_unknown: true             # SLAM map is still growing
+      downsample_costmap: false       # true is the suspected cause of a Foxy planner_server segfault
+      downsampling_factor: 1
+      max_iterations: 1000000
+      max_on_approach_iterations: 1000
+      max_planning_time_ms: 2000.0
+      motion_model_for_search: "DUBIN"  # forward only (Foxy RPP cannot reverse)
+      angle_quantization_bins: 72       # 5 degree heading steps
+      # wheelbase / tan(max steering) = 0.49 / tan(35 deg) = 0.70 m, plus margin
+      minimum_turning_radius: 0.9
+      analytic_expansion_ratio: 3.5
+      reverse_penalty: 2.0
+      change_penalty: 0.15
+      non_straight_penalty: 1.10      # prefer straight driving over gentle wiggles
+      cost_penalty: 1.5               # stay further from obstacles
+      smooth_path: true
+      smoother:
+        smoother:
+          w_curve: 30.0
+          w_dist: 0.0
+          w_smooth: 30000.0
+          w_cost: 0.025
+          cost_scaling_factor: 10.0
+        optimizer:
+          max_time: 0.10
+          max_iterations: 500
+          debug_optimizer: false
+          gradient_tol: 1.0e-10
+          fn_tol: 1.0e-7
+          param_tol: 1.0e-15
 
 # Foxy / Galactic
 recoveries_server:
@@ -176,10 +265,11 @@ recoveries_server:
     global_frame: odom
     robot_base_frame: base_link
     transform_tolerance: 0.5
-    recovery_plugins: ["spin", "backup", "wait"]
+    # Foxy's BackUp BT node calls the action "back_up", so the plugin must use that name
+    recovery_plugins: ["spin", "back_up", "wait"]
     spin:
       plugin: "nav2_recoveries/Spin"
-    backup:
+    back_up:
       plugin: "nav2_recoveries/BackUp"
     wait:
       plugin: "nav2_recoveries/Wait"

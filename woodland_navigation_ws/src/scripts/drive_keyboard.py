@@ -31,7 +31,20 @@ def parse_args():
         "--turn-rate",
         type=positive_float,
         default=0.3,
-        help="left/right angular velocity in rad/s",
+        help="unused, kept so old commands still work; use --max-steering-deg",
+    )
+    parser.add_argument(
+        "--max-steering-deg",
+        type=positive_float,
+        default=35.0,
+        help="steering angle for A/D (also capped by max_steering_angle_deg "
+        "in base_controller.yaml)",
+    )
+    parser.add_argument(
+        "--wheelbase",
+        type=positive_float,
+        default=0.49,
+        help="wheelbase in m; must match wheelbase_m in base_controller.yaml",
     )
     parser.add_argument(
         "--steering-rate-deg-s",
@@ -113,13 +126,9 @@ def main():
                     elif key == "a":
                         steering_direction = 1
                         last_steering_key_time = time.monotonic()
-                        if linear != 0.0:
-                            angular = args.turn_rate
                     elif key == "d":
                         steering_direction = -1
                         last_steering_key_time = time.monotonic()
-                        if linear != 0.0:
-                            angular = -args.turn_rate
 
             now = time.monotonic()
             delta_time = min(now - last_update_time, 0.1)
@@ -135,7 +144,7 @@ def main():
                     and now - last_steering_key_time <= args.steering_deadman
                 )
                 target_angle = (
-                    steering_direction * math.radians(30.0)
+                    steering_direction * math.radians(args.max_steering_deg)
                     if steering_input_active
                     else 0.0
                 )
@@ -151,8 +160,12 @@ def main():
                     )
                 angular = stopped_steering_angle
             else:
+                # The base controller steers atan(wheelbase * angular / linear),
+                # so this gives exactly max_steering_deg, forwards and reverse.
                 angular = (
-                    steering_direction * args.turn_rate
+                    steering_direction * linear
+                    * math.tan(math.radians(args.max_steering_deg))
+                    / args.wheelbase
                     if steering_direction
                     else 0.0
                 )

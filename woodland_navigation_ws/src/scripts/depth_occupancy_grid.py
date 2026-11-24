@@ -1,13 +1,19 @@
 #!/usr/bin/env python3
 
 import math
+import time
 
 import numpy as np
 import rclpy
 from nav_msgs.msg import OccupancyGrid
 from rclpy.node import Node
-from rclpy.qos import DurabilityPolicy, QoSProfile, ReliabilityPolicy
-from sensor_msgs.msg import CameraInfo, Image
+from rclpy.qos import (
+    DurabilityPolicy,
+    QoSProfile,
+    ReliabilityPolicy,
+    qos_profile_sensor_data,
+)
+from sensor_msgs.msg import CameraInfo, Image, PointCloud2, PointField
 from tf2_ros import Buffer, TransformException, TransformListener
 
 
@@ -45,6 +51,9 @@ class DepthOccupancyGrid(Node):
         )
         self.pixel_stride = max(1, int(self.get_parameter("pixel_stride").value))
         self.camera_info = None
+        self.camera_info_logged = False
+        self.depth_logged = False
+        self.last_grid_status_time = time.monotonic() - 5.0
 
         self.tf_buffer = Buffer()
         self.tf_listener = TransformListener(self.tf_buffer, self)
@@ -56,21 +65,39 @@ class DepthOccupancyGrid(Node):
         self.grid_publisher = self.create_publisher(
             OccupancyGrid, self.get_parameter("grid_topic").value, map_qos
         )
+        self.declare_parameter("obstacle_cloud_topic", "/depth_obstacles")
+        self.declare_parameter("free_cloud_topic", "/depth_free")
+        self.declare_parameter("min_free_height", -0.5)
+        self.min_free_height = float(self.get_parameter("min_free_height").value)
+        self.obstacle_cloud_publisher = self.create_publisher(
+            PointCloud2, self.get_parameter("obstacle_cloud_topic").value, 1
+        )
+        self.free_cloud_publisher = self.create_publisher(
+            PointCloud2, self.get_parameter("free_cloud_topic").value, 1
+        )
+        # Best-effort like depthimage_to_laserscan: a reliable subscription to
+        # 3.7 MB depth frames makes DDS retransmit fragments and can stall.
         self.create_subscription(
             CameraInfo,
             self.get_parameter("camera_info_topic").value,
             self.camera_info_callback,
-            1,
+            qos_profile_sensor_data,
         )
         self.create_subscription(
             Image,
             self.get_parameter("depth_topic").value,
             self.depth_callback,
-            1,
+            qos_profile_sensor_data,
         )
 
     def camera_info_callback(self, message):
         self.camera_info = message
+        if not self.camera_info_logged:
+            self.get_logger().info(
+                f"Received CameraInfo {message.width}x{message.height} "
+                f"in {message.header.frame_id}"
+            )
+            self.camera_info_logged = True
 
     @staticmethod
     def transform_points(x, y, z, transform):
@@ -91,7 +118,17 @@ class DepthOccupancyGrid(Node):
 
     def depth_callback(self, message):
         if self.camera_info is None:
+            self.get_logger().warning(
+                "Waiting for CameraInfo before processing depth images",
+                throttle_duration_sec=5.0,
+            )
             return
+        if not self.depth_logged:
+            self.get_logger().info(
+                f"Received depth image {message.width}x{message.height}, "
+                f"encoding {message.encoding}, frame {message.header.frame_id}"
+            )
+            self.depth_logged = True
         if message.encoding not in ("32FC1", "16UC1"):
             self.get_logger().error(
                 f"Unsupported depth encoding {message.encoding!r}; expected 32FC1 or 16UC1"
@@ -163,7 +200,45 @@ class DepthOccupancyGrid(Node):
         )
         self.publish_grid(message, transform.translation, x, y, z)
 
+    def make_cloud(self, stamp, x, y, z):
+        points = np.stack((x, y, z), axis=1).astype(np.float32)
+        message = PointCloud2()
+        message.header.stamp = stamp
+        message.header.frame_id = self.target_frame
+        message.height = 1
+        message.width = points.shape[0]
+        message.fields = [
+            PointField(name=n, offset=4 * i, datatype=PointField.FLOAT32, count=1)
+            for i, n in enumerate("xyz")
+        ]
+        message.is_bigendian = False
+        message.point_step = 12
+        message.row_step = 12 * points.shape[0]
+        message.is_dense = True
+        message.data = points.tobytes()
+        return message
+
+    def publish_clouds(self, stamp, x, y, z):
+        """Obstacles mark+clear in Nav2; ground points only clear."""
+        inside = (
+            (np.abs(x) < 0.5 * self.width * self.resolution)
+            & (np.abs(y) < 0.5 * self.height * self.resolution)
+        )
+        obstacles = (
+            inside
+            & (z >= self.min_obstacle_height)
+            & (z <= self.max_obstacle_height)
+        )
+        ground = inside & (z >= self.min_free_height) & (z < self.min_obstacle_height)
+        self.obstacle_cloud_publisher.publish(
+            self.make_cloud(stamp, x[obstacles], y[obstacles], z[obstacles])
+        )
+        self.free_cloud_publisher.publish(
+            self.make_cloud(stamp, x[ground], y[ground], z[ground])
+        )
+
     def publish_grid(self, image, camera_origin, x, y, z):
+        self.publish_clouds(image.header.stamp, x, y, z)
         origin_x = -0.5 * self.width * self.resolution
         origin_y = -0.5 * self.height * self.resolution
         origin_grid_x = math.floor((camera_origin.x - origin_x) / self.resolution)
@@ -257,6 +332,16 @@ class DepthOccupancyGrid(Node):
         message.info.origin.orientation.w = 1.0
         message.data = grid.reshape(-1).tolist()
         self.grid_publisher.publish(message)
+        now = time.monotonic()
+        if now - self.last_grid_status_time >= 5.0:
+            occupied = int(np.count_nonzero(grid == 100))
+            free = int(np.count_nonzero(grid == 0))
+            unknown = int(np.count_nonzero(grid == -1))
+            self.get_logger().info(
+                f"Published {self.width}x{self.height} depth grid: "
+                f"{occupied} occupied, {free} free, {unknown} unknown cells"
+            )
+            self.last_grid_status_time = now
 
 
 def main(args=None):

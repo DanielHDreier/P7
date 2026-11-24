@@ -1,5 +1,6 @@
 from launch import LaunchDescription
-from launch.actions import DeclareLaunchArgument, IncludeLaunchDescription
+from launch.actions import DeclareLaunchArgument, IncludeLaunchDescription, TimerAction
+from launch.conditions import IfCondition, LaunchConfigurationEquals
 from launch.launch_description_sources import PythonLaunchDescriptionSource
 from launch.substitutions import LaunchConfiguration, PathJoinSubstitution
 from launch_ros.actions import Node
@@ -95,7 +96,21 @@ def generate_launch_description():
             name="depth_occupancy_grid",
             output="screen",
         ),
+        DeclareLaunchArgument(
+            "map_source",
+            default_value="slam",
+            description="slam: slam_toolbox builds /map from /scan. "
+                        "odom_grid: odom_occupancy_map.py builds /map from the depth grids",
+        ),
+        DeclareLaunchArgument(
+            "slam_correction",
+            default_value="false",
+            description="Only with map_source:=slam. false: SLAM only builds the map and "
+                        "the pose is purely the Kalman odometry (map -> odom stays identity). "
+                        "true: SLAM scan matching / loop closing also corrects the pose",
+        ),
         Node(
+            condition=LaunchConfigurationEquals("map_source", "slam"),
             package="slam_toolbox",
             executable="async_slam_toolbox_node",
             name="slam_toolbox",
@@ -104,22 +119,74 @@ def generate_launch_description():
                 PathJoinSubstitution([
                     package_share, "config", "slam_params.yaml"
                 ]),
+                {
+                    # Without scan matching / loop closing, Karto inserts each scan
+                    # at the odometry pose, so the map is drawn on our Kalman pose.
+                    "use_scan_matching": LaunchConfiguration("slam_correction"),
+                    "do_loop_closing": LaunchConfiguration("slam_correction"),
+                },
             ],
         ),
-        IncludeLaunchDescription(
-            PythonLaunchDescriptionSource(
-                PathJoinSubstitution([
-                    nav2_share, "launch", "navigation_launch.py"
-                ])
-            ),
-            launch_arguments={
-                "use_sim_time": "false",
-                "autostart": "true",
-                "params_file": nav2_params,
-                "map_subscribe_transient_local": "true",
-            }.items(),
+        # odom_grid: nothing publishes map -> odom, so pin it to identity; Nav2,
+        # RViz and nav_terminal.py keep working in the map frame.
+        Node(
+            condition=LaunchConfigurationEquals("map_source", "odom_grid"),
+            package="tf2_ros",
+            executable="static_transform_publisher",
+            name="map_to_odom_identity",
+            arguments=["0", "0", "0", "0", "0", "0", "map", "odom"],
+        ),
+        # odom_grid: build /map from the depth grids placed with the Kalman pose;
+        # Nav2's static layer turns it into costs.
+        Node(
+            condition=LaunchConfigurationEquals("map_source", "odom_grid"),
+            package="woodland_navigation",
+            executable="odom_occupancy_map.py",
+            name="odom_occupancy_map",
+            output="screen",
+        ),
+        DeclareLaunchArgument(
+            "nav2_start_delay",
+            default_value="5.0",
+            description="Seconds to wait for sensors/SLAM before starting Nav2",
+        ),
+        # Nav2 is started a little later and brought up by our own lifecycle
+        # starter (autostart=false). On Foxy the stock lifecycle_manager can hang
+        # forever on a dropped service request; the starter times out and retries.
+        TimerAction(
+            period=LaunchConfiguration("nav2_start_delay"),
+            actions=[
+                IncludeLaunchDescription(
+                    PythonLaunchDescriptionSource(
+                        PathJoinSubstitution([
+                            nav2_share, "launch", "navigation_launch.py"
+                        ])
+                    ),
+                    launch_arguments={
+                        "use_sim_time": "false",
+                        "autostart": "false",
+                        "params_file": nav2_params,
+                        "default_bt_xml_filename": PathJoinSubstitution([
+                            package_share, "config", "navigate_ackermann.xml"
+                        ]),
+                        "map_subscribe_transient_local": "true",
+                    }.items(),
+                ),
+                Node(
+                    package="woodland_navigation",
+                    executable="nav2_lifecycle_starter.py",
+                    name="nav2_lifecycle_starter",
+                    output="screen",
+                ),
+            ],
+        ),
+        DeclareLaunchArgument(
+            "use_rviz",
+            default_value="true",
+            description="Start RViz on the robot (set false when using remote_rviz.launch.py on a PC)",
         ),
         Node(
+            condition=IfCondition(LaunchConfiguration("use_rviz")),
             package="rviz2",
             executable="rviz2",
             name="rviz2",

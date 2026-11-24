@@ -4,6 +4,7 @@
 #include <cmath>
 #include <cstring>
 #include <fcntl.h>
+#include <poll.h>
 #include <functional>
 #include <optional>
 #include <stdexcept>
@@ -22,15 +23,15 @@ public:
     {
         serial_device_ = declare_parameter<std::string>(
             "serial_device", "/dev/ttyACM0");
-        wheelbase_ = declare_parameter<double>("wheelbase_m", 0.30);
+        wheelbase_ = declare_parameter<double>("wheelbase_m", 0.49);
         max_linear_speed_ = declare_parameter<double>("max_linear_speed", 0.5);
         max_pwm_ = declare_parameter<int>("max_pwm", 50);
         min_start_pwm_ = declare_parameter<int>("min_start_pwm", 30);
         max_steering_angle_deg_ =
-            declare_parameter<double>("max_steering_angle_deg", 30.0);
+            declare_parameter<double>("max_steering_angle_deg", 25.0);
         servo_center_ = declare_parameter<int>("servo_center", 90);
-        servo_min_ = declare_parameter<int>("servo_min", 60);
-        servo_max_ = declare_parameter<int>("servo_max", 120);
+        servo_min_ = declare_parameter<int>("servo_min", 65);
+        servo_max_ = declare_parameter<int>("servo_max", 115);
         servo_degrees_per_steering_degree_ =
             declare_parameter<double>("servo_degrees_per_steering_degree", 1.0);
         steering_sign_ = declare_parameter<int>("steering_sign", 1);
@@ -40,6 +41,7 @@ public:
         declare_parameter<bool>("enable_motor", false);
 
         validateParameters();
+        target_servo_angle_ = servo_center_;
         openSerialPort();
 
         command_sub_ = create_subscription<geometry_msgs::msg::Twist>(
@@ -154,10 +156,13 @@ private:
         target_pwm_ = motor_sign_ * (velocity < 0.0 ? -pwm : pwm);
 
         double steering_angle_deg = 0.0;
-        if (std::abs(velocity) > 0.02)
+        if (std::abs(message->linear.x) > 0.02)
         {
+            // Use the commanded (unclamped) speed: Nav2 sends angular = linear *
+            // curvature, so this ratio is the path curvature even when the
+            // speed is clamped to max_linear_speed.
             const double steering_angle = std::atan(
-                wheelbase_ * message->angular.z / velocity);
+                wheelbase_ * message->angular.z / message->linear.x);
             steering_angle_deg = std::clamp(
                 steering_angle * 180.0 / M_PI,
                 -max_steering_angle_deg_,
@@ -224,6 +229,18 @@ private:
             else if (count < 0 && errno == EINTR)
             {
                 continue;
+            }
+            else if (count < 0 && (errno == EAGAIN || errno == EWOULDBLOCK))
+            {
+                // USB buffer full: wait briefly rather than leaving half a
+                // line on the wire, which the Arduino would glue onto the
+                // next command and parse as a wrong PWM/servo value.
+                pollfd descriptor{serial_fd_, POLLOUT, 0};
+                if (poll(&descriptor, 1, 50) > 0)
+                {
+                    continue;
+                }
+                return false;
             }
             else
             {

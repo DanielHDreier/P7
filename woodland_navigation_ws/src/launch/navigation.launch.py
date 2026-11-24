@@ -1,5 +1,5 @@
 from launch import LaunchDescription
-from launch.actions import DeclareLaunchArgument, IncludeLaunchDescription
+from launch.actions import DeclareLaunchArgument, IncludeLaunchDescription, TimerAction
 from launch.launch_description_sources import PythonLaunchDescriptionSource
 from launch.substitutions import LaunchConfiguration, PathJoinSubstitution
 from launch_ros.actions import Node
@@ -43,15 +43,41 @@ def generate_launch_description():
             name="depth_occupancy_grid",
             output="screen",
         ),
-        IncludeLaunchDescription(
-            PythonLaunchDescriptionSource(
-                PathJoinSubstitution([nav2_share, "launch", "bringup_launch.py"])
-            ),
-            launch_arguments={
-                "map": map_file,
-                "use_sim_time": "false",
-                "autostart": "true",
-                "params_file": params_file,
-            }.items(),
+        DeclareLaunchArgument(
+            "nav2_start_delay",
+            default_value="3.0",
+            description="Seconds to wait before starting Nav2",
+        ),
+        # autostart=false: nav2_lifecycle_starter brings the nodes up with
+        # timeouts and retries (the Foxy lifecycle_manager can hang at startup).
+        TimerAction(
+            period=LaunchConfiguration("nav2_start_delay"),
+            actions=[
+                IncludeLaunchDescription(
+                    PythonLaunchDescriptionSource(
+                        PathJoinSubstitution([nav2_share, "launch", "bringup_launch.py"])
+                    ),
+                    launch_arguments={
+                        "map": map_file,
+                        "use_sim_time": "false",
+                        "autostart": "false",
+                        "params_file": params_file,
+                        "default_bt_xml_filename": PathJoinSubstitution([
+                            package_share, "config", "navigate_ackermann.xml"
+                        ]),
+                    }.items(),
+                ),
+                Node(
+                    package="woodland_navigation",
+                    executable="nav2_lifecycle_starter.py",
+                    name="nav2_lifecycle_starter",
+                    output="screen",
+                    parameters=[{"node_names": [
+                        "map_server", "amcl",
+                        "controller_server", "planner_server",
+                        "recoveries_server", "bt_navigator", "waypoint_follower",
+                    ]}],
+                ),
+            ],
         ),
     ])

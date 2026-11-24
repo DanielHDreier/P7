@@ -1,16 +1,16 @@
 arduino_base_controller:
   ros__parameters:
     serial_device: /dev/ttyACM0
-    wheelbase_m: 0.30
+    wheelbase_m: 0.49
     max_linear_speed: 0.5
-    max_pwm: 50
-    min_start_pwm: 30
-    max_steering_angle_deg: 30.0
+    max_pwm: 155
+    min_start_pwm: 80
+    max_steering_angle_deg: 35.0
     servo_center: 90
-    servo_min: 60
-    servo_max: 120
+    servo_min: 0
+    servo_max: 180
     servo_degrees_per_steering_degree: 1.0
-    steering_sign: 1
+    steering_sign: -1
     motor_sign: 1
     command_timeout_sec: 0.3
     enable_motor: true

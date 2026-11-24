@@ -162,12 +162,21 @@ install(PROGRAMS
 install(PROGRAMS
     scripts/navigate_to_pose.py
     scripts/depth_occupancy_grid.py
+    scripts/odom_occupancy_map.py
+    scripts/nav2_lifecycle_starter.py
+    scripts/nav_terminal.py
     DESTINATION lib/${PROJECT_NAME}
 )
 
 if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/launch")
     install(DIRECTORY launch/
         DESTINATION share/${PROJECT_NAME}/launch
+    )
+endif()
+
+if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/rviz")
+    install(DIRECTORY rviz/
+        DESTINATION share/${PROJECT_NAME}/rviz
     )
 endif()
 

@@ -25,10 +25,12 @@ flowchart LR
     planner["Nav2 planner<br/>NavFn"]
     controller["RPP controller"]
     base["Arduino base controller"]
+    keyboard["drive_keyboard.py<br/>manual mapping mode"]
     ugv["UGV motors"]
+    bag["record_drive.sh<br/>records all ROS topics"]
 
-    scan_converter["Depth to LaserScan"]
-    scan["/scan"]
+    scan_converter["Depth to LaserScan<br/>SLAM / AMCL only"]
+    scan["/scan<br/>not a Nav2 obstacle source"]
     slam["SLAM Toolbox"]
     map["/map + map-to-odom TF"]
     rviz["RViz goals / map"]
@@ -54,11 +56,18 @@ flowchart LR
     fusion --> odom
     odom --> costmaps
     odom --> controller
+    keyboard -->|"/cmd_vel (manual)"| base
+    camera -.-> bag
+    grid -.-> bag
+    scan -.-> bag
+    odom -.-> bag
+    keyboard -.-> bag
 ```
 
-Nav2 uses the occupancy grid as its only obstacle source. `/scan` is kept for
-SLAM and AMCL localization, while filtered odometry and TF provide the robot
-pose used by navigation.
+Nav2 gets obstacles from the depth camera through `/depth_obstacles` and
+`/depth_free` (height-filtered point clouds) in an `ObstacleLayer`. The global
+costmap runs in the SLAM `map` frame on top of slam_toolbox's `/map`; the local
+costmap is a rolling window in `odom`. `/scan` feeds SLAM and AMCL only.
 
 Build and source the workspace. Start online SLAM, Nav2, the ZED/odometry
 nodes, depth conversion, and RViz together:
@@ -145,17 +154,52 @@ pass, then choose a goal inside the mapped free space.
 ### Depth occupancy-grid obstacle mapping
 
 The navigation launches start `depth_occupancy_grid.py`, which projects
-sampled depth pixels using camera calibration, transforms them into `base_link`,
-ray-traces observed space as free, and marks points between 0.10 m and 1.8 m
-above the base as occupied. It publishes the rolling 8 m by 8 m grid on
-`/depth_occupancy_grid`; the local and global Nav2 costmaps consume it through
-a static layer and keep unobserved cells unknown. The `/scan` conversion is
-retained for SLAM and AMCL only, not as a Nav2 obstacle source.
+sampled depth pixels using camera calibration and transforms them into
+`base_link`. Points between 0.10 m and 1.8 m above the base are published on
+`/depth_obstacles` (mark and clear); ground points below 0.10 m are published
+on `/depth_free` (clear only). Nav2's `ObstacleLayer` ray-traces from these, so
+obstacles persist in the costmap and are cleared when seen free again. The
+8 m robot-centred `/depth_occupancy_grid` is still published for RViz and bag
+debugging, but Nav2 does not use it. `/scan` is retained for SLAM and AMCL.
 
 This implementation uses a fixed base-frame height filter rather than
 terrain-plane fitting; tune the height limits for the camera mount and test
 carefully on uneven ground. For saved-map navigation, start
 `sensors.launch.py` separately before `navigation.launch.py`.
+
+### Record and manually drive a mapping run
+
+`mapping.launch.py` starts the sensors, occupancy-grid generator, SLAM, and
+Arduino base controller, but not Nav2. In one terminal, start it with motor
+output disabled for a sensor-only test:
+
+```bash
+ros2 launch woodland_navigation mapping.launch.py
+```
+
+For physical keyboard driving, use this command instead and test with the
+wheels raised first:
+
+```bash
+ros2 launch woodland_navigation mapping.launch.py enable_motor:=true
+```
+
+In another terminal, record all topics—including depth, `/scan` for SLAM,
+`/depth_occupancy_grid`, odometry, TF, and drive commands:
+
+```bash
+ros2 run woodland_navigation record_drive.sh
+```
+
+In a third interactive terminal, manually drive using the keyboard:
+
+```bash
+ros2 run woodland_navigation drive_keyboard.py --speed 0.1 --turn-rate 0.3
+```
+
+Press **Ctrl-C** in the recording terminal to finish the bag. Do not start the
+Nav2 launch at the same time as manual keyboard driving; both can publish
+`/cmd_vel`.
 
 The odometry filter publishes `/odometry/filtered`, and the Nav2 controller
 must subscribe to that same topic. Verify after launch with

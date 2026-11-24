@@ -8,7 +8,8 @@ from launch_ros.substitutions import FindPackageShare
 
 def generate_launch_description():
     package_share = FindPackageShare("woodland_navigation")
-    slam_share = FindPackageShare("slam_toolbox")
+    serial_device = LaunchConfiguration("serial_device")
+    enable_motor = LaunchConfiguration("enable_motor")
 
     camera_arguments = {
         name: LaunchConfiguration(name)
@@ -33,11 +34,38 @@ def generate_launch_description():
         DeclareLaunchArgument("camera_yaw", default_value="-1.57079632679"),
         DeclareLaunchArgument("camera_pitch", default_value="0.0"),
         DeclareLaunchArgument("camera_roll", default_value="-1.57079632679"),
+        DeclareLaunchArgument(
+            "serial_device",
+            default_value="/dev/ttyACM0",
+            description="Arduino serial device",
+        ),
+        DeclareLaunchArgument(
+            "enable_motor",
+            default_value="false",
+            description="Enable motor output; test with the wheels raised first",
+        ),
         IncludeLaunchDescription(
             PythonLaunchDescriptionSource(
                 PathJoinSubstitution([package_share, "launch", "sensors.launch.py"])
             ),
             launch_arguments=camera_arguments.items(),
+        ),
+        IncludeLaunchDescription(
+            PythonLaunchDescriptionSource(
+                PathJoinSubstitution([
+                    package_share, "launch", "base_controller.launch.py"
+                ])
+            ),
+            launch_arguments={
+                "serial_device": serial_device,
+                "enable_motor": enable_motor,
+            }.items(),
+        ),
+        Node(
+            package="woodland_navigation",
+            executable="depth_occupancy_grid.py",
+            name="depth_occupancy_grid",
+            output="screen",
         ),
         Node(
             package="depthimage_to_laserscan",
@@ -63,10 +91,10 @@ def generate_launch_description():
             name="slam_toolbox",
             output="screen",
             parameters=[
+                # Same SLAM settings as online_navigation_rviz.launch.py, so
+                # maps from manual mapping runs match the navigation mode.
                 PathJoinSubstitution([
-                    slam_share,
-                    "config",
-                    "mapper_params_online_async.yaml",
+                    package_share, "config", "slam_params.yaml"
                 ]),
                 {
                     "use_sim_time": False,

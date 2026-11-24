@@ -321,6 +321,9 @@ int main(int argc, char *argv[])
     catch (const std::exception &e)
     {
         std::cerr << "imu_node: " << e.what() << std::endl;
+        rclcpp::shutdown();
+        return 1;
     }
     rclcpp::shutdown();
+    return 0;
 }

@@ -1,5 +1,6 @@
 #include <Eigen/Cholesky>
 #include <Eigen/Core>
+#include <Eigen/Geometry>
 #include <Eigen/LU>
 
 #include <algorithm>
@@ -25,6 +26,7 @@ using Matrix6d = Eigen::Matrix<double, 6, 6>;
 using Matrix26d = Eigen::Matrix<double, 2, 6>;
 using Matrix2d = Eigen::Matrix2d;
 using Vector2d = Eigen::Vector2d;
+using Vector3d = Eigen::Vector3d;
 using Vector6d = Eigen::Matrix<double, 6, 1>;
 
 enum class FilterType
@@ -83,7 +85,14 @@ public:
         gyro_bias_ = bias;
     }
 
-    void predict(double dt, double measured_yaw_rate)
+    void setVelocityProcessNoise(double noise)
+    {
+        velocity_process_noise_ = noise;
+    }
+
+    // body_acceleration: gravity-compensated planar IMU acceleration in base_link.
+    void predict(double dt, double measured_yaw_rate,
+                 const Vector2d &body_acceleration = Vector2d::Zero())
     {
         if (!(dt > 0.0) || !std::isfinite(dt))
         {
@@ -95,7 +104,8 @@ public:
         const Matrix2d old_rotation = rotation(yaw_);
         position_ += velocity_ * dt;
         const Vector2d old_velocity = velocity_;
-        velocity_ = rotation(delta_yaw) * old_velocity;
+        const Vector2d world_acceleration = old_rotation * body_acceleration;
+        velocity_ = rotation(delta_yaw) * old_velocity + world_acceleration * dt;
         yaw_ = std::remainder(yaw_ + delta_yaw, 2.0 * kPi);
 
         Matrix6d transition = Matrix6d::Identity();
@@ -109,6 +119,9 @@ public:
             transition.block<2, 1>(1, 5) =
                 Vector2d(-body_velocity.y(), body_velocity.x()) * dt;
             transition(0, 5) = -dt;
+            // Body-frame acceleration couples heading error into velocity error.
+            transition.block<2, 1>(1, 0) =
+                Vector2d(-body_acceleration.y(), body_acceleration.x()) * dt;
         }
         else
         {
@@ -118,16 +131,21 @@ public:
             transition.block<2, 2>(3, 3) = rotation(delta_yaw);
             transition.block<2, 1>(3, 5) =
                 rotation(delta_yaw) * Vector2d(old_velocity.y(), -old_velocity.x()) * dt;
+            // d(R(yaw) a dt)/d(yaw)
+            transition.block<2, 1>(3, 2) =
+                Vector2d(-world_acceleration.y(), world_acceleration.x()) * dt;
         }
 
         Matrix6d process_noise = Matrix6d::Zero();
         if (type_ == FilterType::InvariantEkf)
         {
-            process_noise.diagonal() << 1e-3, 0.08, 0.08, 1e-4, 1e-4, 1e-5;
+            process_noise.diagonal() << 1e-3, velocity_process_noise_,
+                velocity_process_noise_, 1e-4, 1e-4, 1e-5;
         }
         else
         {
-            process_noise.diagonal() << 1e-4, 1e-4, 1e-3, 0.08, 0.08, 1e-5;
+            process_noise.diagonal() << 1e-4, 1e-4, 1e-3, velocity_process_noise_,
+                velocity_process_noise_, 1e-5;
         }
         covariance_ =
             transition * covariance_ * transition.transpose() + process_noise * dt;
@@ -189,9 +207,21 @@ public:
         return true;
     }
 
+    // Set the world-frame velocity from a body-frame value and make the filter
+    // uncertain about it, so the next real measurement is not gated out
+    // against a falsely confident value.
+    void resetVelocity(const Vector2d &body_velocity, double variance)
+    {
+        velocity_ = rotation(yaw_) * body_velocity;
+        const int first = type_ == FilterType::InvariantEkf ? 1 : 3;
+        covariance_.block<2, 6>(first, 0).setZero();
+        covariance_.block<6, 2>(0, first).setZero();
+        covariance_.block<2, 2>(first, first) = Matrix2d::Identity() * variance;
+    }
+
     void stopMotion()
     {
-        velocity_.setZero();
+        resetVelocity(Vector2d::Zero(), kStoppedVelocityVariance);
     }
 
     const Vector2d &position() const
@@ -268,7 +298,9 @@ private:
     Vector2d velocity_{Vector2d::Zero()};
     double yaw_{0.0};
     double gyro_bias_{0.0};
+    double velocity_process_noise_{0.08};
     Matrix6d covariance_;
+    static constexpr double kStoppedVelocityVariance = 0.25;  // (0.5 m/s)^2
 };
 
 class KalmanFusionNode final : public rclcpp::Node
@@ -295,6 +327,16 @@ public:
         auto_calibrate_gyro_bias_ =
             declare_parameter<bool>("auto_calibrate_gyro_bias", false);
         publish_tf_ = declare_parameter<bool>("publish_tf", true);
+        use_imu_acceleration_ =
+            declare_parameter<bool>("use_imu_acceleration", true);
+        gravity_time_constant_ =
+            declare_parameter<double>("gravity_time_constant", 30.0);
+        stationary_accel_threshold_ =
+            declare_parameter<double>("stationary_accel_threshold", 0.2);
+        max_linear_acceleration_ =
+            declare_parameter<double>("max_linear_acceleration", 4.0);
+        const double accel_velocity_noise =
+            declare_parameter<double>("accel_velocity_process_noise", 0.02);
         debug_motion_ = declare_parameter<bool>("debug_motion", false);
 
         FilterType filter_type;
@@ -322,7 +364,9 @@ public:
             !std::isfinite(gyro_bias) || !std::isfinite(velocity_variance) ||
             !std::isfinite(innovation_gate) || !std::isfinite(max_visual_speed) ||
             !std::isfinite(stationary_speed_threshold) ||
-            !std::isfinite(stationary_gyro_threshold))
+            !std::isfinite(stationary_gyro_threshold) ||
+            !(gravity_time_constant_ > 0.0) || !(stationary_accel_threshold_ > 0.0) || !(max_linear_acceleration_ > 0.0) ||
+            !(accel_velocity_noise > 0.0))
         {
             throw std::invalid_argument(
                 "filter variances, innovation gate, and maximum speed must be positive");
@@ -331,6 +375,11 @@ public:
         filter_ = std::make_unique<PlanarOdometryFilter>(
             filter_type, innovation_gate);
         filter_->setGyroBias(gyro_bias);
+        if (use_imu_acceleration_)
+        {
+            // The accelerometer now drives velocity, so the random-walk noise can be lower.
+            filter_->setVelocityProcessNoise(accel_velocity_noise);
+        }
         gyro_bias_calibrated_ = !auto_calibrate_gyro_bias_;
         max_visual_speed_ = max_visual_speed;
         visual_velocity_variance_ = velocity_variance;
@@ -356,23 +405,106 @@ public:
             std::chrono::milliseconds(20),
             std::bind(&KalmanFusionNode::publishEstimate, this));
 
-        RCLCPP_INFO(get_logger(), "Using %s for planar visual-inertial odometry",
-                    filter_name.c_str());
+        RCLCPP_INFO(get_logger(), "Using %s for planar visual-inertial odometry (%s)",
+                    filter_name.c_str(),
+                    use_imu_acceleration_ ? "gyro + accelerometer" : "gyro yaw rate only");
     }
 
 private:
     void imuCallback(const sensor_msgs::msg::Imu::SharedPtr message)
     {
-        if (std::isfinite(message->angular_velocity.z))
+        const Vector3d gyro(message->angular_velocity.x,
+                            message->angular_velocity.y,
+                            message->angular_velocity.z);
+        const Vector3d accel(message->linear_acceleration.x,
+                             message->linear_acceleration.y,
+                             message->linear_acceleration.z);
+        if (!gyro.allFinite())
         {
-            yaw_rate_ = message->angular_velocity.z;
-            last_imu_time_ = now();
-            gyro_window_.push_back(yaw_rate_);
-            if (gyro_window_.size() > kGyroWindowSize)
+            return;
+        }
+
+        const rclcpp::Time current_time = now();
+        const double imu_dt = last_imu_time_.nanoseconds() == 0
+                                  ? 0.0
+                                  : (current_time - last_imu_time_).seconds();
+        yaw_rate_ = gyro.z();
+        last_imu_time_ = current_time;
+        gyro_window_.push_back(yaw_rate_);
+        if (gyro_window_.size() > kGyroWindowSize)
+        {
+            gyro_window_.pop_front();
+        }
+
+        if (use_imu_acceleration_ && accel.allFinite())
+        {
+            updateGravity(gyro, accel, imu_dt);
+        }
+
+        // Integrate at IMU rate so the accelerometer input is not undersampled.
+        if (initialized_)
+        {
+            const double dt = (current_time - last_update_time_).seconds();
+            if (dt > 0.0)
             {
-                gyro_window_.pop_front();
+                filter_->predict(std::min(dt, 0.1), currentYawRate(current_time),
+                                 currentLinearAcceleration(current_time));
+                last_update_time_ = current_time;
             }
         }
+    }
+
+    // Track gravity in the IMU frame: rotate it with all three gyro axes and pull
+    // it toward the accelerometer, quickly while stationary and only very slowly
+    // while moving (so real acceleration is not absorbed). What remains after
+    // subtracting it is the robot's linear acceleration; this also removes the
+    // mounting tilt and slowly varying accelerometer bias.
+    void updateGravity(const Vector3d &gyro, const Vector3d &accel, double dt)
+    {
+        if (!gravity_initialized_)
+        {
+            gravity_body_ = accel;
+            gravity_initialized_ = true;
+            linear_acceleration_.setZero();
+            return;
+        }
+        if (!(dt > 0.0) || dt > 0.1)
+        {
+            return;
+        }
+
+        Vector3d angular_rate = gyro;
+        angular_rate.z() -= filter_->gyroBias();
+        gravity_body_ -= angular_rate.cross(gravity_body_) * dt;
+
+        // Fast-track only while confirmed stationary AND this sample shows no
+        // acceleration, so the start of a motion is not absorbed into gravity.
+        const bool imu_quiet =
+            (accel - gravity_body_).head<2>().norm() <= stationary_accel_threshold_;
+        const double time_constant =
+            stationary_samples_ >= kStationaryConfirmationSamples && imu_quiet
+                ? kStationaryGravityTimeConstant
+                : gravity_time_constant_;
+        gravity_body_ += (accel - gravity_body_) * (dt / (time_constant + dt));
+
+        const Vector3d linear = accel - gravity_body_;
+        linear_acceleration_ = linear.head<2>();
+        const double norm = linear_acceleration_.norm();
+        if (norm > max_linear_acceleration_)
+        {
+            linear_acceleration_ *= max_linear_acceleration_ / norm;
+        }
+    }
+
+    Vector2d currentLinearAcceleration(const rclcpp::Time &current_time) const
+    {
+        if (!use_imu_acceleration_ || !gravity_initialized_ ||
+            last_imu_time_.nanoseconds() == 0 ||
+            (current_time - last_imu_time_).seconds() > 0.2)
+        {
+            return Vector2d::Zero();
+        }
+        return linear_acceleration_;
     }
 
     void visualCallback(const nav_msgs::msg::Odometry::SharedPtr message)
@@ -389,6 +521,7 @@ private:
             return;
         }
 
+        last_visual_receive_time_ = now();
         velocity_window_.push_back(measured_velocity);
         if (velocity_window_.size() > kVelocityWindowSize)
         {
@@ -407,7 +540,8 @@ private:
             const double dt = (current_time - last_update_time_).seconds();
             if (dt > 0.0)
             {
-                filter_->predict(dt, currentYawRate(current_time));
+                filter_->predict(std::min(dt, 0.1), currentYawRate(current_time),
+                                 currentLinearAcceleration(current_time));
                 last_update_time_ = current_time;
             }
         }
@@ -417,14 +551,23 @@ private:
         {
             RCLCPP_INFO_THROTTLE(
                 get_logger(), *get_clock(), 1000,
-                "Fusion input: visual_v=[%.3f %.3f] m/s imu_yaw_rate=%.5f rad/s bias=%.5f",
+                "Fusion input: visual_v=[%.3f %.3f] m/s imu_yaw_rate=%.5f rad/s bias=%.5f "
+                "imu_lin_acc=[%.3f %.3f] m/s^2 gravity=[%.2f %.2f %.2f]",
                 filtered_velocity.x(), filtered_velocity.y(), yaw_rate_,
-                filter_->gyroBias());
+                filter_->gyroBias(), linear_acceleration_.x(), linear_acceleration_.y(),
+                gravity_body_.x(), gravity_body_.y(), gravity_body_.z());
         }
+        // The accelerometer reacts to the robot starting to move long before the
+        // median-filtered visual velocity does.
+        const bool imu_quiet =
+            !use_imu_acceleration_ ||
+            linear_acceleration_.norm() <= stationary_accel_threshold_;
         const bool stationary =
             velocity_window_.size() == kVelocityWindowSize &&
             filtered_velocity.norm() <= stationary_speed_threshold_ &&
-            std::abs(yaw_rate) <= stationary_gyro_threshold_;
+            // The median lags ~5 frames when pulling away; the raw sample does not.
+            measured_velocity.norm() <= stationary_speed_threshold_ &&
+            std::abs(yaw_rate) <= stationary_gyro_threshold_ && imu_quiet;
         stationary_samples_ = stationary ? stationary_samples_ + 1 : 0;
         const bool stationary_update = stationary_samples_ >= kStationaryConfirmationSamples;
         if (stationary_update && !gyro_bias_calibrated_ &&
@@ -448,11 +591,22 @@ private:
         if (!filter_->updateBodyVelocity(
                 velocity_measurement, measurement_variance))
         {
-            RCLCPP_WARN_THROTTLE(
-                get_logger(), *get_clock(), 2000,
-                "Rejecting visual velocity outside the filter innovation gate");
-            return;
+            ++consecutive_rejections_;
+            if (consecutive_rejections_ < kMaxConsecutiveRejections)
+            {
+                RCLCPP_WARN_THROTTLE(
+                    get_logger(), *get_clock(), 2000,
+                    "Rejecting visual velocity outside the filter innovation gate");
+                return;
+            }
+            // The filter has diverged from the camera; trust the camera again.
+            filter_->resetVelocity(velocity_measurement, kForceAcceptVelocityVariance);
+            RCLCPP_WARN(
+                get_logger(),
+                "%zu visual velocities rejected in a row; resetting velocity to [%.3f %.3f] m/s",
+                consecutive_rejections_, velocity_measurement.x(), velocity_measurement.y());
         }
+        consecutive_rejections_ = 0;
         last_visual_time_ = now();
     }
 
@@ -495,11 +649,21 @@ private:
         const double dt = (current_time - last_update_time_).seconds();
         if (dt > 0.0)
         {
-            filter_->predict(std::min(dt, 0.1), currentYawRate(current_time));
+            filter_->predict(std::min(dt, 0.1), currentYawRate(current_time),
+                             currentLinearAcceleration(current_time));
             last_update_time_ = current_time;
         }
-        if (last_visual_time_.nanoseconds() != 0 &&
-            (current_time - last_visual_time_).seconds() > 0.25)
+        if (last_imu_time_.nanoseconds() == 0 ||
+            (current_time - last_imu_time_).seconds() > 0.2)
+        {
+            RCLCPP_WARN_THROTTLE(
+                get_logger(), *get_clock(), 2000,
+                "No IMU data on /imu/data_raw for >0.2 s; predicting without gyro/accelerometer");
+        }
+        // Only zero the velocity when no visual messages arrive at all; gate
+        // rejections are handled by the force-accept in visualCallback.
+        if (last_visual_receive_time_.nanoseconds() != 0 &&
+            (current_time - last_visual_receive_time_).seconds() > 0.25)
         {
             filter_->stopMotion();
         }
@@ -577,7 +741,16 @@ private:
     rclcpp::Time last_update_time_{0, 0, RCL_ROS_TIME};
     rclcpp::Time last_imu_time_{0, 0, RCL_ROS_TIME};
     rclcpp::Time last_visual_time_{0, 0, RCL_ROS_TIME};
+    rclcpp::Time last_visual_receive_time_{0, 0, RCL_ROS_TIME};
+    std::size_t consecutive_rejections_{0};
     double yaw_rate_{0.0};
+    Vector3d gravity_body_{0.0, 0.0, 9.80665};
+    Vector2d linear_acceleration_{Vector2d::Zero()};
+    bool gravity_initialized_{false};
+    bool use_imu_acceleration_{true};
+    double gravity_time_constant_{30.0};
+    double stationary_accel_threshold_{0.2};
+    double max_linear_acceleration_{4.0};
     double max_visual_speed_{0.75};
     bool initialized_{false};
     bool publish_tf_{true};
@@ -595,7 +768,10 @@ private:
     static constexpr std::size_t kGyroWindowSize = 200;
     static constexpr std::size_t kMinimumGyroSamples = 20;
     static constexpr std::size_t kStationaryConfirmationSamples = 3;
+    static constexpr std::size_t kMaxConsecutiveRejections = 5;
+    static constexpr double kForceAcceptVelocityVariance = 0.05;
     static constexpr double kZeroVelocityVariance = 0.0004;
+    static constexpr double kStationaryGravityTimeConstant = 0.2;
 };
 }
 
