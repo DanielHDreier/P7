@@ -11,6 +11,7 @@ find_package(OpenCV REQUIRED)
 find_package(rclcpp REQUIRED)
 find_package(rosidl_default_generators REQUIRED)
 find_package(std_msgs REQUIRED)
+find_package(builtin_interfaces REQUIRED)
 find_package(sensor_msgs REQUIRED)
 find_package(nav_msgs REQUIRED)
 find_package(geometry_msgs REQUIRED)
@@ -20,7 +21,8 @@ find_path(I2C_INCLUDE_DIR i2c/smbus.h)
 
 rosidl_generate_interfaces(${PROJECT_NAME}
     msg/FeatureKeypoints.msg
-    DEPENDENCIES std_msgs
+    msg/VisualOdometryIncrement.msg
+    DEPENDENCIES std_msgs builtin_interfaces
 )
 
 find_path(ZED_INCLUDE_DIR sl/Camera.hpp
@@ -79,7 +81,7 @@ endif()
 add_executable(motion_estimation_node
     modules/motion_estimation/motion_estimation.cpp
 )
-target_link_libraries(motion_estimation_node ${OpenCV_LIBS})
+target_link_libraries(motion_estimation_node ${OpenCV_LIBS} Eigen3::Eigen)
 ament_target_dependencies(motion_estimation_node
     rclcpp
     nav_msgs
@@ -99,6 +101,43 @@ ament_target_dependencies(kalman_fusion_node
     geometry_msgs
     tf2_ros
 )
+
+# 3D error-state Kalman filter (Eq 6-9): a ROS-free library, the fusion node
+# and its unit tests.
+add_library(eskf STATIC
+    modules/kalman_Fusion/eskf.cpp
+)
+target_include_directories(eskf PUBLIC
+    ${CMAKE_CURRENT_SOURCE_DIR}/modules/kalman_Fusion
+)
+target_link_libraries(eskf PUBLIC Eigen3::Eigen)
+set_target_properties(eskf PROPERTIES POSITION_INDEPENDENT_CODE ON)
+
+add_executable(eskf_fusion_node
+    modules/kalman_Fusion/eskf_fusion_node.cpp
+)
+target_link_libraries(eskf_fusion_node eskf)
+ament_target_dependencies(eskf_fusion_node
+    rclcpp
+    nav_msgs
+    sensor_msgs
+    geometry_msgs
+    tf2_ros
+)
+rosidl_target_interfaces(eskf_fusion_node
+    ${PROJECT_NAME} "rosidl_typesupport_cpp"
+)
+
+if(BUILD_TESTING)
+    # Foxy's gtest_vendor declares cmake_minimum_required(2.8.12), which
+    # CMake >= 4 refuses unless a policy minimum is given.
+    set(CMAKE_POLICY_VERSION_MINIMUM 3.5)
+    find_package(ament_cmake_gtest REQUIRED)
+    ament_add_gtest(test_eskf test/test_eskf.cpp)
+    if(TARGET test_eskf)
+        target_link_libraries(test_eskf eskf)
+    endif()
+endif()
 
 add_executable(arduino_base_controller
     modules/navigation/arduino_base_controller.cpp
@@ -141,6 +180,7 @@ endif()
 install(TARGETS
     motion_estimation_node
     kalman_fusion_node
+    eskf_fusion_node
     arduino_base_controller
     DESTINATION lib/${PROJECT_NAME}
 )

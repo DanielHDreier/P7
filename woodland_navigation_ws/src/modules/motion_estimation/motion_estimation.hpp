@@ -6,8 +6,13 @@
 
 namespace MotionEstimation
 {
+// PnP result for consecutive frames: a point X_prev in the previous camera
+// frame maps to X_cur = R * X_prev + t in the current camera frame.
 struct MotionOutput
 {
+    // Row-major rotation R (previous camera -> current camera point mapping).
+    std::array<double, 9> rotation{1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0};
+    // Translation t of the same mapping (meters).
     double dx = 0.0;
     double dy = 0.0;
     double dz = 0.0;

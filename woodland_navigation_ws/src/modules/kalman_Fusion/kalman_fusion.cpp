@@ -344,8 +344,10 @@ public:
         {
             filter_type = FilterType::Ekf;
         }
-        else if (filter_name == "eskf")
+        else if (filter_name == "planar_eskf")
         {
+            // The 3D 15-state ESKF is the separate eskf_fusion_node
+            // (filter_type:=eskf in sensors.launch.py).
             filter_type = FilterType::Eskf;
         }
         else if (filter_name == "inekf" || filter_name == "ikf")
@@ -355,7 +357,7 @@ public:
         else
         {
             throw std::invalid_argument(
-                "filter_type must be one of: ekf, eskf, inekf");
+                "filter_type must be one of: ekf, planar_eskf, inekf");
         }
         if (!(velocity_variance > 0.0) || !(innovation_gate > 0.0) ||
             !(max_visual_speed > 0.0) ||

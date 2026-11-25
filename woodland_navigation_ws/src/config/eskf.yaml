@@ -1,0 +1,40 @@
+# 3D error-state Kalman filter (eskf_fusion_node), selected with
+# filter_type:=eskf in sensors.launch.py (the default).
+kalman_fusion_node:
+  ros__parameters:
+    # IMU noise (continuous-time densities). Inflated above the MPU-6050 data
+    # sheet values to cover motor and terrain vibration.
+    accel_noise_density: 0.05        # m/s^2/sqrt(Hz)
+    gyro_noise_density: 0.003        # rad/s/sqrt(Hz)
+    accel_bias_random_walk: 0.001    # m/s^3/sqrt(Hz)
+    gyro_bias_random_walk: 0.0001    # rad/s^2/sqrt(Hz)
+    gravity: 9.80665
+
+    # Initial 1-sigma uncertainty after the stationary initialisation.
+    initial_position_sigma: 0.001
+    initial_velocity_sigma: 0.05
+    initial_tilt_sigma: 0.02
+    initial_yaw_sigma: 0.001
+    initial_accel_bias_sigma: 0.1
+    initial_gyro_bias_sigma: 0.01
+    init_duration: 1.0               # s of stationary IMU data used to initialise
+    init_accel_std_threshold: 0.15   # m/s^2; larger means the robot was moving
+
+    # Visual-odometry measurement noise and chi-square gates (3 DOF, 99 %).
+    visual_velocity_variance: 0.03   # (m/s)^2
+    visual_rotation_variance: 2.5e-5 # rad^2 per frame (~0.3 deg)
+    velocity_gate: 11.34
+    rotation_gate: 11.34
+    max_visual_speed: 0.75           # m/s; faster increments are rejected
+    velocity_median_window: 3        # frames
+    visual_timeout: 0.25             # s without VO before velocity is held at zero
+
+    # Stationary detection -> zero-velocity and zero-rate updates.
+    stationary_speed_threshold: 0.05 # m/s
+    stationary_gyro_threshold: 0.06  # rad/s
+    stationary_accel_threshold: 0.2  # m/s^2 (mean world acceleration per frame)
+    zero_velocity_variance: 0.0004
+    zero_angular_rate_variance: 0.0001
+
+    publish_tf: true
+    publish_3d: false                # true publishes z, roll and pitch too
