@@ -227,7 +227,7 @@ planner_server:
       allow_unknown: true             # SLAM map is still growing
       downsample_costmap: false       # true is the suspected cause of a Foxy planner_server segfault
       downsampling_factor: 1
-      max_iterations: 1000000
+      max_iterations: 60000           # Foxy ignores max_planning_time_ms; 1e6 took 79 s on the Jetson to fail
       max_on_approach_iterations: 1000
       max_planning_time_ms: 2000.0
       motion_model_for_search: "DUBIN"  # forward only (Foxy RPP cannot reverse)

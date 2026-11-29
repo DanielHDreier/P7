@@ -2,7 +2,7 @@ from launch import LaunchDescription
 from launch.actions import DeclareLaunchArgument, IncludeLaunchDescription, TimerAction
 from launch.conditions import IfCondition, LaunchConfigurationEquals
 from launch.launch_description_sources import PythonLaunchDescriptionSource
-from launch.substitutions import LaunchConfiguration, PathJoinSubstitution
+from launch.substitutions import LaunchConfiguration, PathJoinSubstitution, PythonExpression
 from launch_ros.actions import Node
 from launch_ros.substitutions import FindPackageShare
 
@@ -48,11 +48,6 @@ def generate_launch_description():
             default_value="/dev/ttyACM0",
             description="Arduino motor-controller serial device",
         ),
-        DeclareLaunchArgument(
-            "enable_motor",
-            default_value="false",
-            description="Enable motor output; test with the wheels raised first",
-        ),
         IncludeLaunchDescription(
             PythonLaunchDescriptionSource(
                 PathJoinSubstitution([
@@ -69,7 +64,6 @@ def generate_launch_description():
             ),
             launch_arguments={
                 "serial_device": LaunchConfiguration("serial_device"),
-                "enable_motor": LaunchConfiguration("enable_motor"),
             }.items(),
         ),
         Node(
@@ -109,28 +103,56 @@ def generate_launch_description():
                         "the pose is purely the Kalman odometry (map -> odom stays identity). "
                         "true: SLAM scan matching / loop closing also corrects the pose",
         ),
+        # slam_toolbox 2.4.1 always publishes map -> odom (transform_publish_period
+        # 0 is ignored) and, even with scan matching off, it moved the robot by
+        # ~1 m over 7 m in the map frame. Without correction it therefore runs on a
+        # private TF tree (/slam/tf, fed by tf_relay.py), so its map -> odom never
+        # reaches /tf; map -> odom is pinned to identity below.
         Node(
-            condition=LaunchConfigurationEquals("map_source", "slam"),
+            condition=IfCondition(PythonExpression([
+                "'", LaunchConfiguration("map_source"), "' == 'slam' and '",
+                LaunchConfiguration("slam_correction"), "'.lower() == 'true'"])),
             package="slam_toolbox",
             executable="async_slam_toolbox_node",
             name="slam_toolbox",
             output="screen",
             parameters=[
-                PathJoinSubstitution([
-                    package_share, "config", "slam_params.yaml"
-                ]),
-                {
-                    # Without scan matching / loop closing, Karto inserts each scan
-                    # at the odometry pose, so the map is drawn on our Kalman pose.
-                    "use_scan_matching": LaunchConfiguration("slam_correction"),
-                    "do_loop_closing": LaunchConfiguration("slam_correction"),
-                },
+                PathJoinSubstitution([package_share, "config", "slam_params.yaml"]),
+                {"use_scan_matching": True, "do_loop_closing": True},
             ],
         ),
-        # odom_grid: nothing publishes map -> odom, so pin it to identity; Nav2,
-        # RViz and nav_terminal.py keep working in the map frame.
         Node(
-            condition=LaunchConfigurationEquals("map_source", "odom_grid"),
+            condition=IfCondition(PythonExpression([
+                "'", LaunchConfiguration("map_source"), "' == 'slam' and '",
+                LaunchConfiguration("slam_correction"), "'.lower() != 'true'"])),
+            package="slam_toolbox",
+            executable="async_slam_toolbox_node",
+            name="slam_toolbox",
+            output="screen",
+            parameters=[
+                PathJoinSubstitution([package_share, "config", "slam_params.yaml"]),
+                # Karto inserts each scan at the odometry pose.
+                {"use_scan_matching": False, "do_loop_closing": False},
+            ],
+            remappings=[("/tf", "/slam/tf"), ("/tf_static", "/slam/tf_static")],
+        ),
+        Node(
+            condition=IfCondition(PythonExpression([
+                "'", LaunchConfiguration("map_source"), "' == 'slam' and '",
+                LaunchConfiguration("slam_correction"), "'.lower() != 'true'"])),
+            package="woodland_navigation",
+            executable="tf_relay.py",
+            name="slam_tf_relay",
+            output="screen",
+        ),
+        # Pin map -> odom to identity whenever nothing corrects the pose: always
+        # with odom_grid, and with slam when slam_correction is false. Nav2, RViz
+        # and nav_terminal.py keep working in the map frame.
+        Node(
+            condition=IfCondition(PythonExpression([
+                "'", LaunchConfiguration("map_source"), "' == 'odom_grid' or ('",
+                LaunchConfiguration("map_source"), "' == 'slam' and '",
+                LaunchConfiguration("slam_correction"), "'.lower() != 'true')"])),
             package="tf2_ros",
             executable="static_transform_publisher",
             name="map_to_odom_identity",

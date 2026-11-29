@@ -25,9 +25,9 @@ kalman_fusion_node:
     visual_rotation_variance: 2.5e-5 # rad^2 per frame (~0.3 deg)
     velocity_gate: 11.34
     rotation_gate: 11.34
-    max_visual_speed: 0.75           # m/s; faster increments are rejected
+    max_visual_speed: 1.0            # m/s; faster increments are rejected
     velocity_median_window: 3        # frames
-    visual_timeout: 0.25             # s without VO before velocity is held at zero
+    visual_timeout: 0.6              # s without VO before velocity is held at zero
 
     # Stationary detection -> zero-velocity and zero-rate updates.
     stationary_speed_threshold: 0.05 # m/s

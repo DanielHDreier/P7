@@ -79,7 +79,7 @@ def generate_launch_description():
         ),
         DeclareLaunchArgument("visual_velocity_variance", default_value="0.03"),
         DeclareLaunchArgument("innovation_gate", default_value="9.21"),
-        DeclareLaunchArgument("max_visual_speed", default_value="0.75"),
+        DeclareLaunchArgument("max_visual_speed", default_value="1.0"),
         DeclareLaunchArgument("gyro_bias_z", default_value="0.0"),
         DeclareLaunchArgument("stationary_speed_threshold", default_value="0.05"),
         DeclareLaunchArgument("stationary_gyro_threshold", default_value="0.06"),

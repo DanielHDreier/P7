@@ -205,6 +205,8 @@ install(PROGRAMS
     scripts/odom_occupancy_map.py
     scripts/nav2_lifecycle_starter.py
     scripts/nav_terminal.py
+    scripts/odom_test.py
+    scripts/tf_relay.py
     DESTINATION lib/${PROJECT_NAME}
 )
 

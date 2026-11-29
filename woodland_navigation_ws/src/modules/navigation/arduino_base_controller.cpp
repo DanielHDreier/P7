@@ -38,7 +38,6 @@ public:
         motor_sign_ = declare_parameter<int>("motor_sign", 1);
         command_timeout_sec_ =
             declare_parameter<double>("command_timeout_sec", 0.3);
-        declare_parameter<bool>("enable_motor", false);
 
         validateParameters();
         target_servo_angle_ = servo_center_;
@@ -57,7 +56,7 @@ public:
 
         RCLCPP_INFO(
             get_logger(),
-            "Connected to Arduino on %s; motor output is disabled until enable_motor=true",
+            "Connected to Arduino on %s; motor output is enabled",
             serial_device_.c_str());
     }
 
@@ -193,12 +192,8 @@ private:
             last_command_time_.has_value() &&
             std::chrono::duration<double>(now - *last_command_time_).count() <=
                 command_timeout_sec_;
-        const bool motor_enabled =
-            get_parameter("enable_motor").as_bool();
-
-        const int pwm = motor_enabled && command_is_fresh ? target_pwm_ : 0;
-        const int servo_angle =
-            motor_enabled ? target_servo_angle_ : servo_center_;
+        const int pwm = command_is_fresh ? target_pwm_ : 0;
+        const int servo_angle = target_servo_angle_;
         if (!writeCommand(pwm, servo_angle))
         {
             RCLCPP_ERROR_THROTTLE(

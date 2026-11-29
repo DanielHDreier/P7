@@ -92,7 +92,7 @@ Arduino and test with the wheels raised:
 
 ```bash
 ros2 launch woodland_navigation online_navigation_rviz.launch.py \
-  serial_device:=/dev/ttyACM0 enable_motor:=true
+  serial_device:=/dev/ttyACM0
 ```
 
 The controller converts Nav2 `/cmd_vel` messages into the Arduino serial
@@ -118,7 +118,7 @@ autonomous navigation:
 
 ```bash
 ros2 launch woodland_navigation online_navigation_rviz.launch.py \
-  serial_device:=/dev/ttyACM0 enable_motor:=true
+  serial_device:=/dev/ttyACM0
 ```
 
 In another sourced terminal, use the keyboard driver at low speed to move the
@@ -181,7 +181,7 @@ For physical keyboard driving, use this command instead and test with the
 wheels raised first:
 
 ```bash
-ros2 launch woodland_navigation mapping.launch.py enable_motor:=true
+ros2 launch woodland_navigation mapping.launch.py
 ```
 
 In another terminal, record all topics—including depth, `/scan` for SLAM,
@@ -362,7 +362,7 @@ wheels for the first test:
 ```bash
 source /opt/ros/foxy/setup.bash
 source ~/P7/woodland_navigation_ws/install/setup.bash
-ros2 launch woodland_navigation base_controller.launch.py enable_motor:=true
+ros2 launch woodland_navigation base_controller.launch.py
 ```
 
 In a third interactive SSH terminal, run the keyboard driver:
@@ -413,4 +413,4 @@ ros2 bag play /path/to/drive_<timestamp>
 cd /home/xavier/P7/woodland_navigation_ws
 source install/setup.bash
 ros2 launch woodland_navigation online_navigation_rviz.launch.py \
-  serial_device:=/dev/ttyACM0 enable_motor:=true
+  serial_device:=/dev/ttyACM0

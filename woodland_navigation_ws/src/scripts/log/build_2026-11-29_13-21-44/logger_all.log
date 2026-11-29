@@ -1,0 +1,77 @@
+[1.273s] DEBUG:colcon:Command line arguments: ['/usr/bin/colcon', 'build']
+[1.274s] DEBUG:colcon:Parsed command line arguments: Namespace(allow_overriding=[], ament_cmake_args=None, base_paths=['.'], build_base='build', catkin_cmake_args=None, catkin_skip_building_tests=False, cmake_args=None, cmake_clean_cache=False, cmake_clean_first=False, cmake_force_configure=False, cmake_target=None, cmake_target_skip_unavailable=False, continue_on_error=False, event_handlers=None, executor='parallel', ignore_user_meta=False, install_base='install', log_base=None, log_level=None, main=<bound method BuildVerb.main of <colcon_core.verb.build.BuildVerb object at 0xffff944038e0>>, merge_install=False, metas=['./colcon.meta'], packages_above=None, packages_above_and_dependencies=None, packages_above_depth=None, packages_end=None, packages_ignore=None, packages_ignore_regex=None, packages_select=None, packages_select_build_failed=False, packages_select_by_dep=None, packages_select_regex=None, packages_select_test_failures=False, packages_skip=None, packages_skip_build_finished=False, packages_skip_by_dep=None, packages_skip_regex=None, packages_skip_test_passed=False, packages_skip_up_to=None, packages_start=None, packages_up_to=None, packages_up_to_regex=None, parallel_workers=8, paths=None, symlink_install=False, test_result_base=None, verb_extension=<colcon_core.verb.build.BuildVerb object at 0xffff944038e0>, verb_name='build', verb_parser=<colcon_defaults.argument_parser.defaults.DefaultArgumentsDecorator object at 0xffff9430a700>)
+[2.377s] Level 1:colcon.colcon_core.package_discovery:discover_packages(colcon_meta) check parameters
+[2.379s] Level 1:colcon.colcon_core.package_discovery:discover_packages(recursive) check parameters
+[2.379s] Level 1:colcon.colcon_core.package_discovery:discover_packages(ignore) check parameters
+[2.379s] Level 1:colcon.colcon_core.package_discovery:discover_packages(path) check parameters
+[2.380s] Level 1:colcon.colcon_core.package_discovery:discover_packages(colcon_meta) discover
+[2.380s] Level 1:colcon.colcon_core.package_discovery:discover_packages(recursive) discover
+[2.381s] INFO:colcon.colcon_core.package_discovery:Crawling recursively for packages in '/home/xavier/P7/woodland_navigation_ws/src/scripts'
+[2.381s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extensions ['ignore', 'ignore_ament_install']
+[2.382s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extension 'ignore'
+[2.383s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extension 'ignore_ament_install'
+[2.384s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extensions ['colcon_pkg']
+[2.384s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extension 'colcon_pkg'
+[2.385s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extensions ['colcon_meta']
+[2.385s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extension 'colcon_meta'
+[2.385s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extensions ['ros']
+[2.386s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extension 'ros'
+[2.468s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extensions ['cmake', 'python']
+[2.468s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extension 'cmake'
+[2.469s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extension 'python'
+[2.469s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extensions ['python_setup_py']
+[2.470s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extension 'python_setup_py'
+[2.471s] Level 1:colcon.colcon_core.package_identification:_identify(__pycache__) by extensions ['ignore', 'ignore_ament_install']
+[2.471s] Level 1:colcon.colcon_core.package_identification:_identify(__pycache__) by extension 'ignore'
+[2.472s] Level 1:colcon.colcon_core.package_identification:_identify(__pycache__) by extension 'ignore_ament_install'
+[2.473s] Level 1:colcon.colcon_core.package_identification:_identify(__pycache__) by extensions ['colcon_pkg']
+[2.473s] Level 1:colcon.colcon_core.package_identification:_identify(__pycache__) by extension 'colcon_pkg'
+[2.473s] Level 1:colcon.colcon_core.package_identification:_identify(__pycache__) by extensions ['colcon_meta']
+[2.474s] Level 1:colcon.colcon_core.package_identification:_identify(__pycache__) by extension 'colcon_meta'
+[2.474s] Level 1:colcon.colcon_core.package_identification:_identify(__pycache__) by extensions ['ros']
+[2.474s] Level 1:colcon.colcon_core.package_identification:_identify(__pycache__) by extension 'ros'
+[2.475s] Level 1:colcon.colcon_core.package_identification:_identify(__pycache__) by extensions ['cmake', 'python']
+[2.475s] Level 1:colcon.colcon_core.package_identification:_identify(__pycache__) by extension 'cmake'
+[2.476s] Level 1:colcon.colcon_core.package_identification:_identify(__pycache__) by extension 'python'
+[2.476s] Level 1:colcon.colcon_core.package_identification:_identify(__pycache__) by extensions ['python_setup_py']
+[2.476s] Level 1:colcon.colcon_core.package_identification:_identify(__pycache__) by extension 'python_setup_py'
+[2.477s] Level 1:colcon.colcon_core.package_identification:_identify(build) by extensions ['ignore', 'ignore_ament_install']
+[2.478s] Level 1:colcon.colcon_core.package_identification:_identify(build) by extension 'ignore'
+[2.478s] Level 1:colcon.colcon_core.package_identification:_identify(build) ignored
+[2.479s] Level 1:colcon.colcon_core.package_identification:_identify(install) by extensions ['ignore', 'ignore_ament_install']
+[2.480s] Level 1:colcon.colcon_core.package_identification:_identify(install) by extension 'ignore'
+[2.480s] Level 1:colcon.colcon_core.package_identification:_identify(install) ignored
+[2.481s] Level 1:colcon.colcon_core.package_identification:_identify(log) by extensions ['ignore', 'ignore_ament_install']
+[2.481s] Level 1:colcon.colcon_core.package_identification:_identify(log) by extension 'ignore'
+[2.482s] Level 1:colcon.colcon_core.package_identification:_identify(log) ignored
+[2.482s] Level 1:colcon.colcon_core.package_discovery:discover_packages(recursive) using defaults
+[2.482s] Level 1:colcon.colcon_core.package_discovery:discover_packages(ignore) discover
+[2.483s] Level 1:colcon.colcon_core.package_discovery:discover_packages(ignore) using defaults
+[2.483s] Level 1:colcon.colcon_core.package_discovery:discover_packages(path) discover
+[2.483s] Level 1:colcon.colcon_core.package_discovery:discover_packages(path) using defaults
+[2.581s] Level 1:colcon.colcon_core.package_discovery:discover_packages(prefix_path) check parameters
+[2.582s] Level 1:colcon.colcon_core.package_discovery:discover_packages(prefix_path) discover
+[2.595s] DEBUG:colcon.colcon_installed_package_information.package_discovery:Found 1 installed packages in /home/xavier/P7/woodland_navigation_ws/install
+[2.608s] DEBUG:colcon.colcon_installed_package_information.package_discovery:Found 293 installed packages in /opt/ros/foxy
+[2.620s] Level 1:colcon.colcon_core.package_discovery:discover_packages(prefix_path) using defaults
+[3.143s] INFO:colcon.colcon_core.executor:Executing jobs using 'parallel' executor
+[3.151s] DEBUG:colcon.colcon_parallel_executor.executor.parallel:run_until_complete
+[3.153s] DEBUG:colcon.colcon_parallel_executor.executor.parallel:closing loop
+[3.153s] DEBUG:colcon.colcon_parallel_executor.executor.parallel:loop closed
+[3.154s] DEBUG:colcon.colcon_parallel_executor.executor.parallel:run_until_complete finished with '0'
+[3.154s] DEBUG:colcon.colcon_core.event_reactor:joining thread
+[3.188s] INFO:colcon.colcon_core.plugin_system:Skipping extension 'colcon_notification.desktop_notification.terminal_notifier': Not used on non-Darwin systems
+[3.189s] INFO:colcon.colcon_core.plugin_system:Skipping extension 'colcon_notification.desktop_notification.win32': Not used on non-Windows systems
+[3.189s] INFO:colcon.colcon_notification.desktop_notification:Sending desktop notification using 'notify2'
+[3.320s] DEBUG:colcon.colcon_core.event_reactor:joined thread
+[3.335s] INFO:colcon.colcon_core.plugin_system:Skipping extension 'colcon_core.shell.bat': Not used on non-Windows systems
+[3.337s] INFO:colcon.colcon_core.shell:Creating prefix script '/home/xavier/P7/woodland_navigation_ws/src/scripts/install/local_setup.ps1'
+[3.344s] INFO:colcon.colcon_core.shell:Creating prefix util module '/home/xavier/P7/woodland_navigation_ws/src/scripts/install/_local_setup_util_ps1.py'
+[3.353s] INFO:colcon.colcon_core.shell:Creating prefix chain script '/home/xavier/P7/woodland_navigation_ws/src/scripts/install/setup.ps1'
+[3.362s] INFO:colcon.colcon_core.shell:Creating prefix script '/home/xavier/P7/woodland_navigation_ws/src/scripts/install/local_setup.sh'
+[3.367s] INFO:colcon.colcon_core.shell:Creating prefix util module '/home/xavier/P7/woodland_navigation_ws/src/scripts/install/_local_setup_util_sh.py'
+[3.372s] INFO:colcon.colcon_core.shell:Creating prefix chain script '/home/xavier/P7/woodland_navigation_ws/src/scripts/install/setup.sh'
+[3.380s] INFO:colcon.colcon_core.shell:Creating prefix script '/home/xavier/P7/woodland_navigation_ws/src/scripts/install/local_setup.bash'
+[3.384s] INFO:colcon.colcon_core.shell:Creating prefix chain script '/home/xavier/P7/woodland_navigation_ws/src/scripts/install/setup.bash'
+[3.393s] INFO:colcon.colcon_core.shell:Creating prefix script '/home/xavier/P7/woodland_navigation_ws/src/scripts/install/local_setup.zsh'
+[3.398s] INFO:colcon.colcon_core.shell:Creating prefix chain script '/home/xavier/P7/woodland_navigation_ws/src/scripts/install/setup.zsh'

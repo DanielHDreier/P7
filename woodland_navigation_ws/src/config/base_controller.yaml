@@ -13,4 +13,3 @@ arduino_base_controller:
     steering_sign: -1
     motor_sign: 1
     command_timeout_sec: 0.3
-    enable_motor: true

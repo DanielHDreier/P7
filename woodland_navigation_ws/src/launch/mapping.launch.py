@@ -9,7 +9,6 @@ from launch_ros.substitutions import FindPackageShare
 def generate_launch_description():
     package_share = FindPackageShare("woodland_navigation")
     serial_device = LaunchConfiguration("serial_device")
-    enable_motor = LaunchConfiguration("enable_motor")
 
     camera_arguments = {
         name: LaunchConfiguration(name)
@@ -39,11 +38,6 @@ def generate_launch_description():
             default_value="/dev/ttyACM0",
             description="Arduino serial device",
         ),
-        DeclareLaunchArgument(
-            "enable_motor",
-            default_value="false",
-            description="Enable motor output; test with the wheels raised first",
-        ),
         IncludeLaunchDescription(
             PythonLaunchDescriptionSource(
                 PathJoinSubstitution([package_share, "launch", "sensors.launch.py"])
@@ -58,7 +52,6 @@ def generate_launch_description():
             ),
             launch_arguments={
                 "serial_device": serial_device,
-                "enable_motor": enable_motor,
             }.items(),
         ),
         Node(

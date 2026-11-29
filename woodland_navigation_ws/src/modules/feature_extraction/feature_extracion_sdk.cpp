@@ -13,6 +13,7 @@
 #include <cmath>
 #include <condition_variable>
 #include <cstdint>
+#include <cstdlib>
 #include <cstring>
 #include <mutex>
 #include <thread>
@@ -20,7 +21,8 @@
 using Clock = std::chrono::steady_clock;
 using namespace std::chrono_literals;
 
-constexpr float kMaxRange = 20.0f;       // max valid depth (m)
+constexpr float kMaxRange = 20.0f;       // max valid depth (m), also the scan range
+constexpr float kMaxFeatureDepth = 10.0f; // max depth of VO features (m); stereo error grows with z^2
 constexpr float kPeakThreshold = 0.01f;  // SIFT contrast threshold; raise for fewer/faster features
 constexpr int kMaxFeatures = 1000;       // keypoints published per frame
 constexpr int kExtremaBudget = 1000;     // extrema PopSift keeps before the depth filter
@@ -107,7 +109,23 @@ void captureLoop(
         }
         last_success = Clock::now();
 
-        f.stamp_ns = node->now().nanoseconds();
+        // Stamp with the image's exposure time, not the time grab() returned, so
+        // grab/depth latency jitter does not leak into the VO velocity. The ZED
+        // clock is system time, the same as ROS time without use_sim_time; fall
+        // back to now() for SVO playback or if the two clocks disagree.
+        const int64_t host_ns = node->now().nanoseconds();
+        f.stamp_ns = host_ns;
+        if (!playback)
+        {
+            const int64_t image_ns = static_cast<int64_t>(
+                zed.getTimestamp(sl::TIME_REFERENCE::IMAGE).getNanoseconds());
+            if (image_ns > 0 && std::llabs(host_ns - image_ns) < 500000000LL)
+                f.stamp_ns = image_ns;
+            else
+                RCLCPP_WARN_THROTTLE(node->get_logger(), *node->get_clock(), 5000,
+                                     "ZED image timestamp is %.3f s from ROS time; using ROS time",
+                                     (host_ns - image_ns) * 1e-9);
+        }
         zed.retrieveImage(g, sl::VIEW::LEFT_GRAY, sl::MEM::CPU); // grayscale straight from the SDK
         zed.retrieveMeasure(d, sl::MEASURE::DEPTH, sl::MEM::CPU);
         cv::Mat((int)g.getHeight(), (int)g.getWidth(), CV_8UC1,
@@ -162,7 +180,7 @@ void extract(
         const int x = std::clamp((int)std::lround(ft.xpos), 0, f.depth.cols - 1);
         const int y = std::clamp((int)std::lround(ft.ypos), 0, f.depth.rows - 1);
         const float z = f.depth.at<float>(y, x);
-        if (!(std::isfinite(z) && z > 0.0f && z < kMaxRange))
+        if (!(std::isfinite(z) && z > 0.0f && z < kMaxFeatureDepth))
             continue;
 
         for (int o = 0; o < ft.num_ori && kept < kMaxFeatures; ++o, ++kept) // one keypoint per orientation
