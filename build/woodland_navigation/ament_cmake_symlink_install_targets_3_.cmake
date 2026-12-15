@@ -1,1 +1,0 @@
-ament_cmake_symlink_install_targets("TARGET_FILES" "/home/xavier/P7/build/woodland_navigation/rosidl_generator_py/woodland_navigation/woodland_navigation_s__rosidl_typesupport_introspection_c.cpython-38-aarch64-linux-gnu.so" "TARGETS" "woodland_navigation__rosidl_typesupport_introspection_c__pyext" "DESTINATION" "lib/python3.8/site-packages/woodland_navigation")

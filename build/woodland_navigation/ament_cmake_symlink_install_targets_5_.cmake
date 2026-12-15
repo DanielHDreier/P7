@@ -1,1 +1,0 @@
-ament_cmake_symlink_install_targets("TARGET_FILES" "/home/xavier/P7/build/woodland_navigation/rosidl_generator_py/woodland_navigation/libwoodland_navigation__python.so" "TARGETS" "woodland_navigation__python" "ARCHIVE_DESTINATION" "lib" "LIBRARY_DESTINATION" "lib" "RUNTIME_DESTINATION" "bin")
