@@ -1,1 +1,0 @@
-/home/xavier/P7/build/woodland_navigation/rosidl_generator_c/woodland_navigation/msg/detail/feature_keypoints__type_support.h

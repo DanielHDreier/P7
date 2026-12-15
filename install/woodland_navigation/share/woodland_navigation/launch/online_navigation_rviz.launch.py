@@ -1,1 +1,0 @@
-/home/xavier/P7/woodland_navigation_ws/src/launch/online_navigation_rviz.launch.py
